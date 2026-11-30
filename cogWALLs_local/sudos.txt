@@ -186,7 +186,15 @@ mv .devcontainer .devcontainer.bak
 # 8. Open the updated local repository directly in VS Code
 code .
 ```end```
+mkdir /mnt/music/PHD_Prep/github/choturthi2384
+cd /mnt/music/PHD_Prep/github/choturthi2384
 
+git init
+git branch -M main
+git add .
+git commit -m "Sync With Local to Add .pd Patches"
+git remote add origin https://github.com/shaique2384/choturthi2384.git
+git push -u origin main
 
 # Plugdata
 # Pure Data and PlugData object boxes parse tokens separated by spaces literally rather than stripping double quotes like a POSIX shell does. Including " around /mnt/music/... passes a literal " character as part of the path argument, so PlugData looks for a folder named "..." and fails to resolve your .pd abstractions.

@@ -398,7 +398,7 @@ def extract_frame_pitch_and_amp_128(samples, sr):
 # ==============================================================================
 # 3. AUDIO FILE & DATASET CONVERSION
 # ==============================================================================
-def extract_wav_to_json(wav_path, out_json_path):
+def extract_wav_to_json(wav_path:str, out_json_path:str):
     """Loads a single audio file, converts to float64 mono, extracts frames, and writes JSON."""
     audio, sr = sf.read(wav_path, always_2d=False)
     if audio.ndim > 1:
