@@ -1,4 +1,7 @@
 # system
+chmod +x "/home/shaique2384/App Image/MuseScore-Studio-4.7.7.261109195-x86_64.AppImage"
+python -c "import music21; us = music21.environment.UserSettings(); p = '/home/shaique2384/App Image/MuseScore-Studio-4.7.7.261109195-x86_64.AppImage'; us['musicxmlPath'] = p; us['musescoreDirectPNGPath'] = p; print('musicxmlPath:', us['musicxmlPath']); print('musescoreDirectPNGPath:', us['musescoreDirectPNGPath'])"
+python 12_generate_euclidean_rhythm.py
 cat /etc/os-release
 nvidia-smi
 tar -xf <file.tar.(xz|gz)>
@@ -176,3 +179,11 @@ mv .devcontainer .devcontainer.bak
 # 8. Open the updated local repository directly in VS Code
 code .
 ```end```
+
+
+# Plugdata
+# Pure Data and PlugData object boxes parse tokens separated by spaces literally rather than stripping double quotes like a POSIX shell does. Including " around /mnt/music/... passes a literal " character as part of the path argument, so PlugData looks for a folder named "..." and fails to resolve your .pd abstractions.
+[declare -path /mnt/music/PHD_Prep/github/cogWALLs2384/PyPlug/Sound_Simulator_Tutorial/My_Objects]
+# Create a Space-Free Symlink to the Spaced Folder
+ln -s "/path/with spaces/My_Objects" /home/shaique2384/pd_objects 
+# The symlink stays in /home/shaique2384 (your user home directory), not inside the target folder and not at the filesystem root (/).
