@@ -9,10 +9,10 @@ import pickle
 import argparse
 
 parser=argparse.ArgumentParser(description='This is Heaven!')
-# Here we add an argumentto the parser, specifying the expected type, a help message, etc.
+# Here we add an argument to the parser, specifying the expected type, a help message, etc.
 parser.add_argument('-batch_size',type=str,required=True,help='Please provide a batch_size')
 args=parser.parse_args()
-# Now we can use the argument value in our program.
+# It just assign whatever we pass in the command line after flag -batch_size to args.batch_size, so we can use it in our program.
 print(f'batch size: {args.batch_size}')
 
 device='cuda' if torch.cuda.is_available() else 'cpu'
