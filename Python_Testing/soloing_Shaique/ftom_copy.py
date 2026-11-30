@@ -284,6 +284,14 @@ DB_CEIL = 0.0
 SILENCE_DB_THRESHOLD = -50.0
 PEAK_CORR_THRESHOLD = 0.35
 
+# Supported beat subdivision presets at 120 BPM:
+#   4 -> 16th notes (0.25 beats = 0.125s)
+#   8 -> 32nd notes (0.125 beats = 0.0625s)
+GRID_SUBDIVISIONS_16TH = 4
+GRID_SUBDIVISIONS_32ND = 8
+SUPPORTED_SUBDIVISIONS = (GRID_SUBDIVISIONS_16TH, GRID_SUBDIVISIONS_32ND)
+DEFAULT_QUANTIZE_SUBDIVISIONS = GRID_SUBDIVISIONS_32ND
+
 
 # ==============================================================================
 # 2. PITCH & FREQUENCY-BIN AMPLITUDE HELPERS
@@ -310,12 +318,26 @@ def _peak_db_in_band(db_spectrum, freqs_fft, f_low, f_high):
     return float(np.min(db_spectrum))
 
 
-def extract_frame_pitch_and_amp_128(samples, sr):
+def quantize_beat_120bpm(beat_pos, subdivisions=DEFAULT_QUANTIZE_SUBDIVISIONS):
+    """Snap a continuous beat position at 120 BPM to the nearest grid subdivision (e.g., 4=16th, 8=32nd)."""
+    subdiv = max(1, int(subdivisions))
+    grid_step_beats = 1.0 / subdiv
+    q_beat = round(beat_pos / grid_step_beats) * grid_step_beats
+    q_sec = q_beat * SECONDS_PER_BEAT
+    return float(q_sec), float(q_beat)
+
+
+def extract_frame_pitch_and_amp_128(
+    samples,
+    sr,
+    quantize=True,
+    quantize_subdivisions=DEFAULT_QUANTIZE_SUBDIVISIONS,
+):
     """
     1. Estimate fundamental frequency via autocorrelation (Wiener-Khinchin + parabolic peak refinement).
     2. Convert frequency to MIDI note (continuous float and nearest int).
     3. Compute magnitude spectrum via RFFT and take peak dB near pitch (or in [MIN_FREQ_HZ, MAX_FREQ_HZ]).
-    4. Record raw time (seconds and beat position at 120 BPM) without quantizing yet.
+    4. Optionally quantize time/beat positions onto a 120 BPM subdivision grid (16th=4, 32nd=8, or unquantized).
     """
     hop_len = max(1, int(round(HOP_SECONDS * sr)))
     win_len = max(hop_len, int(round(FRAME_SECONDS * sr)))
@@ -331,7 +353,6 @@ def extract_frame_pitch_and_amp_128(samples, sr):
 
     freqs_fft = np.fft.rfftfreq(n_fft, d=1.0 / sr)
     valid_band = (freqs_fft >= MIN_FREQ_HZ) & (freqs_fft <= MAX_FREQ_HZ)
-    fallback_floor_db = float(np.min(freqs_fft)) if False else None  # computed per frame from db_spectrum
 
     min_lag = max(1, int(sr / MAX_FREQ_HZ))
     max_lag = min(win_len - 1, int(sr / MIN_FREQ_HZ))
@@ -340,15 +361,24 @@ def extract_frame_pitch_and_amp_128(samples, sr):
     last_start = len(samples) - win_len
     for start in range(0, last_start + 1, hop_len):
         frame = samples[start : start + win_len] * window
-        time_sec = start / sr
-        beat_pos = time_sec / SECONDS_PER_BEAT
+        raw_time_sec = start / sr
+        raw_beat_pos = raw_time_sec / SECONDS_PER_BEAT
+
+        if quantize:
+            out_time_sec, out_beat_pos = quantize_beat_120bpm(
+                raw_beat_pos, subdivisions=quantize_subdivisions
+            )
+        else:
+            out_time_sec, out_beat_pos = raw_time_sec, raw_beat_pos
 
         # Real FFT magnitude -> dB spectrum
         mag = np.abs(np.fft.rfft(frame, n=n_fft)) / mag_scale
         db_spectrum = 20.0 * np.log10(np.maximum(mag, 1e-12))
 
         # Autocorrelation via Wiener-Khinchin theorem
-        acf_fft = np.fft.irfft(np.abs(np.fft.rfft(frame, n=acf_fft_len)) ** 2, n=acf_fft_len)[:win_len]
+        acf_fft = np.fft.irfft(
+            np.abs(np.fft.rfft(frame, n=acf_fft_len)) ** 2, n=acf_fft_len
+        )[:win_len]
         if acf_fft[0] <= 1e-12 or max_lag < min_lag:
             acf = np.zeros(max(1, max_lag - min_lag + 1), dtype=np.float64)
             best_idx = 0
@@ -368,23 +398,33 @@ def extract_frame_pitch_and_amp_128(samples, sr):
         est_freq = (sr / best_lag) if best_lag > 0 else 0.0
 
         if est_freq > 0.0 and peak_corr > PEAK_CORR_THRESHOLD:
-            pitch_db = _peak_db_in_band(db_spectrum, freqs_fft, est_freq * 0.95, est_freq * 1.05)
+            pitch_db = _peak_db_in_band(
+                db_spectrum, freqs_fft, est_freq * 0.95, est_freq * 1.05
+            )
         else:
             if np.any(valid_band):
                 pitch_db = float(np.max(db_spectrum[valid_band]))
             else:
                 pitch_db = float(np.min(db_spectrum))
 
-        in_pitch_range = (MIN_FREQ_HZ <= est_freq <= MAX_FREQ_HZ)
-        is_voiced = in_pitch_range and (peak_corr > PEAK_CORR_THRESHOLD) and (pitch_db >= SILENCE_DB_THRESHOLD)
+        in_pitch_range = MIN_FREQ_HZ <= est_freq <= MAX_FREQ_HZ
+        is_voiced = (
+            in_pitch_range
+            and (peak_corr > PEAK_CORR_THRESHOLD)
+            and (pitch_db >= SILENCE_DB_THRESHOLD)
+        )
 
         midi_float = freq_to_midi(est_freq) if is_voiced else None
         midi_int = int(round(midi_float)) if midi_float is not None else None
         amp_128 = db_to_128(pitch_db)
 
         frames.append({
-            "time_sec": round(time_sec, 6),
-            "beat_120bpm": round(beat_pos, 6),
+            "time_sec": round(out_time_sec, 6),
+            "beat_120bpm": round(out_beat_pos, 6),
+            "raw_time_sec": round(raw_time_sec, 6),
+            "raw_beat_120bpm": round(raw_beat_pos, 6),
+            "quantized": bool(quantize),
+            "quantize_subdivisions": int(quantize_subdivisions) if quantize else None,
             "freq_hz": round(est_freq, 2) if is_voiced else 0.0,
             "midi_float": round(midi_float, 3) if midi_float is not None else None,
             "midi_note": midi_int,
@@ -398,14 +438,24 @@ def extract_frame_pitch_and_amp_128(samples, sr):
 # ==============================================================================
 # 3. AUDIO FILE & DATASET CONVERSION
 # ==============================================================================
-def extract_wav_to_json(wav_path:str, out_json_path:str):
+def extract_wav_to_json(
+    wav_path: str,
+    out_json_path: str,
+    quantize: bool = True,
+    quantize_subdivisions: int = DEFAULT_QUANTIZE_SUBDIVISIONS,
+):
     """Loads a single audio file, converts to float64 mono, extracts frames, and writes JSON."""
     audio, sr = sf.read(wav_path, always_2d=False)
     if audio.ndim > 1:
         audio = np.mean(audio, axis=1)
     audio = audio.astype(np.float64)
 
-    features = extract_frame_pitch_and_amp_128(audio, sr)
+    features = extract_frame_pitch_and_amp_128(
+        audio,
+        sr,
+        quantize=quantize,
+        quantize_subdivisions=quantize_subdivisions,
+    )
     out_dir = os.path.dirname(out_json_path)
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
@@ -415,13 +465,19 @@ def extract_wav_to_json(wav_path:str, out_json_path:str):
         "sample_rate": int(sr),
         "bpm": BPM,
         "hop_seconds": HOP_SECONDS,
-        "unquantized_timing": True,
+        "quantized": bool(quantize),
+        "unquantized_timing": not bool(quantize),
+        "quantize_subdivisions": int(quantize_subdivisions) if quantize else None,
         "frames": features,
     }
     with open(out_json_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
 
-    print(f"Saved {len(features)} unquantized frames -> {out_json_path}")
+    if quantize:
+        mode_label = f"quantized (subdivisions={quantize_subdivisions}, 1/{quantize_subdivisions} beat)"
+    else:
+        mode_label = "unquantized"
+    print(f"Saved {len(features)} {mode_label} frames -> {out_json_path}")
     return out_json_path
 
 
@@ -430,29 +486,66 @@ def process_dataset_pair(
     val_wav="val.wav",
     train_json="train.json",
     val_json="val.json",
+    quantize=True,
+    quantize_subdivisions=DEFAULT_QUANTIZE_SUBDIVISIONS,
 ):
     """Processes explicit train and validation WAV streams into JSON feature files."""
     for wav_p, json_p in [(train_wav, train_json), (val_wav, val_json)]:
         if os.path.exists(wav_p):
-            extract_wav_to_json(wav_p, json_p)
+            extract_wav_to_json(
+                wav_p,
+                json_p,
+                quantize=quantize,
+                quantize_subdivisions=quantize_subdivisions,
+            )
         else:
             print(f"Skipping missing file: '{wav_p}'")
 
 
-def process_folder(input_glob="reaper_melody_stems/*.wav", out_dir="extracted_features"):
-    """Runs feature extraction across all matching audio files and writes JSON outputs."""
-    os.makedirs(out_dir, exist_ok=True)
-    files = sorted(glob.glob(input_glob))
-    print(f"Found {len(files)} audio files matching '{input_glob}'")
-
-    for path in files:
-        base = os.path.splitext(os.path.basename(path))[0]
-        out_path = os.path.join(out_dir, f"{base}_features.json")
-        extract_wav_to_json(path, out_path)
+def process_folder(
+    input_dir=".",
+    output_dir="extracted_json",
+    quantize=True,
+    quantize_subdivisions=DEFAULT_QUANTIZE_SUBDIVISIONS,
+):
+    """Processes all .wav files in a folder into JSON feature files."""
+    wav_files = sorted(glob.glob(os.path.join(input_dir, "*.wav")))
+    if not wav_files:
+        print(f"No .wav files found in '{input_dir}'")
+        return
+    for wav_p in wav_files:
+        stem = os.path.splitext(os.path.basename(wav_p))[0]
+        suffix = f"q{quantize_subdivisions}" if quantize else "unq"
+        out_p = os.path.join(output_dir, f"{stem}_120bpm_{suffix}.json")
+        extract_wav_to_json(
+            wav_p,
+            out_p,
+            quantize=quantize,
+            quantize_subdivisions=quantize_subdivisions,
+        )
 
 
 if __name__ == "__main__":
     if os.path.exists("train.wav") or os.path.exists("val.wav"):
-        process_dataset_pair()
+        # 1. 16th-note grid (subdivisions=4)
+        process_dataset_pair(
+            train_json="train_q16_120.json",
+            val_json="val_q16_120.json",
+            quantize=True,
+            quantize_subdivisions=GRID_SUBDIVISIONS_16TH,
+        )
+        # 2. 32nd-note grid (subdivisions=8)
+        process_dataset_pair(
+            train_json="train_q32_120.json",
+            val_json="val_q32_120.json",
+            quantize=True,
+            quantize_subdivisions=GRID_SUBDIVISIONS_32ND,
+        )
+        # 3. Unquantized timing
+        process_dataset_pair(
+            train_json="train_unq_120.json",
+            val_json="val_unq_120.json",
+            quantize=False,
+        )
     else:
-        process_folder()
+        process_folder(quantize=True, quantize_subdivisions=GRID_SUBDIVISIONS_16TH)
