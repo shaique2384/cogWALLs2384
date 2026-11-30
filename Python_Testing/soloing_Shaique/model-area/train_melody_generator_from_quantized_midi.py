@@ -8,9 +8,10 @@ import torch
 import torch.nn as nn
 from torch.nn import functional as F
 
-# 1. HYPERPARAMETERS & CLI ARGUMENTS (RTX 3060 TI 8GB + 16GB RAM + 8M C / 2M BUF)
+
+## 1. HYPERPARAMETERS & CLI ARGUMENTS (RTX 3060 TI 8GB + 16GB RAM + 16M CYCLE)
 parser = argparse.ArgumentParser(
-    description="Melody Transformer for 8m Solo / 6m Analysis / 2m Buffer / 8m Playback in Key of C"
+    description="Melody Transformer for 16m Cycle (8m Solo / 6m Analysis / 2m Buffer / 8m Playback) in Key of C"
 )
 parser.add_argument("-batch_size", type=int, default=256, help="Batch size (e.g., 128 or 256 with AMP on 8GB VRAM)")
 parser.add_argument("-block_size", type=int, default=128, help="Context window in tokens (128 for 32nd legato)")
@@ -31,13 +32,11 @@ parser.add_argument("-compile", action="store_true", help="Attempt torch.compile
 parser.add_argument("-train_tokens", type=str, default="train_tokens.txt", help="Training token stream or JSON file")
 parser.add_argument("-val_tokens", type=str, default="val_tokens.txt", help="Validation token stream or JSON file")
 parser.add_argument("-ckpt", type=str, default="solo_bot_c_8m_2buf.pt", help="Model weights checkpoint path (.pt)")
-
-# parse_known_args() ignores Jupyter's "--f=..." kernel flag
 args, _ = parser.parse_known_args()
 
 assert args.n_embd % args.n_head == 0, "n_embd must be divisible by n_head"
 
-# Musical & trading-phrase structure constants at 120 BPM (4/4 time)
+# Musical & 16-measure trading-phrase constants at 120 BPM (4/4 time)
 BPM = 120.0
 BEATS_PER_MEASURE = 4
 SECONDS_PER_MEASURE = (60.0 / BPM) * BEATS_PER_MEASURE    # 2.0s per measure at 120 BPM
@@ -45,6 +44,7 @@ SOLO_MEASURES = 8
 ANALYSIS_MEASURES = 6
 BUFFER_MEASURES = 2                                        # 4.0s compute buffer
 PLAYBACK_MEASURES = 8
+FULL_TRADE_CYCLE_MEASURES = SOLO_MEASURES + PLAYBACK_MEASURES  # 16m full human/AI trade cycle
 SOLO_QUARTERS = SOLO_MEASURES * BEATS_PER_MEASURE          # 32 quarter notes = 16.0s
 ANALYSIS_QUARTERS = ANALYSIS_MEASURES * BEATS_PER_MEASURE  # 24 quarter notes = 12.0s
 BUFFER_QUARTERS = BUFFER_MEASURES * BEATS_PER_MEASURE      # 8 quarter notes = 4.0s
@@ -77,17 +77,17 @@ if device == "cuda":
     torch.backends.cudnn.allow_tf32 = True
 
 print(
-    f"Device: {device} | Key: {TARGET_KEY} | Solo: {SOLO_MEASURES}m ({SOLO_QUARTERS}q) | "
-    f"Analysis: {ANALYSIS_MEASURES}m ({ANALYSIS_QUARTERS}q) + Buffer: {BUFFER_MEASURES}m ({BUFFER_QUARTERS}q) | "
-    f"Playback: {PLAYBACK_MEASURES}m ({PLAYBACK_QUARTERS}q) | AMP: {use_amp} ({amp_dtype}) | "
-    f"batch_size: {batch_size} | block_size: {block_size} | model: {n_layer}L/{n_head}H/{n_embd}D | "
-    f"cap: {args.max_hours:.2f}h | progress: every {args.log_every_mins:.1f}m",
+    f"Device: {device} | Key: {TARGET_KEY} | Cycle: {FULL_TRADE_CYCLE_MEASURES}m | "
+    f"Solo: {SOLO_MEASURES}m ({SOLO_QUARTERS}q) | Analysis: {ANALYSIS_MEASURES}m ({ANALYSIS_QUARTERS}q) + "
+    f"Buffer: {BUFFER_MEASURES}m ({BUFFER_QUARTERS}q) | Playback: {PLAYBACK_MEASURES}m ({PLAYBACK_QUARTERS}q) | "
+    f"AMP: {use_amp} ({amp_dtype}) | batch_size: {batch_size} | block_size: {block_size} | "
+    f"model: {n_layer}L/{n_head}H/{n_embd}D | cap: {args.max_hours:.2f}h | progress: every {args.log_every_mins:.1f}m",
     flush=True,
 )
 
 
 
-## 2. STRUCTURED MELODY TOKEN VOCABULARY (KEY OF C + 8M SOLO / 6M ANAL / 2M BUF / 8M PLAY)
+## 2. STRUCTURED MELODY TOKEN VOCABULARY (KEY OF C + 16M TRADING CYCLE)
 PITCH_TOKENS = [f"PITCH_{m}" for m in range(128)]
 REST_TOKENS = [f"REST_{d}" for d in range(1, 33)]     # grid steps up to 1 full bar of 32nds
 DUR_TOKENS = [f"DUR_{d}" for d in range(1, 33)]       # note durations in grid steps
@@ -117,19 +117,52 @@ encode_tokens = lambda tok_list: [token_to_id.get(t, token_to_id["<UNK>"]) for t
 decode_tokens = lambda id_list: [id_to_token[int(i)] for i in id_list]
 
 
-def frame_to_tokens(frame):
-    """Converts a frame dict (from train.json / val.json) into structured vocabulary tokens."""
-    toks = []
-    phase = frame.get("trade_phase")
-    if phase == "HUMAN_SOLO_8M_ANALYZE_6M" and frame.get("bar_in_solo_8m") == 1 and frame.get("beat_in_bar") == 0.0:
-        toks.append("SOLO_8M_START")
-    midi_note = frame.get("midi_note")
-    amp_128 = int(frame.get("amp_128", 0) or 0)
-    if midi_note is not None and amp_128 > 0:
-        vel_bucket = min(124, max(0, (amp_128 // 4) * 4))
-        toks.extend([f"PITCH_{int(midi_note)}", f"VEL_{vel_bucket}"])
-    else:
-        toks.append("REST_1")
+def frames_to_token_list(frames):
+    """Converts a list of frame dicts (from train.json / val.json) into structured vocabulary tokens."""
+    toks = ["KEY_C"]
+    prev_measure = None
+    prev_phase = None
+    in_bar = False
+
+    for fr in frames:
+        m_idx = fr.get("measure_idx")
+        phase = fr.get("trade_phase")
+
+        if m_idx != prev_measure:
+            if in_bar:
+                toks.append("BAR_END")
+                in_bar = False
+
+            if phase != prev_phase:
+                if prev_phase == "HUMAN_SOLO_8M_COMPUTE_2M":
+                    toks.extend(["BUF_2M_END", "SOLO_8M_END"])
+                elif prev_phase == "MODEL_PLAYBACK_8M":
+                    toks.append("PLAYBACK_8M_END")
+
+                if phase == "HUMAN_SOLO_8M_ANALYZE_6M":
+                    toks.extend(["SOLO_8M_START", "ANALYSIS_6M_START"])
+                elif phase == "HUMAN_SOLO_8M_COMPUTE_2M":
+                    toks.extend(["ANALYSIS_6M_END", "BUF_2M_START"])
+                elif phase == "MODEL_PLAYBACK_8M":
+                    toks.append("PLAYBACK_8M_START")
+
+            if m_idx is not None:
+                toks.append("BAR_START")
+                in_bar = True
+
+        prev_measure = m_idx
+        prev_phase = phase
+
+        midi_note = fr.get("midi_note")
+        amp_128 = int(fr.get("amp_128", 0) or 0)
+        if midi_note is not None and amp_128 > 0:
+            vel_bucket = min(124, max(0, (amp_128 // 4) * 4))
+            toks.extend([f"PITCH_{int(midi_note)}", f"VEL_{vel_bucket}"])
+        else:
+            toks.append("REST_1")
+
+    if in_bar:
+        toks.append("BAR_END")
     return toks
 
 
@@ -144,9 +177,7 @@ def load_token_stream(filename):
         with open(filename, "r", encoding="utf-8") as f:
             payload = json.load(f)
         if isinstance(payload, dict) and isinstance(payload.get("frames"), list):
-            tok_list = ["KEY_C"]
-            for fr in payload["frames"]:
-                tok_list.extend(frame_to_tokens(fr))
+            tok_list = frames_to_token_list(payload["frames"])
             return torch.tensor(encode_tokens(tok_list), dtype=torch.long)
 
     return None
@@ -364,6 +395,7 @@ def save_checkpoint(path, model_obj, step_idx, elapsed_sec):
             "analysis_measures": ANALYSIS_MEASURES,
             "buffer_measures": BUFFER_MEASURES,
             "playback_measures": PLAYBACK_MEASURES,
+            "full_trade_cycle_measures": FULL_TRADE_CYCLE_MEASURES,
             "solo_quarters": SOLO_QUARTERS,
             "analysis_quarters": ANALYSIS_QUARTERS,
             "buffer_quarters": BUFFER_QUARTERS,
@@ -409,13 +441,13 @@ if args.compile and hasattr(torch, "compile"):
 
 
 
-## 7. TRAINING LOOP WITH 4-HOUR TIME CAP, 5-MIN LOGS & PERIODIC CHECKPOINTS
+## 7. TRAINING LOOP WITH TIME CAP, PERIODIC LOGS & CHECKPOINTS
 optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=0.01)
 t0 = time.monotonic()
 last_progress_time = t0
 last_progress_step = start_step
-step = start_step
-last_saved_step = -1
+step = start_step - 1
+last_saved_step = start_step
 
 try:
     for step in range(start_step, max_iters):
@@ -479,10 +511,15 @@ try:
 
 finally:
     total_session_sec = time.monotonic() - t0
-    final_step = step + 1
-    if final_step != last_saved_step:
+    final_step = max(start_step, step + 1)
+    if final_step > last_saved_step:
         save_checkpoint(args.ckpt, model, final_step, prior_elapsed + total_session_sec)
-    print(f"Final checkpoint saved -> {args.ckpt} (step {final_step}, session {total_session_sec/60:.1f}m)", flush=True)
+        print(f"Final checkpoint saved -> {args.ckpt} (step {final_step})", flush=True)
+    print(
+        f"Training session finished at step {final_step} in {total_session_sec/60:.1f}m "
+        f"(total logged time: {(prior_elapsed + total_session_sec)/60:.1f}m).",
+        flush=True,
+    )
 
 
 
