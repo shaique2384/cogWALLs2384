@@ -194,3 +194,9 @@ code .
 # Create a Space-Free Symlink to the Spaced Folder
 ln -s "/path/with spaces/My_Objects" /home/shaique2384/pd_objects 
 # The symlink stays in /home/shaique2384 (your user home directory), not inside the target folder and not at the filesystem root (/).
+
+sudo apt install apt-transport-https gpgv wget
+wget https://launchpad.net
+sudo dpkg -i kxstudio-repos_11.2.0_all.deb
+sudo apt update
+sudo apt install sfizz
