@@ -1,0 +1,14 @@
+{
+  "source_file": "quantized_input.json",
+  "bpm": 120.0,
+  "key": "C",
+  "solo_measures": 8,
+  "analysis_measures": 6,
+  "buffer_measures": 2,
+  "playback_measures": 8,
+  "quantized": false,
+  "humanized_from_quantized": true,
+  "quantize_subdivisions": 8,
+  "predicted_tokens": [],
+  "frames": []
+}
