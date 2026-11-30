@@ -1,0 +1,489 @@
+#N canvas 0 23 1920 1035 12;
+#X obj 535 1188 dac~;
+#X obj 116 127 loadbang;
+#X floatatom 116 189 5 0 0 0 - - -;
+#X obj 98 254 /;
+#X obj 28 127 loadbang;
+#X msg 28 155 60000;
+#X floatatom 98 282 5 0 0 0 - - -;
+#X obj 98 213 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144 -1
+-1;
+#X text 82 95 BPM;
+#X obj 3147 1935 vsl 15 128 0 127 0 0 empty empty empty 0 -9 0 10 -262144
+-1 -1 0 1;
+#X obj 3120 1965 hsl 128 15 0 127 0 0 empty empty empty -2 -8 0 10
+-262144 -1 -1 0 1;
+#X obj 643 247 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 644 307 int 1;
+#X obj 715 348 + 1;
+#X floatatom 644 349 5 0 0 0 - - -;
+#X msg 573 273 -1;
+#X text 522 244 Reset;
+#X obj 573 247 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 643 212 metro;
+#X floatatom 686 183 5 0 0 0 - - -;
+#X obj 573 212 sel 0;
+#X obj 643 175 tgl 25 0 empty empty empty 17 7 0 10 -262144 -1 -1 0
+1;
+#X obj 644 416 + 1;
+#X obj 498 212 loadbang;
+#X obj 643 126 r ON;
+#X obj 292 45 tgl 25 0 empty empty empty 17 7 0 10 -262144 -1 -1 0
+1;
+#X obj 292 82 send ON;
+#X obj 58 616 sel 1;
+#X obj 58 646 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144 -4032
+-1;
+#X obj 96 710 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144 -1
+-1;
+#X obj 96 680 r New_Pattern;
+#X floatatom 692 578 5 0 0 0 - - -;
+#X obj 1406 434 + 1;
+#X obj 692 911 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1406 276 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 1406 309 int 1;
+#X obj 1482 352 + 1;
+#X floatatom 1406 351 5 0 0 0 - - -;
+#X msg 1335 275 -1;
+#X text 1284 246 Reset;
+#X obj 1335 249 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 1406 241 metro;
+#X floatatom 1448 212 5 0 0 0 - - -;
+#X obj 1335 214 sel 0;
+#X obj 1406 204 tgl 25 0 empty empty empty 17 7 0 10 -262144 -1 -1
+0 1;
+#X obj 1260 214 loadbang;
+#X obj 1406 100 r ON;
+#X obj 98 307 * 4;
+#X obj 98 335 send whole_time;
+#X obj 1448 100 r whole_time;
+#X obj 686 127 r whole_time;
+#X obj 96 732 random 100;
+#X obj 96 758 < 100;
+#X obj 96 791 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289 -1
+1 1;
+#X obj 57 837 spigot;
+#X obj 57 864 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144 -4032
+-1;
+#X obj 199 645 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 237 709 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 237 679 r New_Pattern;
+#X obj 237 731 random 100;
+#X obj 198 836 spigot;
+#X obj 198 863 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 237 790 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289
+-1 0 1;
+#X obj 338 644 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 376 708 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 376 678 r New_Pattern;
+#X obj 376 730 random 100;
+#X obj 376 789 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289
+-1 1 1;
+#X obj 337 835 spigot;
+#X obj 337 862 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 478 643 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 516 707 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 516 677 r New_Pattern;
+#X obj 516 729 random 100;
+#X obj 477 834 spigot;
+#X obj 477 861 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 516 788 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289
+-1 1 1;
+#X obj 621 643 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 659 707 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 659 677 r New_Pattern;
+#X obj 659 729 random 100;
+#X obj 659 788 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289
+-1 0 1;
+#X obj 620 834 spigot;
+#X obj 620 861 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 199 615 sel 2;
+#X obj 338 614 sel 3;
+#X obj 478 613 sel 4;
+#X obj 621 613 sel 5;
+#X obj 535 1083 receive~ kick;
+#X obj 641 1084 receive~ snare;
+#X obj 641 1109 *~ 0.5;
+#X obj 759 1109 *~ 0.5;
+#X obj 759 1084 receive~ hi;
+#X obj 692 993 send~ hi;
+#X msg 692 942 open hi.wav \, 1;
+#X obj 692 967 readsf~;
+#X obj 1549 713 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1549 779 readsf~;
+#X obj 535 1110 *~ 0.25;
+#X obj 237 757 < 30;
+#X obj 376 756 < 80;
+#X obj 516 755 < 70;
+#X obj 659 755 < 30;
+#X msg 1549 750 open snare.wav \, 1;
+#X obj 1549 806 send~ snare;
+#X obj 902 443 s New_Pattern;
+#X floatatom 902 295 5 0 0 0 - - -;
+#X obj 902 264 + 1;
+#X obj 902 382 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 902 358 del;
+#X obj 878 348 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X floatatom 902 208 5 0 0 0 - - -;
+#X obj 902 324 sel 1;
+#X obj 957 324 - 10;
+#X obj 957 264 r whole_time;
+#X obj 902 183 + 1;
+#X obj 957 293 / 4;
+#X obj 1402 714 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1402 780 readsf~;
+#X msg 1402 751 open kick.wav \, 1;
+#X obj 1402 807 send~ kick;
+#X obj 686 154 / 4;
+#X obj 644 384 % 4;
+#X obj 1402 645 sel 1;
+#X obj 1402 675 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X floatatom 1453 594 5 0 0 0 - - -;
+#X obj 1453 675 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1501 675 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1549 675 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1453 645 sel 2;
+#X obj 1501 645 sel 3;
+#X obj 1549 645 sel 4;
+#X obj 902 234 % 4;
+#X msg 116 162 100;
+#X text 698 97 Rhythm 1;
+#X obj 644 443 s rhythm1;
+#X text 1458 71 Rhythm 2;
+#X obj 1406 462 s rhythm2;
+#X obj 692 549 r rhythm2;
+#X obj 1453 565 r rhythm1;
+#X obj 1406 402 % 5;
+#X text 233 21 Turn Sequencer On/Off;
+#X obj 293 279 tgl 25 0 empty empty empty 17 7 0 10 -262144 -1 -1 1
+1;
+#X text 243 201 Generative On/Off;
+#X obj 293 316 send Gen_ON;
+#X obj 293 226 loadbang;
+#X msg 293 254 1;
+#X obj 1005 324 receive Gen_ON;
+#X obj 1005 354 tgl 25 0 empty empty empty 17 7 0 10 -262144 -1 -1
+1 1;
+#X obj 902 415 spigot;
+#X floatatom 952 208 5 1 9 0 - - -;
+#X obj 1000 144 loadbang;
+#X msg 1000 172 8;
+#X msg 952 172 4;
+#X text 956 94 Change pattern;
+#X text 934 116 every 1 or 2 measure(s);
+#X text 573 522 You can add more if you are feeling spicy!;
+#X text 688 500 Up to 9;
+#X text 853 12 [Blank] against 4 polyrhythm;
+#X floatatom 1738 129 5 1 9 0 - - -;
+#X obj 1738 70 loadbang;
+#X text 1672 70 Against;
+#X floatatom 1604 130 5 1 9 0 - - -;
+#X obj 1604 71 loadbang;
+#X text 1663 19 Preset is;
+#X text 1657 38 5 against 2;
+#X msg 1604 100 5;
+#X msg 1738 99 2;
+#X obj 763 643 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 801 707 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 801 677 r New_Pattern;
+#X obj 801 729 random 100;
+#X obj 762 834 spigot;
+#X obj 762 861 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 801 788 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289
+-1 1 1;
+#X obj 902 642 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 940 706 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 940 676 r New_Pattern;
+#X obj 940 728 random 100;
+#X obj 940 787 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289
+-1 0 1;
+#X obj 901 833 spigot;
+#X obj 901 860 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1042 641 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1080 705 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 1080 675 r New_Pattern;
+#X obj 1080 727 random 100;
+#X obj 1041 832 spigot;
+#X obj 1041 859 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1080 786 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289
+-1 1 1;
+#X obj 1185 641 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 1223 705 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 1223 675 r New_Pattern;
+#X obj 1223 727 random 100;
+#X obj 1223 786 tgl 30 0 empty empty empty 17 7 0 10 -262144 -33289
+-1 0 1;
+#X obj 1184 832 spigot;
+#X obj 1184 859 bng 25 250 50 0 empty empty empty 17 7 0 10 -262144
+-4032 -1;
+#X obj 940 754 < 80;
+#X obj 1223 753 < 30;
+#X obj 763 613 sel 6;
+#X obj 902 612 sel 7;
+#X obj 1042 611 sel 8;
+#X obj 1185 611 sel 9;
+#X obj 1738 163 del 1;
+#X obj 1738 192 bng 15 250 50 0 empty empty empty 17 7 0 10 -262144
+-1 -1;
+#X obj 1448 148 / 5;
+#X obj 1448 180 / 2;
+#X obj 1738 217 s update;
+#X obj 184 128 r update;
+#X obj 1604 218 s division2;
+#X obj 1483 382 r division2;
+#X msg 1780 99 1;
+#X text 1817 97 < Clicking 1 here will result in 4 in the "[blank]
+against 4", f 61;
+#X text 1819 124 For example \, 5 against 4 means 5 notes within 4
+quarter notes, f 62;
+#X obj 801 755 < 60;
+#X obj 1080 754 < 50;
+#X text 1882 153 Clicking 2 will result in "[blank] against 2", f
+46;
+#X text 1670 99 Change >;
+#X text 1646 129 < Change;
+#X text 636 37 This patcher is purposely bare-bone so customize further
+according to your style!, f 89;
+#X connect 1 0 133 0;
+#X connect 2 0 3 1;
+#X connect 2 0 7 0;
+#X connect 3 0 6 0;
+#X connect 4 0 5 0;
+#X connect 5 0 3 0;
+#X connect 6 0 47 0;
+#X connect 7 0 3 0;
+#X connect 11 0 12 0;
+#X connect 12 0 13 0;
+#X connect 12 0 14 0;
+#X connect 13 0 12 1;
+#X connect 14 0 115 0;
+#X connect 14 0 122 0;
+#X connect 15 0 12 0;
+#X connect 17 0 15 0;
+#X connect 18 0 11 0;
+#X connect 19 0 18 1;
+#X connect 20 0 17 0;
+#X connect 21 0 18 0;
+#X connect 21 0 20 0;
+#X connect 22 0 135 0;
+#X connect 23 0 17 0;
+#X connect 24 0 21 0;
+#X connect 25 0 26 0;
+#X connect 27 0 28 0;
+#X connect 28 0 54 0;
+#X connect 29 0 51 0;
+#X connect 30 0 29 0;
+#X connect 31 0 27 0;
+#X connect 31 0 84 0;
+#X connect 31 0 85 0;
+#X connect 31 0 86 0;
+#X connect 31 0 87 0;
+#X connect 31 0 198 0;
+#X connect 31 0 199 0;
+#X connect 31 0 200 0;
+#X connect 31 0 201 0;
+#X connect 32 0 137 0;
+#X connect 33 0 94 0;
+#X connect 34 0 35 0;
+#X connect 35 0 36 0;
+#X connect 35 0 37 0;
+#X connect 36 0 35 1;
+#X connect 37 0 140 0;
+#X connect 38 0 35 0;
+#X connect 40 0 38 0;
+#X connect 41 0 34 0;
+#X connect 42 0 41 1;
+#X connect 43 0 40 0;
+#X connect 44 0 41 0;
+#X connect 44 0 43 0;
+#X connect 45 0 40 0;
+#X connect 46 0 44 0;
+#X connect 47 0 48 0;
+#X connect 49 0 204 0;
+#X connect 50 0 121 0;
+#X connect 51 0 52 0;
+#X connect 52 0 53 0;
+#X connect 53 0 54 1;
+#X connect 54 0 55 0;
+#X connect 55 0 33 0;
+#X connect 56 0 60 0;
+#X connect 57 0 59 0;
+#X connect 58 0 57 0;
+#X connect 59 0 99 0;
+#X connect 60 0 61 0;
+#X connect 61 0 33 0;
+#X connect 62 0 60 1;
+#X connect 63 0 68 0;
+#X connect 64 0 66 0;
+#X connect 65 0 64 0;
+#X connect 66 0 100 0;
+#X connect 67 0 68 1;
+#X connect 68 0 69 0;
+#X connect 69 0 33 0;
+#X connect 70 0 74 0;
+#X connect 71 0 73 0;
+#X connect 72 0 71 0;
+#X connect 73 0 101 0;
+#X connect 74 0 75 0;
+#X connect 75 0 33 0;
+#X connect 76 0 74 1;
+#X connect 77 0 82 0;
+#X connect 78 0 80 0;
+#X connect 79 0 78 0;
+#X connect 80 0 102 0;
+#X connect 81 0 82 1;
+#X connect 82 0 83 0;
+#X connect 83 0 33 0;
+#X connect 84 0 56 0;
+#X connect 85 0 63 0;
+#X connect 86 0 70 0;
+#X connect 87 0 77 0;
+#X connect 88 0 98 0;
+#X connect 89 0 90 0;
+#X connect 90 0 0 0;
+#X connect 90 0 0 1;
+#X connect 91 0 0 0;
+#X connect 91 0 0 1;
+#X connect 92 0 91 0;
+#X connect 94 0 95 0;
+#X connect 95 0 93 0;
+#X connect 96 0 103 0;
+#X connect 97 0 104 0;
+#X connect 98 0 0 0;
+#X connect 98 0 0 1;
+#X connect 99 0 62 0;
+#X connect 100 0 67 0;
+#X connect 101 0 76 0;
+#X connect 102 0 81 0;
+#X connect 103 0 97 0;
+#X connect 106 0 112 0;
+#X connect 107 0 106 0;
+#X connect 108 0 149 0;
+#X connect 109 0 108 0;
+#X connect 111 0 132 0;
+#X connect 112 0 109 0;
+#X connect 112 0 110 0;
+#X connect 113 0 109 1;
+#X connect 114 0 116 0;
+#X connect 115 0 111 0;
+#X connect 116 0 113 0;
+#X connect 117 0 119 0;
+#X connect 118 0 120 0;
+#X connect 119 0 118 0;
+#X connect 121 0 19 0;
+#X connect 122 0 22 0;
+#X connect 123 0 124 0;
+#X connect 124 0 117 0;
+#X connect 125 0 123 0;
+#X connect 125 0 129 0;
+#X connect 125 0 130 0;
+#X connect 125 0 131 0;
+#X connect 126 0 96 0;
+#X connect 127 0 117 0;
+#X connect 128 0 96 0;
+#X connect 129 0 126 0;
+#X connect 130 0 127 0;
+#X connect 131 0 128 0;
+#X connect 132 0 107 0;
+#X connect 133 0 2 0;
+#X connect 138 0 31 0;
+#X connect 139 0 125 0;
+#X connect 140 0 32 0;
+#X connect 142 0 144 0;
+#X connect 145 0 146 0;
+#X connect 146 0 142 0;
+#X connect 147 0 148 0;
+#X connect 148 0 149 1;
+#X connect 149 0 105 0;
+#X connect 150 0 132 1;
+#X connect 151 0 152 0;
+#X connect 152 0 150 0;
+#X connect 153 0 150 0;
+#X connect 159 0 205 1;
+#X connect 159 0 202 0;
+#X connect 160 0 167 0;
+#X connect 162 0 204 1;
+#X connect 162 0 202 0;
+#X connect 162 0 208 0;
+#X connect 163 0 166 0;
+#X connect 166 0 162 0;
+#X connect 167 0 159 0;
+#X connect 168 0 172 0;
+#X connect 169 0 171 0;
+#X connect 170 0 169 0;
+#X connect 171 0 213 0;
+#X connect 172 0 173 0;
+#X connect 173 0 33 0;
+#X connect 174 0 172 1;
+#X connect 175 0 180 0;
+#X connect 176 0 178 0;
+#X connect 177 0 176 0;
+#X connect 178 0 196 0;
+#X connect 179 0 180 1;
+#X connect 180 0 181 0;
+#X connect 181 0 33 0;
+#X connect 182 0 186 0;
+#X connect 183 0 185 0;
+#X connect 184 0 183 0;
+#X connect 185 0 214 0;
+#X connect 186 0 187 0;
+#X connect 187 0 33 0;
+#X connect 188 0 186 1;
+#X connect 189 0 194 0;
+#X connect 190 0 192 0;
+#X connect 191 0 190 0;
+#X connect 192 0 197 0;
+#X connect 193 0 194 1;
+#X connect 194 0 195 0;
+#X connect 195 0 33 0;
+#X connect 196 0 179 0;
+#X connect 197 0 193 0;
+#X connect 198 0 168 0;
+#X connect 199 0 175 0;
+#X connect 200 0 182 0;
+#X connect 201 0 189 0;
+#X connect 202 0 203 0;
+#X connect 203 0 206 0;
+#X connect 204 0 205 0;
+#X connect 205 0 42 0;
+#X connect 207 0 133 0;
+#X connect 209 0 140 1;
+#X connect 210 0 159 0;
+#X connect 213 0 174 0;
+#X connect 214 0 188 0;
