@@ -9,26 +9,26 @@ import torch.nn as nn
 from torch.nn import functional as F
 
 
-# ==============================================================================
-# 1. HYPERPARAMETERS & CLI ARGUMENTS (RTX 3060 TI 8GB + 16GB RAM + 8M C / 2M BUF)
-# ==============================================================================
+
+## 1. HYPERPARAMETERS & CLI ARGUMENTS (RTX 3060 TI 8GB + 16GB RAM + 8M C / 2M BUF)
 parser = argparse.ArgumentParser(
     description="Train Unquantizer GPT from Quantized Frame Features (train.json/val.json) -> Unquantized Labels"
 )
-parser.add_argument("-batch_size", type=int, default=256, help="Batch size (e.g., 128 or 256 with AMP on 8GB VRAM)")
+parser.add_argument("-batch_size", type=int, default=64, help="Batch size for 8GB VRAM (default: 64)")
 parser.add_argument("-block_size", type=int, default=128, help="Context window in frames/tokens (128 for 32nd legato)")
 parser.add_argument("-max_iters", type=int, default=25000, help="Upper bound on training steps")
-parser.add_argument("-max_hours", type=float, default=4.0, help="Wall-clock training budget in hours (default: 4.0)")
-parser.add_argument("-eval_iters", type=int, default=200, help="Batches per train/val loss evaluation")
+parser.add_argument("-max_hours", type=float, default=2.5, help="Wall-clock training budget in hours (default: 2.5)")
+parser.add_argument("-eval_iters", type=int, default=100, help="Batches per train/val loss evaluation")
 parser.add_argument("-eval_every", type=int, default=1000, help="Evaluate loss every N steps")
 parser.add_argument("-save_every", type=int, default=2500, help="Save periodic checkpoint every N steps")
+parser.add_argument("-log_every_mins", type=float, default=5.0, help="Print progress every N minutes")
 parser.add_argument("-lr", type=float, default=3e-4, help="Peak AdamW learning rate")
 parser.add_argument("-grad_clip", type=float, default=1.0, help="Gradient norm clip threshold (0 to disable)")
 parser.add_argument("-cosine_lr", action="store_true", help="Use warmup + cosine LR decay over max_iters")
 parser.add_argument("-n_embd", type=int, default=512, help="Embedding dimension (divisible by n_head)")
 parser.add_argument("-n_layer", type=int, default=10, help="Number of Transformer decoder blocks")
 parser.add_argument("-n_head", type=int, default=8, help="Number of attention heads")
-parser.add_argument("-dropout", type=float, default=0.15, help="Dropout rate")
+parser.add_argument("-dropout", type=float, default=0.25, help="Dropout rate (default: 0.25)")
 parser.add_argument("-no_amp", action="store_true", help="Disable CUDA mixed precision (AMP)")
 parser.add_argument("-compile", action="store_true", help="Attempt torch.compile for extra kernel speed")
 parser.add_argument("-train_q_json", type=str, default="train.json", help="Quantized train JSON (quantize=True)")
@@ -46,7 +46,7 @@ parser.add_argument(
     help="Unquantized val JSON labels (quantize=False)",
 )
 parser.add_argument("-ckpt", type=str, default="unquantizer_c_8m_2buf.pt", help="Model weights checkpoint path (.pt)")
-args = parser.parse_args()
+args, _ = parser.parse_known_args()
 
 assert args.n_embd % args.n_head == 0, "n_embd must be divisible by n_head"
 
@@ -75,6 +75,7 @@ grad_clip = args.grad_clip
 eval_iters = args.eval_iters
 eval_every = args.eval_every
 save_every = args.save_every
+log_every_sec = max(10.0, args.log_every_mins * 60.0)
 n_embd = args.n_embd
 n_layer = args.n_layer
 n_head = args.n_head
@@ -93,13 +94,13 @@ print(
     f"Device: {device} | Key: {TARGET_KEY} | Solo: {SOLO_MEASURES}m ({SOLO_QUARTERS}q) | "
     f"Analysis: {ANALYSIS_MEASURES}m ({ANALYSIS_QUARTERS}q) + Buffer: {BUFFER_MEASURES}m ({BUFFER_QUARTERS}q) | "
     f"Playback: {PLAYBACK_MEASURES}m ({PLAYBACK_QUARTERS}q) | AMP: {use_amp} ({amp_dtype}) | "
-    f"batch_size: {batch_size} | block_size: {block_size} | model: {n_layer}L/{n_head}H/{n_embd}D"
+    f"batch_size: {batch_size} | block_size: {block_size} | model: {n_layer}L/{n_head}H/{n_embd}D | "
+    f"dropout: {dropout} | cap: {args.max_hours:.2f}h | progress: every {args.log_every_mins:.1f}m"
 )
 
 
-# ==============================================================================
-# 2. STRUCTURED MELODY & MICRO-TIMING VOCABULARY
-# ==============================================================================
+
+## 2. STRUCTURED MELODY & MICRO-TIMING VOCABULARY
 PITCH_TOKENS = [f"PITCH_{m}" for m in range(128)] + ["PITCH_SILENCE"]
 VEL_TOKENS = [f"VEL_{v}" for v in range(0, 128, 4)]  # 32 velocity buckets (0..124)
 # Micro-timing offset buckets (in grid subdivisions, -16 to +16 around quantized grid)
@@ -189,18 +190,15 @@ def frames_to_feature_and_label_tokens(q_frames, unq_frames, subdivisions=8):
             x_ids.append(m_id)
             y_ids.append(m_id)
 
-        # Quantized input feature pair (pitch, velocity)
         q_note = qf.get("midi_note")
         q_pitch_tok = f"PITCH_{int(q_note)}" if q_note is not None else "PITCH_SILENCE"
         q_vel_tok = _vel_bucket_token(qf.get("amp_128", 0))
 
-        # Unquantized human target triple (pitch, velocity, micro-timing offset)
         u_note = uf.get("midi_note")
         u_pitch_tok = f"PITCH_{int(u_note)}" if u_note is not None else "PITCH_SILENCE"
         u_vel_tok = _vel_bucket_token(uf.get("amp_128", 0))
         u_off_tok = _offset_bucket_token(q_beat, u_raw_beat, subdivisions=subdivisions)
 
-        # Pad X's 3rd slot with <PAD> so X and Y stay 1-to-1 aligned per frame
         x_ids.extend([
             token_to_id.get(q_pitch_tok, token_to_id["<UNK>"]),
             token_to_id.get(q_vel_tok, token_to_id["<UNK>"]),
@@ -226,12 +224,11 @@ def load_paired_dataset(q_json_path, unq_json_path):
     with open(unq_json_path, "r", encoding="utf-8") as fu:
         u_payload = json.load(fu)
 
-    subdiv = q_payload.get("quantize_subdivisions") or 8
-    x_tensor, y_tensor = frames_to_feature_and_label_tokens(
-        q_payload.get("frames", []),
-        u_payload.get("frames", []),
-        subdivisions=subdiv,
-    )
+    q_frames = q_payload["frames"] if isinstance(q_payload, dict) else q_payload
+    u_frames = u_payload["frames"] if isinstance(u_payload, dict) else u_payload
+    subdiv = (q_payload.get("quantize_subdivisions") if isinstance(q_payload, dict) else None) or 8
+
+    x_tensor, y_tensor = frames_to_feature_and_label_tokens(q_frames, u_frames, subdivisions=subdiv)
     del q_payload, u_payload
     gc.collect()
 
@@ -253,9 +250,8 @@ print(
 )
 
 
-# ==============================================================================
-# 3. PAIRED BATCH SAMPLER (QUANTIZED FEATURES X -> UNQUANTIZED LABELS Y)
-# ==============================================================================
+
+## 3. PAIRED BATCH SAMPLER (QUANTIZED FEATURES X -> UNQUANTIZED LABELS Y)
 def get_batch(split):
     """Samples aligned (B, T) quantized feature inputs X and (B, T) unquantized label targets Y."""
     src_x, src_y = (train_X, train_Y) if split == "train" else (val_X, val_Y)
@@ -281,9 +277,8 @@ def get_lr(step_idx):
     return min_lr + coeff * (learning_rate - min_lr)
 
 
-# ==============================================================================
-# 4. LOSS ESTIMATION
-# ==============================================================================
+
+## 4. LOSS ESTIMATION
 @torch.no_grad()
 def estimate_loss():
     out = {}
@@ -300,9 +295,8 @@ def estimate_loss():
     return out
 
 
-# ==============================================================================
-# 5. GPT ARCHITECTURE (SAME PRE-NORM DECODER AS MELODY GENERATOR)
-# ==============================================================================
+
+## 5. GPT ARCHITECTURE (SAME PRE-NORM DECODER AS MELODY GENERATOR)
 class Head(nn.Module):
     """Single causal self-attention head."""
 
@@ -453,9 +447,8 @@ def save_checkpoint(path, model_obj, step_idx, elapsed_sec):
     )
 
 
-# ==============================================================================
-# 6. INITIALIZE MODEL & OPTIONAL CHECKPOINT RESUME
-# ==============================================================================
+
+## 6. INITIALIZE MODEL & OPTIONAL CHECKPOINT RESUME
 model = GPTLanguageModel(vocab_size).to(device)
 num_params = sum(p.numel() for p in model.parameters()) / 1e6
 print(f"Unquantizer GPT parameters: {num_params:.2f}M")
@@ -484,12 +477,14 @@ if args.compile and hasattr(torch, "compile"):
         print(f"torch.compile skipped ({exc}); using eager mode.")
 
 
-# ==============================================================================
-# 7. TRAINING LOOP WITH 4-HOUR TIME CAP & PERIODIC CHECKPOINTS
-# ==============================================================================
+
+## 7. TRAINING LOOP WITH TIME CAP, PROGRESS LOGS & PERIODIC CHECKPOINTS
 optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=0.01)
 t0 = time.monotonic()
+last_log_t = t0
+last_log_step = start_step
 step = start_step
+last_loss_val = None
 
 try:
     for step in range(start_step, max_iters):
@@ -528,6 +523,22 @@ try:
                 torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
             optimizer.step()
 
+        last_loss_val = float(loss.item())
+        now_t = time.monotonic()
+        if (now_t - last_log_t) >= log_every_sec:
+            dt_log = max(1e-6, now_t - last_log_t)
+            steps_since_log = (step + 1) - last_log_step
+            rem_min = max(0.0, (max_seconds - elapsed) / 60.0)
+            est_steps_rem = int(rem_min * 60.0 * (steps_since_log / dt_log))
+            print(
+                f"[progress {args.log_every_mins:.0f}m] step: {step + 1}/{max_iters} "
+                f"(+{(step + 1) - start_step} session) | elapsed: {elapsed/60:.1f}m "
+                f"| rem budget: {rem_min:.1f}m (~{est_steps_rem} steps) | "
+                f"speed: {steps_since_log / dt_log:.2f} step/s | loss: {last_loss_val:.3f}"
+            )
+            last_log_t = now_t
+            last_log_step = step + 1
+
         if save_every > 0 and step > start_step and (step % save_every == 0):
             save_checkpoint(args.ckpt, model, step + 1, prior_elapsed + elapsed)
             print(f"Periodic checkpoint saved -> {args.ckpt} (step {step + 1})")
@@ -538,36 +549,10 @@ finally:
     print(f"Final checkpoint saved -> {args.ckpt} (step {step + 1}, session {total_session_sec/60:.1f}m)")
 
 
-# ==============================================================================
-# 8. SAMPLE UNQUANTIZED HUMANIZED TOKENS FROM VAL WINDOW
-# ==============================================================================
+
+## 8. SAMPLE UNQUANTIZED HUMANIZED TOKENS FROM VAL WINDOW
 raw_gen_model = getattr(model, "_orig_mod", model)
 sample_q = val_X[:block_size].unsqueeze(0).to(device)
 pred_ids = raw_gen_model.humanize_sequence(sample_q, temperature=0.8)[0].tolist()
 print("Sample quantized input :", " ".join(decode_tokens(sample_q[0, :32].tolist())))
 print("Sample unquantized out :", " ".join(decode_tokens(pred_ids[:32])))
-
-# ==============================================================================
-# 9. BASH RUN COMMANDS
-# ==============================================================================
-# Primary cranked run on RTX 3060 Ti (4-hour cap, batch_size=256, block_size=128):
-# python train_unquantized_from_quantized.py \
-#   -train_q_json train.json \
-#   -val_q_json val.json \
-#   -train_unq_json unquantized_train.json \
-#   -val_unq_json unquantized_val.json \
-#   -batch_size 256 \
-#   -block_size 128 \
-#   -max_hours 4.0 \
-#   -ckpt unquantizer_c_8m_2buf.pt
-#
-# Safer VRAM fallback if 8 GB VRAM gets tight at batch_size=256:
-# python train_unquantized_from_quantized.py \
-#   -train_q_json train.json \
-#   -val_q_json val.json \
-#   -train_unq_json unquantized_train.json \
-#   -val_unq_json unquantized_val.json \
-#   -batch_size 128 \
-#   -block_size 128 \
-#   -max_hours 4.0 \
-#   -ckpt unquantizer_c_8m_2buf.pt
