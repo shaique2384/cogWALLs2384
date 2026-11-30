@@ -1,180 +1,263 @@
-# Agenda
+# Backpropagation & Matrix Calculus Study Guide
 
-- Big Picture
-- Multivariable Calculus Review
-- Neuron as Function
-- Jacobians & NNs
-- Gradient Descent
-- Back Propagation
-- BP as Matrix Calculus 
+## Agenda
+1. **Big Picture**
+2. **Multivariable Calculus Review**
+3. **Neuron as a Function**
+4. **Jacobians & NNs**
+5. **Gradient Descent**
+6. **Backpropagation**
+7. **Backpropagation as Matrix Calculus**
+   * *All Matrix Calculus is Multivariable Calculus*
+   * *Not all Multivariable Calculus is Matrix Calculus*
 
-*```All Matrix Calculus Is Multivariable Calculus```
-*```Not All Multivariable Calculus is Matrix Calculus```
+---
 
+## Notations
+* $m$ = size of training set
+* $n$ = number of input variables
+* $L$ = total number of layers in the neural network
+* $l$ = identifier for a specific layer
+* $W^l$ = weights connecting into layer $l$ (e.g., $W^2$ goes from layer 1 $\to$ layer 2)
+* $b^l$ = bias vector for layer $l$
+* $\vec{x}$ = input vector for a training sample
+* $x_i$ = a single input feature element within the input vector
 
-# Notations
+---
 
-- m = size of train set
-- n = amt. of input vars
-- L = amt. of layers in NN; 
-- - .l = specific layer
-- W^l = weight(s), l = layer going into; ```layer1->layer2``` vs ```layer(n-1)—>layer(n)```
-- - —>w^2–>O2; 
-- - O(n-1)—>w^n=On; 
-- - b^l = bias for layer l; for the above case bias is for l2 and ln
-- Xi = single input variable; each of our training samples have one input variables
+## Big Picture
+* **NNs as Functions:** A neural network is simply a large, nested function composed of smaller differentiable functions.
+* **Optimizing the Network:** Our goal is to minimize a cost function by calculating gradients like $\frac{\partial C}{\partial W^l}$ and updating the model parameters.
+* **Gradient Descent Geometry:** Gradient descent finds the local minima over a multi-dimensional error surface. Solid geometry, topology, and manifolds describe these structures mathematically.
 
-
-# Big Picture
-
-- NNs as functions; a big ```Fancy Function``` made up of small ones
-- Just a big calculus problem
-- - All about minimizing the cost function; some form of d(S(cost)/d(S(W)); we tweak the parameters and get finalized the model.
-- Gradient descent gives us the minima of the gradient in a set of dimensions; ```Solid Geometry``` is the key, hence topology and manifolds.
-
-If the curve of the cost function;
-
+### Cost Function Surface Visualization
+```
     |           |
     |           |
     |           |
     \           /
      \         /
       (       )
-       \_   _/       
+       \_   _/
          -.-
-```minima    * ```
+```
 
-```Input``` is usually a big ```Vector``` ; X=[[x1],[x2],[x3],…,[xn]] or,
-$$
-\vec{x} = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_n \end{bmatrix}
-$$
+* **Input Format:** Inputs are represented as high-dimensional vectors:
+  $$\vec{x} = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_n \end{bmatrix}$$
+* **Output:** Depending on the task, the output can be a single scalar (regression), a boolean value (binary classification), or a probability vector representing class probabilities.
+* **Historical Context:** Rumelhart, Hinton, and Williams' 1986 paper, *"Learning Representations by Back-propagating Errors"*, popularized this framework and laid the foundation for modern deep learning architectures.
 
-```Output``` can be so many things; for image classification a resultant vector of probabilities and we choose the biggest one, for others it can be a scalar, a boolean etc.
+---
 
+## Multivariable Calculus Review
 
-Rumelhart, Hinton and William’s paper “Learning Representations by Back-propagating Errors” in 1986 and re launched interest (and funding) for neural networks; Some older maths including Markova chain but being applied recently in much more novel ways and it’s not super big stretch from this to the cutting edge.
+### Gradients ($\mathbb{R}^n \to \mathbb{R}^1$)
+Takes a vector of $n$ dimensions and maps it to a single scalar value.  
+*Example:*  
+$$F(x,y) = x^2 + \cos(y)$$
+$$\nabla F(x,y) = \begin{bmatrix} \frac{\partial F}{\partial x} \\ \frac{\partial F}{\partial y} \end{bmatrix} = \begin{bmatrix} 2x \\ -\sin(y) \end{bmatrix}$$
 
-# Matrix Calculus
-## [Review]
-- Gradients ( $\mathbb{R}^n \rightarrow  \mathbb{R}^1$ ); ```Takes in a Vector of n rows and Returns a Scalar```. I.e;
+### Jacobians ($\mathbb{R}^n \to \mathbb{R}^m$)
+When mapping a vector to another vector, the derivative of every output component with respect to every input component forms the **Jacobian Matrix**.
 
-- $F(x,y)=x^2+cos(y)$
-- $\partial F_{(x,y)}/\partial x = \begin{bmatrix} 2x \\ -sin(x) \end{bmatrix}$
-- Jacobians ( $\mathbb{R}^n \rightarrow  \mathbb{R}^{n|m}$ )
-- Jacobian Chain Rule 
+### Jacobian Chain Rule
+Given $\vec{y} = \vec{g}(\vec{x})$ and $\vec{z} = \vec{f}(\vec{y})$:
+$$\mathbf{J}_{\vec{f} \circ \vec{g}}(\vec{x}) = \mathbf{J}_{\vec{f}}(\vec{g}(\vec{x})) \cdot \mathbf{J}_{\vec{g}}(\vec{x})$$
 
-# Neuron
-## [Feed Forward]
+---
 
-- Inputs are dot product.
-- Visual example;
-$
-\begin{bmatrix}
-x_1 & - & w_1 & \rightarrow \\
-x_2 & - & w_2 & \rightarrow \\
-x_3 & - & w_3 & \rightarrow & [\mathbb{N}] \\
-\vdots & - & \vdots & \ddots \\
-x_n & --- & w_n & \rightarrow \end{bmatrix} 
-$
-- Our neuron will take the Weighted Sum; $\sigma( \sum_{k=1}^{n} x_iw_i + b)$ 
-- The symbol $b$ stands for bias, a scalar that is added to the sum to tweak the output.
-- The $\sigma$ at the start represents the sigmoid function or activation function.
-- The sigmoid function is a little more old now, not so popular, rectified linear linear unit or relu is more popular these days and a neural network with no nonlinear activation can be proven to be equal to linear regression.
-- Exact Mathematical Definition:
-$$
-f(x)=\begin{cases}0&\text{if }x<0\\
-x&\text{if }x\ge0\end{cases}
-$$
-- Compact Maximum Form:
-$$
-f(x)=\max(0,x)
-$$
-- This is one kind of exponentiate function like the torch.exp(tensor) but keeping x as is(not shoving inside $e^x$)
-- It's like a rectifier, refering to amplification, rectifying all the negative values of x. tensor.mask() which takes in boolean can be helpful where we just put a conditional where tensor[i]=>0, and it should take the positive tensor[i] values for tensor.rand(m,n,...).
-- This is basically, an element wise multiplication or dot product between the matrix containing our inputs and weighted sum. For example;
-- If $\vec{x}=\begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_n\end{bmatrix}\text{, }\vec{w}=\begin{bmatrix}w_1\\w_2\\w_3\\\vdots\\w_n\end{bmatrix}
-\text{, Sigmoid Activation Function; }
-\vec{x}^T\cdot\vec{w} \text{ or, } {\begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_n\end{bmatrix}}^T\cdot\begin{bmatrix}w_1\\w_2\\w_3\\\vdots\\w_n\end{bmatrix}$
-- We can simplify the sigmoid function from weighted sum to matrix dot products;
-$$\sigma({\vec{X}}^T\cdot\vec{W}+b)$$
-- The function occurs in two stages;
-  1. First we assign $({\vec{X}}^T\cdot\vec{W}+b)$ to variable $\mathbf{Z}$
-  2. Then we put $\mathbf{Z}$ into the sigmoid function $\sigma{()}$ and assign to activation $\mathbf{a}$ so that $\mathbf{a}=\sigma{(\mathbf{Z})}$
-- We will encounter more superscripts and subscripts when we will deal with multiple neurons.
-- The sigmoid function takes in a vector and returns a scalar because ${\vec{X}}^T\cdot\vec{W}$ gives a scalar. It collapses the input vector $\vec{X}$ into rank 0. We end up with only one unit vector where direction becomes redundant; therefore a scalar. 
-- That's all it is, that's all a single neuron or node does.
-# Layer Of NN
-- Weight representation for a layer of neurons|nodes is not as straight forward. Multiple weights are involved as strings to connect each $x_i$ with nwurons|nodes of one layer.
-- To locate the weight in the context of the totality the notation $\mathbf{W}_{jk}^l$ is used. 
-  - It denotes a single weight of such system where $l$ is the index of the layer $W$ is going to, $j$ is the index of the neuron in $layer_l$ it is going to and $k$ is the index of the node in layer $layer_{(l-1)}$ 
-- The index of the node the weight is going to implies as follows;
-$$
-\mathbf{W}_{jk}^l\implies j^{th}row,l^{th}col
-$$
-- Biases $b$ are usually same for the nodes in the same layer and denoted by $b^l$ where $l$ is the index of the layer as stated before; it usually equals to a scalar.
-- If bias for different nodes are different they are written as $b^l_i$ where $i$ is the index of the node in $layer_l$.
-- Each node in the first layer receives the wighted sum from all the $x_i$ of $vec{v}$ and their weights. 
-- Connecting $n$ number of inputs with $m$ number of nodes in layer $l=1$ will require $m\times n$ number of $\mathbf{W}_{i0}^1$ weights and therefore $m$ number of weighted sums for that many nodes.
-- So for node $\mathbf{N}_j$ activation from input when $k$ is ommitted as $k=0$;
-$$
-a_j=\sigma({\begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_n\end{bmatrix}}^T\cdot\begin{bmatrix}w_{j1}^1\\w_{j2}^1\\w_{j3}^1\\\vdots\\w_{jn}^1\end{bmatrix}+b^1)
-$$
-- The output from layer l=1 is a vector $\mathbb{R}^m$ containing m number of outputs;
-$$
-\begin{bmatrix}a_1^1\\a_1^1\\a_1^1\\\vdots\\a_1^1\end{bmatrix}=\begin{bmatrix}\sigma({\begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_n\end{bmatrix}}^T\cdot\begin{bmatrix}w_{11}^1\\w_{12}^1\\w_{13}^1\\\vdots\\w_{1n}^1\end{bmatrix}+b^1)\\\sigma({\begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_n\end{bmatrix}}^T\cdot\begin{bmatrix}w_{21}^1\\w_{22}^1\\w_{23}^1\\\vdots\\w_{2n}^1\end{bmatrix}+b^1)\\\sigma({\begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_n\end{bmatrix}}^T\cdot\begin{bmatrix}w_{31}^1\\w_{32}^1\\w_{33}^1\\\vdots\\w_{3n}^1\end{bmatrix}+b^1)\\\vdots\\\vdots\\\sigma({\begin{bmatrix}x_1\\x_2\\x_3\\\vdots\\x_n\end{bmatrix}}^T\cdot\begin{bmatrix}w_{m1}^1\\w_{m2}^1\\w_{m3}^1\\\vdots\\w_{mn}^1\end{bmatrix}+b^1)\\ \end{bmatrix}
-$$
-- Cleaner representation of activation vector from $m$ number of $\mathbf{N}$ neurons, the computation unit of the model;
-$$
-\begin{bmatrix}a_1^1\\a_2^1\\a_3^1\\\vdots\\a_m^1\end{bmatrix}=\begin{bmatrix}\sigma{(\vec{X}^T\cdot\vec{W}_1^1+b^1)}\\\sigma{(\vec{X}^T\cdot\vec{W}_2^1+b^1)}\\\sigma{(\vec{X}^T\cdot\vec{W}_3^1+b^1)}\\\vdots\\\sigma{(\vec{X}^T\cdot\vec{W}_m^1+b^1)}\\\end{bmatrix}
-$$
+## Jacobian Chain Rule on Vector-Valued Functions
 
-- The program becomes a recursive operation of $\sigma{(W^l\cdot A^{l-1}+b^l)}$ where the product is a matrix multiplication like linearly transforming a vector where order matters.
+Let $\vec{F}(\vec{g}(x, y))$ be a composition of functions where:
+$$\vec{g}(x, y) = \begin{bmatrix} x^2 + y \\ y^3 \end{bmatrix} = \begin{bmatrix} g_1 \\ g_2 \end{bmatrix}, \quad \vec{x} = \begin{bmatrix} x \\ y
+\end{bmatrix}, \quad \vec{F}(\vec{g}) = \begin{bmatrix} \sin(g_1) \\ \ln(g_2) \end{bmatrix}$$
 
-- Also all the neurons of $layer_l$ contain activations from previous neurons of $layer_{l-1}$ represented as a vector $\vec{A}^{l-1}$ of $\mathbb{R}^{m_{l-1}}$ shape. It Goes through the neuron activation from $\vec{A}^{l-1}$ to $\vec{A}^{l}$ as the output of $layer_l$. 
-- All the weighted sums can be cleanly represented by a linear transformation using a $W^l$ matrix of $(m^l\times m^{l-1})$ shape containing all the weights between $layer_l,layer_{l-1}$ in proper order so that the activation by $\mathbf{N}_1$ can be represented as;
-$$a_1^l=\sigma(\sum_{k=1}^{m^{l-1}}a_k^{l-1}\cdot w_{1k}^l +b^l)$$
-- This computation can be achieved with the matrix below;
-$$
-W^l=\begin{bmatrix} w_{11}^l & w_{12}^l & w_{13}^l & \cdots & w_{1m^{l-1}}^l \\
-w_{21}^l & w_{22}^l & w_{23}^l & \cdots & w_{2m^{l-1}}^l \\
-w_{31}^l & w_{32}^l & w_{33}^l & \cdots & w_{3m^{l-1}}^l \\ 
-\vdots & \vdots & \vdots & \ddots & \vdots \\
-w_{m^l1}^l & w_{m^l2}^l & w_{m^l3}^l & \cdots & w_{m^lm^{l-1}}^l \end{bmatrix}
-$$
-- Multiplying it with the input vector $\vec{A}^{l-1}$ of $layer_l$ we get vecor with different dimension as bellow;
-$$
-\begin{bmatrix} w_{11}^l & w_{12}^l & w_{13}^l & \cdots & w_{1m^{l-1}}^l \\
-w_{21}^l & w_{22}^l & w_{23}^l & \cdots & w_{2m^{l-1}}^l \\
-w_{31}^l & w_{32}^l & w_{33}^l & \cdots & w_{3m^{l-1}}^l \\ 
-\vdots & \vdots & \vdots & \ddots & \vdots \\
-w_{m^l1}^l & w_{m^l2}^l & w_{m^l3}^l & \cdots & w_{m^lm^{l-1}}^l \end{bmatrix}\cdot\begin{bmatrix}a_1^{l-1}\\a_2^{l-1}\\a_3^{l-1}\\\vdots\\a_{m^{l-1}}^{l-1}\end{bmatrix}\rightarrow\mathbb{R}^{m^l}
-$$
-- Now adding each member of matrix dot product with $b^l$ and then executing each with sigmoid function we get $\vec{A}^{l}$ as the input for neuron $layer_{l+1}$ as below;
-$$
-\sigma(\begin{bmatrix} w_{11}^l & w_{12}^l & w_{13}^l & \cdots & w_{1m^{l-1}}^l \\
-w_{21}^l & w_{22}^l & w_{23}^l & \cdots & w_{2m^{l-1}}^l \\
-w_{31}^l & w_{32}^l & w_{33}^l & \cdots & w_{3m^{l-1}}^l \\ 
-\vdots & \vdots & \vdots & \ddots & \vdots \\
-w_{m^l1}^l & w_{m^l2}^l & w_{m^l3}^l & \cdots & w_{m^lm^{l-1}}^l \end{bmatrix}\cdot\begin{bmatrix}a_1^{l-1}\\a_2^{l-1}\\a_3^{l-1}\\\vdots\\a_{m^{l-1}}^{l-1}\end{bmatrix}+b^l)=\begin{bmatrix}a_1^l\\a_2^l\\a_3^l\\\vdots\\a_{m^l}^l\end{bmatrix}
-$$
+```
+  [x, y] ----( g )----> [g_1, g_2] ----( F )----> [F_1, F_2]
+             J_g                     J_F
+```
 
-- So ultimately each activation is a linear transform from a vector $\vec{A}^{l-1}$ to $\vec{A}^{l}$ or $\mathbb{R}^{m_{l-1}}\rightarrow\mathbb{R}^{m_{l}}$ and we can simplify even more;
-$$
-\sigma(W^l\cdot\vec{A}^{l-1}+b^l)=\vec{A}^{l}
-$$
-- This is a feed-forward operation and we will get a very crude final output but after performing back propagation to timprove the weights and then repeating the cycle couple of times we will get a better performing model.
+Using the Jacobian Product Rule:
+$$\mathbf{J}_{\vec{F}}(\vec{g}(x, y)) = \mathbf{J}_{\vec{F}}(\vec{g}) \cdot \mathbf{J}_{\vec{g}}(x, y)$$
+$$\mathbf{J}_{\vec{F}}(\vec{g}(x, y)) = \begin{bmatrix} \frac{\partial F_1}{\partial g_1} & \frac{\partial F_1}{\partial g_2} \\ \frac{\partial F_2}{\partial g_1} & \frac{\partial F_2}{\partial g_2} \end{bmatrix} \cdot \begin{bmatrix} \frac{\partial g_1}{\partial x} & \frac{\partial g_1}{\partial y} \\ \frac{\partial g_2}{\partial x} & \frac{\partial g_2}{\partial y} \end{bmatrix}$$
+$$\mathbf{J}_{\vec{F}}(\vec{g}(x, y)) = \begin{bmatrix} \cos(g_1) & 0 \\ 0 & \frac{1}{g_2} \end{bmatrix} \begin{bmatrix} 2x & 1 \\ 0 & 3y^2 
+\end{bmatrix} = \begin{bmatrix} 2x \cos(x^2 + y) & \cos(x^2 + y) \\ 0 & \frac{3}{y} \end{bmatrix}$$
 
-# Motivation & Cost Function
-## [Back Propagation]
-- We will explore how we can lower the cost of our final output, minimize errors and improve the accuracy of our model by changing the weights and biases in our entire algorythm.
-- We will be going back through the network and discover how each of the weights and biases affect the total cost; this is where the curve and noncoplaner surfaces and calculus will provide guidelines for maximas and minimas of perfeomances; manifold can be useful as well.
+---
 
-# JACOBIANS AND NN'S
-- Simple Model
-#### MSE(Mean Square Error, A Cost Function):
-- 
-- Calculating Derrivatives 
-- Gradient Descent
+## Neuron as a Function (Feed Forward)
 
-Do $\begin{bmatrix} a_1x_1 & a_1x_2\\a_2x_1 & a_2x_2\\a_3x_1 & a_3x_2\\\end{bmatrix}$ and 
-$\begin{bmatrix} a_1 \begin{bmatrix} x_1 & x_2 \end{bmatrix}\\a_2\begin{bmatrix} x_1 & x_2 \end{bmatrix}\\a_3\begin{bmatrix} x_1 & x_2 \end{bmatrix}\end{bmatrix}$ mean same? Yes
+Inputs are scaled by their weights, summed together with a bias, and passed through an activation function:
+
+```
+  x_1 ---- w_1 ----\
+  x_2 ---- w_2 -----
+  x_3 ---- w_3 ------> [ Neuron ] --> sigma( sum(x_i * w_i) + b )
+  ...      ...      /
+  x_n ---- w_n ----/
+```
+
+### Weighted Sum and Activation
+$$\mathbf{z} = \sum_{i=1}^{n} w_i x_i + b = \vec{w}^T \vec{x} + b$$
+$$\mathbf{a} = \sigma(\mathbf{z})$$
+
+* **Activation Functions:**
+  * **Sigmoid:** $\sigma(z) = \frac{1}{1 + e^{-z}}$ (traditionally popular, but suffers from vanishing gradients).
+  * **ReLU (Rectified Linear Unit):** Extremely popular in deep learning.
+    $$f(x) = \max(0, x) = \begin{cases} 0 & \text{if } x < 0 \\ x & \text{if } x \ge 0 \end{cases}$$
+
+---
+
+## Layer representation in Neural Networks
+
+For a layer $l$ with $m^l$ neurons receiving inputs from layer $l-1$ with $m^{l-1}$ neurons:
+* **Weight Matrix notation:** $W_{jk}^l$ represents the weight connecting node $k$ in layer $l-1$ to node $j$ in layer $l$.
+
+```
+  Layer (l-1)         Layer (l)           Layer (l+1)
+  [a_1^(l-1)] ----\ /----> [a_1^l] ----\ /----> [a_1^(l+1)]
+  [a_2^(l-1)] -----X-----> [a_2^l] -----X-----> [a_2^(l+1)]
+  ...              X        ...          X        ...
+  [a_k^(l-1)] ----/ \----> [a_j^l] ----/ \----> [a_p^(l+1)]
+```
+
+* **Layer Equation (Vectorized):**
+  $$\vec{z}^l = W^l \vec{a}^{l-1} + \vec{b}^l$$
+  $$\vec{a}^l = \sigma(\vec{z}^l)$$
+
+---
+
+## Multi-Layer Forward Pass & Error Propagation
+
+### Network Topology
+Consider a network with shape $W^1 \in \mathbb{R}^{3 \times 3}$, $W^2 \in \mathbb{R}^{2 \times 3}$, and $W^3 \in \mathbb{R}^{1 \times 2}$:
+
+```
+  Layer 0 (x)      Layer 1 (a^1)      Layer 2 (a^2)      Layer 3 (a^3)
+    (a_1^0) --------> (a_1^1) -----
+    (a_2^0) --\  /----> (a_2^1) ------X--> (a_1^2) -----
+    (a_3^0) ---XX---> (a_3^1) ----/    (a_2^2) ------X--> (a_1^3) -> Cost C
+```
+
+* **Forward Pass Recursion:** $\vec{a}^l = \sigma(W^l \vec{a}^{l-1} + \vec{b}^l)$
+* **Pre-activation Sums (Linearized Chain):** If we inspect the raw linear combinations without activations:
+  $$z_1 = \sum (w_i^1 a^0 + b^1), \quad z_2 = \sum (w_i^2 z_1 + b^2), \quad z_3 = \sum (w_i^3 z_2 + b^3)$$
+  $$\frac{\partial z_3}{\partial w_1^1} = \sum \frac{\partial z_3}{\partial z_2} \frac{\partial z_2}{\partial z_1} \frac{\partial z_1}{\partial w_1^1}$$
+
+---
+
+## Advanced Matrix Derivatives & Practical Optimization
+
+### Multi-Layer Nested Expansion
+We track the signal propagation sequentially across layers:
+
+```
+  x (a^0) --[ W^1, b^1 ]--> z^1 --[ sigma ]--> a^1 --[ W^2, b^2 ]--> z^2 --[ sigma ]--> a^2 --[ W^3, b^3 ]--> z^3 --[ sigma ]--> a^3 ---> Cost C
+```
+
+Nested functional mapping for a 3-layer architecture:
+$$a^3 = \sigma\left( \begin{bmatrix} w_{11}^3 & w_{12}^3 \end{bmatrix} \sigma\left( \begin{bmatrix} w_{11}^2 & w_{12}^2 & w_{13}^2 \\ w_{21}^2 & w_{22}^2 & w_{23}^2 \end{bmatrix} \vec{a}^1 + \vec{b}^2 \right) + b^3 \right)$$
+
+### Vectorized Weight and Bias Derivatives
+
+For any weight matrix $W^l$ connecting layer $l-1$ to layer $l$:
+$$\frac{\partial z_j^l}{\partial w_{jk}^l} = a_k^{l-1}$$
+
+Computing this across all rows $j$ and columns $k$ yields the **outer product** of the error vector and previous activation vector:
+$$\frac{\partial C}{\partial W^l} = \vec{\delta}^l (\vec{a}^{l-1})^T = \begin{bmatrix} \delta_1^l \\ \delta_2^l \\ \vdots \\ \delta_j^l \end{bmatrix} \begin{bmatrix} a_1^{l-1} & a_2^{l-1} & \cdots & a_k^{l-1} \end{bmatrix}$$
+
+$$\frac{\partial C}{\partial W^l} = \begin{bmatrix}
+\delta_1^l a_1^{l-1} & \delta_1^l a_2^{l-1} & \cdots & \delta_1^l a_k^{l-1} \\
+\delta_2^l a_1^{l-1} & \delta_2^l a_2^{l-1} & \cdots & \delta_2^l a_k^{l-1} \\
+\vdots & \vdots & \ddots & \vdots \\
+\delta_j^l a_1^{l-1} & \delta_j^l a_2^{l-1} & \cdots & \delta_j^l a_k^{l-1}
+\end{bmatrix}$$
+
+* **Weight Gradient Shape:** $\frac{\partial C}{\partial W^l}$ matches the dimensions of $W^l$ exactly.
+* **Bias Gradient Shape:** $\frac{\partial C}{\partial \vec{b}^l} = \vec{\delta}^l$ matches the dimensions of $\vec{b}^l$.
+
+---
+
+## Jacobians & Neural Networks: Simple Model Analysis
+
+### Mean Squared Error (MSE)
+For $m$ training examples with individual error terms $e_i = a^L_i - y_i$:
+$$C = \text{MSE} = \frac{1}{m} \sum_{i=1}^{m} (a^L_i - y_i)^2$$
+
+For 3 training examples with an input feature row $\begin{bmatrix} x_1 & x_2 \end{bmatrix}$, the Jacobian of the cost with respect to the weight vector is:
+$$J_{C_w} = \frac{1}{3} 
+\sum_{i=1}^{3} e_i \begin{bmatrix} x_1 & x_2 \end{bmatrix} = \begin{bmatrix} \frac{\sum e_i}{3} x_1 & \frac{\sum e_i}{3} x_2 \end{bmatrix} = \begin{bmatrix} g_1 & g_2 \end{bmatrix}$$
+
+### ReLU / Gated Branch Derivative View
+For the pre-activation input $\vec{w}^T \vec{x} + b$ passed through a ReLU activation, the weight gradient contribution $\frac{\partial C}{\partial \vec{w}}$ is calculated as:
+$$\frac{\partial C}{\partial \vec{w}} = \begin{cases} \vec{0} & \text{if } \vec{w}^T \vec{x} + b \le 0 \\ (a - y) \vec{x}^T & \text{if } \vec{w}^T \vec{x} + b > 0 \end{cases}$$
+
+Gradient with respect to individual weights $\vec{w}$:
+$$\nabla_{\vec{w}} C = \begin{bmatrix} \frac{\partial C}{\partial w_{11}} \\ \frac{\partial C}{\partial w_{12}} \end{bmatrix}$$
+
+*Note: We transition to vectors and matrices when dealing with high-dimensional structures; single-node paths collapse cleanly to scalar operations.*
+
+---
+
+## The Backpropagation Algorithm (Core Equations)
+
+We propagate error gradients backward using the chain rule to update weights and biases:
+
+1. **Output Layer Error ($\vec{\delta}^L$):**
+   $$\vec{\delta}^L = \nabla_{\vec{a}^L} C \odot \sigma'(\vec{z}^L)$$
+   
+   *Note: Because element-wise activation derivatives form a diagonal matrix, matrix multiplication with $\operatorname{diag}(\sigma'(\vec{z}^L))$ equates to this Hadamard product:*  
+   $$\vec{\delta}^L = \operatorname{diag}(\sigma'(\vec{z}^L)) \nabla_{\vec{a}^L} C = \nabla_{\vec{a}^L} C \odot \sigma'(\vec{z}^L)$$
+
+2. **Error Backpropagation to Layer $l$:**
+   $$\vec{\delta}^l = \left( (W^{l+1})^T \vec{\delta}^{l+1} \right) \odot \sigma'(\vec{z}^l)$$
+3. **Gradient of Cost w.r.t Bias:**
+   $$\frac{\partial C}{\partial \vec{b}^l} = \vec{\delta}^l$$
+4. **Gradient of Cost w.r.t Weights:**
+   $$\frac{\partial C}{\partial W^l} = \vec{\delta}^l (\vec{a}^{l-1})^T$$
+
+*(Where $\odot$ denotes the element-wise Hadamard product)*
+
+---
+
+## Activation Gating & Practical Training Dynamics
+
+### ReLU Gating Profile
+For a linear node $z = \vec{w}^T \vec{x} + b$:
+* **When $z \le 0$ (Deactivated):** The gradient contribution is gated off completely: $\vec{0}$.
+* **When $z > 0$ (Activated):** The gradient passes through scaled directly by the active input vector $\vec{x}$.
+
+### Mini-Batch Gradient Descent (SGD)
+Instead of updating parameters on a single noisy sample or processing the entire dataset $m$ simultaneously, we use mini-batches to optimize throughput and convergence stability.
+
+*Example:* For $m = 1,000,000$ and a batch size of $120$:
+$$\text{Steps per Epoch} = \frac{1,000,000}{120} \approx 8,334 \text{ updates}$$
+This reduces gradient variance while remaining highly computationally efficient.
+
+---
+
+## Training Loop Flow & Parameter Updates
+
+```
+  [Forward Pass] --> Store all z^l and a^l --> Compute Cost C
+         ^                                           |
+         |                                           v
+  Update W^l, b^l <---- Compute dC/dW^l, dC/db^l < [Backward Pass: delta^L -> ... -> delta^1]
+```
+
+### Unified Parameter Update
+We flatten (unroll) all weight matrices and bias vectors into a single parameter vector $\Theta$ to perform the gradient descent step:
+
+$$\Theta \leftarrow \Theta - \alpha \nabla_{\Theta} C$$
+
+Which equates to:
+$$W^l \leftarrow W^l - \alpha \frac{\partial C}{\partial W^l}$$
+$$\vec{b}^l \leftarrow \vec{b}^l - \alpha \frac{\partial C}{\partial \vec{b}^l}$$
+
+```
+  Compute dC/dW^l, dC/db^l (Backprop)
+                 |
+                 v
+  W^l  <---  W^l - alpha * (dC/dW^l)
+  b^l  <---  b^l - alpha * (dC/db^l)
+```
