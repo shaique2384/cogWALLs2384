@@ -195,844 +195,634 @@
   ],
   "generated_tokens": [
     "BAR_START",
-    "VEL_68",
-    "VEL_60",
     "REST_1",
     "REST_1",
     "REST_1",
     "REST_1",
     "REST_1",
-    "PITCH_45",
-    "VEL_68",
-    "PITCH_45",
-    "VEL_72",
-    "PITCH_45",
-    "VEL_68",
-    "PITCH_45",
-    "VEL_68",
-    "PITCH_46",
-    "VEL_72",
-    "PITCH_45",
-    "VEL_68",
-    "PITCH_45",
-    "VEL_68",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "PITCH_45",
-    "VEL_80",
-    "PITCH_45",
-    "VEL_80",
-    "PITCH_45",
-    "VEL_80",
-    "PITCH_45",
-    "VEL_80",
-    "PITCH_45",
-    "VEL_80",
-    "PITCH_45",
-    "VEL_80",
-    "PITCH_45",
-    "VEL_76",
-    "PITCH_45",
-    "VEL_76",
-    "PITCH_45",
-    "VEL_76",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "PITCH_46",
-    "VEL_80",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "PITCH_67",
+    "PITCH_72",
     "VEL_88",
-    "PITCH_67",
+    "PITCH_72",
     "VEL_88",
-    "PITCH_67",
+    "PITCH_72",
     "VEL_88",
+    "PITCH_72",
+    "VEL_88",
+    "PITCH_72",
+    "VEL_88",
+    "PITCH_72",
+    "VEL_88",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "REST_1",
+    "REST_1",
+    "PITCH_72",
+    "VEL_92",
     "REST_1",
     "REST_1",
     "REST_1",
+    "PITCH_72",
+    "VEL_92",
     "REST_1",
-    "PITCH_67",
+    "REST_1",
+    "PITCH_72",
+    "VEL_92",
+    "REST_1",
+    "REST_1",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_96",
+    "PITCH_72",
+    "VEL_96",
+    "PITCH_72",
+    "VEL_96",
+    "PITCH_72",
+    "VEL_96",
+    "PITCH_72",
+    "VEL_96",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_72",
+    "VEL_92",
+    "REST_1",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_92",
+    "PITCH_72",
+    "VEL_88",
+    "PITCH_72",
+    "VEL_88",
+    "PITCH_72",
     "VEL_84",
-    "REST_1",
+    "PITCH_71",
+    "VEL_72",
     "PITCH_67",
-    "VEL_84",
-    "PITCH_66",
-    "VEL_64",
-    "PITCH_66",
     "VEL_68",
     "PITCH_67",
     "VEL_72",
-    "PITCH_79",
-    "VEL_64",
-    "PITCH_49",
-    "VEL_64",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
+    "PITCH_67",
+    "VEL_76",
+    "PITCH_64",
+    "VEL_72",
+    "PITCH_64",
+    "VEL_80",
+    "PITCH_64",
+    "VEL_80",
+    "PITCH_64",
+    "VEL_80",
+    "PITCH_64",
+    "VEL_80",
+    "PITCH_64",
+    "VEL_80",
+    "PITCH_64",
+    "VEL_80",
+    "PITCH_64",
+    "VEL_84",
+    "PITCH_64",
+    "VEL_84",
+    "PITCH_64",
+    "VEL_84",
+    "PITCH_64",
+    "VEL_84",
+    "PITCH_64",
+    "VEL_84",
+    "PITCH_64",
+    "VEL_84",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_88",
+    "PITCH_65",
+    "VEL_88",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_88",
+    "PITCH_65",
+    "VEL_88",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_84",
+    "PITCH_65",
+    "VEL_80",
     "PITCH_62",
-    "VEL_40",
-    "PITCH_46",
-    "VEL_56",
-    "PITCH_46",
-    "VEL_68",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "PITCH_47",
-    "VEL_80",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "PITCH_49",
-    "VEL_64",
-    "PITCH_50",
     "VEL_72",
     "PITCH_50",
-    "VEL_76",
-    "PITCH_50",
-    "VEL_80",
-    "PITCH_50",
-    "VEL_84",
-    "PITCH_50",
-    "VEL_84",
-    "PITCH_50",
-    "VEL_84",
-    "PITCH_50",
-    "VEL_84",
-    "PITCH_50",
-    "VEL_80",
-    "PITCH_50",
-    "VEL_80",
-    "PITCH_50",
-    "VEL_80",
-    "REST_1",
-    "PITCH_52",
-    "VEL_92",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_92",
-    "PITCH_52",
-    "VEL_92",
-    "PITCH_52",
-    "VEL_88",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "PITCH_53",
-    "VEL_92",
-    "PITCH_53",
-    "VEL_92",
-    "PITCH_53",
-    "VEL_92",
-    "PITCH_53",
-    "VEL_80",
-    "PITCH_53",
-    "VEL_80",
-    "PITCH_53",
-    "VEL_84",
-    "PITCH_52",
-    "VEL_88",
-    "PITCH_52",
-    "VEL_88",
-    "PITCH_52",
-    "VEL_92",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_96",
-    "REST_1",
-    "PITCH_50",
-    "VEL_84",
-    "PITCH_50",
-    "VEL_88",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "PITCH_49",
-    "VEL_84",
+    "VEL_52",
     "PITCH_86",
     "VEL_36",
-    "REST_1",
-    "REST_1",
-    "PITCH_52",
-    "VEL_84",
-    "REST_1",
-    "REST_1",
-    "PITCH_53",
-    "VEL_96",
-    "PITCH_53",
-    "VEL_96",
-    "PITCH_53",
-    "VEL_96",
-    "PITCH_52",
-    "VEL_92",
-    "PITCH_52",
-    "VEL_88",
-    "REST_1",
-    "REST_1",
-    "REST_1",
-    "PITCH_50",
-    "VEL_84",
-    "PITCH_50",
-    "VEL_80",
+    "PITCH_86",
+    "VEL_24",
     "REST_1",
     "REST_1",
     "REST_1",
     "REST_1",
-    "PITCH_50",
-    "VEL_80",
-    "PITCH_50",
-    "VEL_80",
-    "PITCH_50",
-    "VEL_76",
     "REST_1",
     "REST_1",
-    "PITCH_52",
-    "VEL_68",
-    "PITCH_52",
-    "VEL_60",
-    "PITCH_52",
-    "VEL_56",
-    "PITCH_52",
-    "VEL_68",
-    "PITCH_52",
-    "VEL_76",
-    "PITCH_52",
-    "VEL_80",
-    "PITCH_52",
-    "VEL_80",
-    "PITCH_52",
-    "VEL_80",
-    "PITCH_52",
-    "VEL_80",
-    "PITCH_52",
-    "VEL_84",
-    "PITCH_52",
-    "VEL_88",
-    "PITCH_52",
-    "VEL_88",
-    "PITCH_52",
-    "VEL_88",
-    "PITCH_52",
-    "VEL_92",
     "REST_1",
-    "PITCH_54",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_46",
     "VEL_72",
-    "PITCH_54",
+    "PITCH_46",
+    "VEL_64",
+    "PITCH_78",
+    "VEL_60",
+    "PITCH_78",
+    "VEL_56",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "BAR_END",
+    "BAR_START",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_45",
+    "VEL_64",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_86",
+    "VEL_24",
+    "PITCH_46",
+    "VEL_64",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_79",
+    "VEL_28",
+    "PITCH_64",
+    "VEL_64",
+    "PITCH_64",
+    "VEL_68",
+    "PITCH_64",
+    "VEL_44",
+    "PITCH_64",
+    "VEL_60",
+    "PITCH_64",
+    "VEL_68",
+    "PITCH_64",
+    "VEL_72",
+    "PITCH_64",
+    "VEL_72",
+    "PITCH_64",
+    "VEL_72",
+    "PITCH_64",
+    "VEL_72",
+    "PITCH_64",
+    "VEL_72",
+    "PITCH_64",
+    "VEL_72",
+    "PITCH_64",
+    "VEL_76",
+    "PITCH_62",
+    "VEL_72",
+    "PITCH_67",
+    "VEL_60",
+    "PITCH_67",
+    "VEL_64",
+    "PITCH_67",
+    "VEL_64",
+    "PITCH_67",
+    "VEL_60",
+    "PITCH_86",
+    "VEL_60",
+    "PITCH_86",
+    "VEL_48",
+    "PITCH_86",
+    "VEL_32",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_57",
+    "VEL_60",
+    "PITCH_57",
+    "VEL_60",
+    "REST_1",
+    "PITCH_57",
+    "VEL_60",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_57",
+    "VEL_52",
+    "PITCH_57",
+    "VEL_48",
+    "PITCH_57",
+    "VEL_44",
+    "REST_1",
+    "REST_1",
+    "PITCH_58",
+    "VEL_32",
+    "PITCH_58",
+    "VEL_40",
+    "PITCH_57",
+    "VEL_44",
+    "PITCH_57",
+    "VEL_44",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_52",
+    "VEL_44",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_57",
+    "VEL_44",
+    "PITCH_57",
+    "VEL_40",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_57",
+    "VEL_40",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_76",
+    "VEL_36",
+    "PITCH_76",
+    "VEL_48",
+    "REST_1",
+    "PITCH_76",
+    "VEL_52",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_46",
+    "VEL_60",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_52",
+    "VEL_44",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "REST_1",
+    "PITCH_86",
+    "VEL_24",
+    "PITCH_86",
+    "VEL_20",
+    "REST_1",
+    "PITCH_64",
+    "VEL_68",
+    "PITCH_64",
+    "VEL_80",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_96",
+    "PITCH_64",
+    "VEL_96",
+    "PITCH_64",
+    "VEL_96",
+    "PITCH_64",
+    "VEL_92",
+    "PITCH_64",
+    "VEL_92",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_64",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_96",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
+    "VEL_88",
+    "PITCH_66",
     "VEL_84",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_92",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_100",
-    "PITCH_54",
-    "VEL_100",
-    "PITCH_55",
-    "VEL_100",
-    "PITCH_55",
-    "VEL_100",
-    "PITCH_55",
-    "VEL_100",
-    "PITCH_55",
-    "VEL_100",
-    "PITCH_55",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_96",
-    "PITCH_54",
-    "VEL_100"
+    "PITCH_66"
   ],
   "events": [
     {
       "bar": 1,
       "beat_120bpm": 0.625,
       "time_sec": 0.3125,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 68
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 0.75,
-      "time_sec": 0.375,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 72
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 0.875,
-      "time_sec": 0.4375,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 68
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 1.0,
-      "time_sec": 0.5,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 68
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 1.125,
-      "time_sec": 0.5625,
-      "midi_note": 46,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 72
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 1.25,
-      "time_sec": 0.625,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 68
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 1.375,
-      "time_sec": 0.6875,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 68
+      "midi_note": 72,
+      "dur_steps": 13,
+      "dur_beats": 1.625,
+      "dur_sec": 0.8125,
+      "amp_128": 92
     },
     {
       "bar": 1,
       "beat_120bpm": 2.5,
       "time_sec": 1.25,
-      "midi_note": 45,
+      "midi_note": 72,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 2.625,
-      "time_sec": 1.3125,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 2.75,
-      "time_sec": 1.375,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 2.875,
-      "time_sec": 1.4375,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
+      "amp_128": 92
     },
     {
       "bar": 1,
       "beat_120bpm": 3.0,
       "time_sec": 1.5,
-      "midi_note": 45,
+      "midi_note": 72,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 3.125,
-      "time_sec": 1.5625,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 3.25,
-      "time_sec": 1.625,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 76
+      "amp_128": 92
     },
     {
       "bar": 1,
       "beat_120bpm": 3.375,
       "time_sec": 1.6875,
-      "midi_note": 45,
+      "midi_note": 72,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 76
+      "amp_128": 92
     },
     {
       "bar": 1,
-      "beat_120bpm": 3.5,
-      "time_sec": 1.75,
-      "midi_note": 45,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 76
+      "beat_120bpm": 3.75,
+      "time_sec": 1.875,
+      "midi_note": 72,
+      "dur_steps": 45,
+      "dur_beats": 5.625,
+      "dur_sec": 2.8125,
+      "amp_128": 96
     },
     {
       "bar": 1,
-      "beat_120bpm": 9.625,
-      "time_sec": 4.8125,
-      "midi_note": 46,
+      "beat_120bpm": 9.75,
+      "time_sec": 4.875,
+      "midi_note": 72,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 80
+      "amp_128": 92
     },
     {
       "bar": 1,
-      "beat_120bpm": 10.75,
-      "time_sec": 5.375,
-      "midi_note": 67,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
+      "beat_120bpm": 10.0,
+      "time_sec": 5.0,
+      "midi_note": 72,
+      "dur_steps": 7,
+      "dur_beats": 0.875,
+      "dur_sec": 0.4375,
+      "amp_128": 92
     },
     {
       "bar": 1,
       "beat_120bpm": 10.875,
       "time_sec": 5.4375,
-      "midi_note": 67,
+      "midi_note": 71,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 88
+      "amp_128": 72
     },
     {
       "bar": 1,
       "beat_120bpm": 11.0,
       "time_sec": 5.5,
       "midi_note": 67,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
+      "dur_steps": 3,
+      "dur_beats": 0.375,
+      "dur_sec": 0.1875,
+      "amp_128": 76
+    },
+    {
+      "bar": 1,
+      "beat_120bpm": 11.375,
+      "time_sec": 5.6875,
+      "midi_note": 64,
+      "dur_steps": 16,
+      "dur_beats": 2.0,
+      "dur_sec": 1.0,
       "amp_128": 88
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 11.625,
-      "time_sec": 5.8125,
-      "midi_note": 67,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 11.875,
-      "time_sec": 5.9375,
-      "midi_note": 67,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 12.0,
-      "time_sec": 6.0,
-      "midi_note": 66,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 64
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 12.125,
-      "time_sec": 6.0625,
-      "midi_note": 66,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 68
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 12.25,
-      "time_sec": 6.125,
-      "midi_note": 67,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 72
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 12.375,
-      "time_sec": 6.1875,
-      "midi_note": 79,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 64
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 12.5,
-      "time_sec": 6.25,
-      "midi_note": 49,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 64
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 13.125,
-      "time_sec": 6.5625,
-      "midi_note": 62,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 40
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 13.25,
-      "time_sec": 6.625,
-      "midi_note": 46,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 56
     },
     {
       "bar": 1,
       "beat_120bpm": 13.375,
       "time_sec": 6.6875,
-      "midi_note": 46,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 68
+      "midi_note": 65,
+      "dur_steps": 16,
+      "dur_beats": 2.0,
+      "dur_sec": 1.0,
+      "amp_128": 88
     },
     {
       "bar": 1,
-      "beat_120bpm": 14.75,
-      "time_sec": 7.375,
-      "midi_note": 47,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 16.75,
-      "time_sec": 8.375,
-      "midi_note": 49,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 64
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 16.875,
-      "time_sec": 8.4375,
-      "midi_note": 50,
+      "beat_120bpm": 15.375,
+      "time_sec": 7.6875,
+      "midi_note": 62,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
@@ -1040,1563 +830,273 @@
     },
     {
       "bar": 1,
-      "beat_120bpm": 17.0,
-      "time_sec": 8.5,
+      "beat_120bpm": 15.5,
+      "time_sec": 7.75,
       "midi_note": 50,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 76
+      "amp_128": 52
     },
     {
       "bar": 1,
-      "beat_120bpm": 17.125,
-      "time_sec": 8.5625,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 17.25,
-      "time_sec": 8.625,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 17.375,
-      "time_sec": 8.6875,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
+      "beat_120bpm": 15.625,
+      "time_sec": 7.8125,
+      "midi_note": 86,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 36
     },
     {
       "bar": 1,
       "beat_120bpm": 17.5,
       "time_sec": 8.75,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 17.625,
-      "time_sec": 8.8125,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
+      "midi_note": 46,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 72
     },
     {
       "bar": 1,
       "beat_120bpm": 17.75,
       "time_sec": 8.875,
-      "midi_note": 50,
+      "midi_note": 78,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 60
+    },
+    {
+      "bar": 2,
+      "beat_120bpm": 19.75,
+      "time_sec": 9.875,
+      "midi_note": 45,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 80
+      "amp_128": 64
     },
     {
-      "bar": 1,
-      "beat_120bpm": 17.875,
-      "time_sec": 8.9375,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 18.0,
-      "time_sec": 9.0,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 18.25,
-      "time_sec": 9.125,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 18.375,
-      "time_sec": 9.1875,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 18.5,
-      "time_sec": 9.25,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 18.625,
-      "time_sec": 9.3125,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 18.75,
-      "time_sec": 9.375,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 18.875,
-      "time_sec": 9.4375,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 19.0,
-      "time_sec": 9.5,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 20.25,
       "time_sec": 10.125,
-      "midi_note": 53,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 20.375,
-      "time_sec": 10.1875,
-      "midi_note": 53,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 20.5,
-      "time_sec": 10.25,
-      "midi_note": 53,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 20.625,
-      "time_sec": 10.3125,
-      "midi_note": 53,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 20.75,
-      "time_sec": 10.375,
-      "midi_note": 53,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 20.875,
-      "time_sec": 10.4375,
-      "midi_note": 53,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 21.0,
-      "time_sec": 10.5,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 21.125,
-      "time_sec": 10.5625,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 21.25,
-      "time_sec": 10.625,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 21.375,
-      "time_sec": 10.6875,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 21.5,
-      "time_sec": 10.75,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 21.625,
-      "time_sec": 10.8125,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 21.75,
-      "time_sec": 10.875,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 21.875,
-      "time_sec": 10.9375,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 22.0,
-      "time_sec": 11.0,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 22.125,
-      "time_sec": 11.0625,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 22.375,
-      "time_sec": 11.1875,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 22.5,
-      "time_sec": 11.25,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 23.0,
-      "time_sec": 11.5,
-      "midi_note": 49,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 23.125,
-      "time_sec": 11.5625,
       "midi_note": 86,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 36
+      "amp_128": 24
     },
     {
-      "bar": 1,
-      "beat_120bpm": 23.5,
-      "time_sec": 11.75,
-      "midi_note": 52,
+      "bar": 2,
+      "beat_120bpm": 20.375,
+      "time_sec": 10.1875,
+      "midi_note": 46,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 84
+      "amp_128": 64
     },
     {
-      "bar": 1,
-      "beat_120bpm": 23.875,
-      "time_sec": 11.9375,
-      "midi_note": 53,
+      "bar": 2,
+      "beat_120bpm": 23.0,
+      "time_sec": 11.5,
+      "midi_note": 79,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 96
+      "amp_128": 28
     },
     {
-      "bar": 1,
-      "beat_120bpm": 24.0,
-      "time_sec": 12.0,
-      "midi_note": 53,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 24.125,
-      "time_sec": 12.0625,
-      "midi_note": 53,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 24.25,
-      "time_sec": 12.125,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 24.375,
-      "time_sec": 12.1875,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 24.875,
-      "time_sec": 12.4375,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 25.0,
-      "time_sec": 12.5,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 25.625,
-      "time_sec": 12.8125,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 25.75,
-      "time_sec": 12.875,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 25.875,
-      "time_sec": 12.9375,
-      "midi_note": 50,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
+      "bar": 2,
+      "beat_120bpm": 23.125,
+      "time_sec": 11.5625,
+      "midi_note": 64,
+      "dur_steps": 12,
+      "dur_beats": 1.5,
+      "dur_sec": 0.75,
       "amp_128": 76
     },
     {
-      "bar": 1,
-      "beat_120bpm": 26.25,
-      "time_sec": 13.125,
-      "midi_note": 52,
+      "bar": 2,
+      "beat_120bpm": 24.625,
+      "time_sec": 12.3125,
+      "midi_note": 62,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 68
+      "amp_128": 72
     },
     {
-      "bar": 1,
-      "beat_120bpm": 26.375,
-      "time_sec": 13.1875,
-      "midi_note": 52,
+      "bar": 2,
+      "beat_120bpm": 24.75,
+      "time_sec": 12.375,
+      "midi_note": 67,
+      "dur_steps": 4,
+      "dur_beats": 0.5,
+      "dur_sec": 0.25,
+      "amp_128": 64
+    },
+    {
+      "bar": 2,
+      "beat_120bpm": 25.25,
+      "time_sec": 12.625,
+      "midi_note": 86,
+      "dur_steps": 3,
+      "dur_beats": 0.375,
+      "dur_sec": 0.1875,
+      "amp_128": 60
+    },
+    {
+      "bar": 2,
+      "beat_120bpm": 27.375,
+      "time_sec": 13.6875,
+      "midi_note": 57,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 60
+    },
+    {
+      "bar": 2,
+      "beat_120bpm": 27.75,
+      "time_sec": 13.875,
+      "midi_note": 57,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
       "amp_128": 60
     },
     {
-      "bar": 1,
-      "beat_120bpm": 26.5,
-      "time_sec": 13.25,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 56
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 26.625,
-      "time_sec": 13.3125,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 68
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 26.75,
-      "time_sec": 13.375,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 76
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 26.875,
-      "time_sec": 13.4375,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 27.0,
-      "time_sec": 13.5,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 27.125,
-      "time_sec": 13.5625,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 27.25,
-      "time_sec": 13.625,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 80
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 27.375,
-      "time_sec": 13.6875,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 27.5,
-      "time_sec": 13.75,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 27.625,
-      "time_sec": 13.8125,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 27.75,
-      "time_sec": 13.875,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 88
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 27.875,
-      "time_sec": 13.9375,
-      "midi_note": 52,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 28.125,
-      "time_sec": 14.0625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 72
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 28.25,
       "time_sec": 14.125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 84
+      "midi_note": 57,
+      "dur_steps": 3,
+      "dur_beats": 0.375,
+      "dur_sec": 0.1875,
+      "amp_128": 52
     },
     {
-      "bar": 1,
-      "beat_120bpm": 28.375,
-      "time_sec": 14.1875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 28.5,
-      "time_sec": 14.25,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 28.625,
-      "time_sec": 14.3125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 28.75,
-      "time_sec": 14.375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 28.875,
       "time_sec": 14.4375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
+      "midi_note": 58,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 40
     },
     {
-      "bar": 1,
-      "beat_120bpm": 29.0,
-      "time_sec": 14.5,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 29.125,
       "time_sec": 14.5625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
+      "midi_note": 57,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 44
     },
     {
-      "bar": 1,
-      "beat_120bpm": 29.25,
-      "time_sec": 14.625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 29.375,
-      "time_sec": 14.6875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 29.5,
-      "time_sec": 14.75,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 29.625,
-      "time_sec": 14.8125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 29.75,
-      "time_sec": 14.875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 29.875,
       "time_sec": 14.9375,
-      "midi_note": 54,
+      "midi_note": 52,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 92
+      "amp_128": 44
     },
     {
-      "bar": 1,
-      "beat_120bpm": 30.0,
-      "time_sec": 15.0,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 30.125,
-      "time_sec": 15.0625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 30.25,
-      "time_sec": 15.125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 30.375,
-      "time_sec": 15.1875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 30.5,
-      "time_sec": 15.25,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 30.625,
-      "time_sec": 15.3125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 30.75,
       "time_sec": 15.375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
+      "midi_note": 57,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 44
     },
     {
-      "bar": 1,
-      "beat_120bpm": 30.875,
-      "time_sec": 15.4375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 31.0,
-      "time_sec": 15.5,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 31.125,
-      "time_sec": 15.5625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 31.25,
-      "time_sec": 15.625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 31.375,
-      "time_sec": 15.6875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 31.5,
-      "time_sec": 15.75,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 31.625,
-      "time_sec": 15.8125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 31.75,
-      "time_sec": 15.875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 31.875,
-      "time_sec": 15.9375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 32.0,
       "time_sec": 16.0,
-      "midi_note": 54,
+      "midi_note": 57,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 92
+      "amp_128": 40
     },
     {
-      "bar": 1,
-      "beat_120bpm": 32.125,
-      "time_sec": 16.0625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 32.25,
-      "time_sec": 16.125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 32.375,
-      "time_sec": 16.1875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 32.5,
-      "time_sec": 16.25,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 32.625,
-      "time_sec": 16.3125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 32.75,
       "time_sec": 16.375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
+      "midi_note": 76,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 48
     },
     {
-      "bar": 1,
-      "beat_120bpm": 32.875,
-      "time_sec": 16.4375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 33.0,
-      "time_sec": 16.5,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 33.125,
       "time_sec": 16.5625,
-      "midi_note": 54,
+      "midi_note": 76,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 96
+      "amp_128": 52
     },
     {
-      "bar": 1,
-      "beat_120bpm": 33.25,
-      "time_sec": 16.625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 33.375,
-      "time_sec": 16.6875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 33.5,
-      "time_sec": 16.75,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 92
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 33.625,
-      "time_sec": 16.8125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 33.75,
-      "time_sec": 16.875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 33.875,
       "time_sec": 16.9375,
-      "midi_note": 54,
+      "midi_note": 46,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 96
+      "amp_128": 60
     },
     {
-      "bar": 1,
-      "beat_120bpm": 34.0,
-      "time_sec": 17.0,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 34.125,
-      "time_sec": 17.0625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 34.25,
-      "time_sec": 17.125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 34.375,
-      "time_sec": 17.1875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 34.5,
-      "time_sec": 17.25,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 34.625,
-      "time_sec": 17.3125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 34.75,
-      "time_sec": 17.375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 34.875,
-      "time_sec": 17.4375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 35.0,
-      "time_sec": 17.5,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 35.125,
-      "time_sec": 17.5625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 35.25,
       "time_sec": 17.625,
-      "midi_note": 54,
+      "midi_note": 52,
       "dur_steps": 1,
       "dur_beats": 0.125,
       "dur_sec": 0.0625,
-      "amp_128": 96
+      "amp_128": 44
     },
     {
-      "bar": 1,
-      "beat_120bpm": 35.375,
-      "time_sec": 17.6875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 35.5,
-      "time_sec": 17.75,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 35.625,
-      "time_sec": 17.8125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 35.75,
-      "time_sec": 17.875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 35.875,
       "time_sec": 17.9375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
+      "midi_note": 86,
+      "dur_steps": 2,
+      "dur_beats": 0.25,
+      "dur_sec": 0.125,
+      "amp_128": 24
     },
     {
-      "bar": 1,
-      "beat_120bpm": 36.0,
-      "time_sec": 18.0,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 36.125,
-      "time_sec": 18.0625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 36.25,
       "time_sec": 18.125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
+      "midi_note": 64,
+      "dur_steps": 17,
+      "dur_beats": 2.125,
+      "dur_sec": 1.0625,
       "amp_128": 96
     },
     {
-      "bar": 1,
-      "beat_120bpm": 36.375,
-      "time_sec": 18.1875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 36.5,
-      "time_sec": 18.25,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 36.625,
-      "time_sec": 18.3125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 36.75,
-      "time_sec": 18.375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 36.875,
-      "time_sec": 18.4375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 37.0,
-      "time_sec": 18.5,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 37.125,
-      "time_sec": 18.5625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 37.25,
-      "time_sec": 18.625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 37.375,
-      "time_sec": 18.6875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 37.5,
-      "time_sec": 18.75,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 37.625,
-      "time_sec": 18.8125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 37.75,
-      "time_sec": 18.875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 100
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 37.875,
-      "time_sec": 18.9375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 100
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 38.0,
-      "time_sec": 19.0,
-      "midi_note": 55,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 100
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 38.125,
-      "time_sec": 19.0625,
-      "midi_note": 55,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 100
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 38.25,
-      "time_sec": 19.125,
-      "midi_note": 55,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 100
-    },
-    {
-      "bar": 1,
+      "bar": 2,
       "beat_120bpm": 38.375,
       "time_sec": 19.1875,
-      "midi_note": 55,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 100
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 38.5,
-      "time_sec": 19.25,
-      "midi_note": 55,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
+      "midi_note": 66,
+      "dur_steps": 14,
+      "dur_beats": 1.75,
+      "dur_sec": 0.875,
       "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 38.625,
-      "time_sec": 19.3125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 38.75,
-      "time_sec": 19.375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 38.875,
-      "time_sec": 19.4375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 39.0,
-      "time_sec": 19.5,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 39.125,
-      "time_sec": 19.5625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 39.25,
-      "time_sec": 19.625,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 39.375,
-      "time_sec": 19.6875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 39.5,
-      "time_sec": 19.75,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 39.625,
-      "time_sec": 19.8125,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 39.75,
-      "time_sec": 19.875,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 96
-    },
-    {
-      "bar": 1,
-      "beat_120bpm": 39.875,
-      "time_sec": 19.9375,
-      "midi_note": 54,
-      "dur_steps": 1,
-      "dur_beats": 0.125,
-      "dur_sec": 0.0625,
-      "amp_128": 100
     }
   ],
   "frames": [
@@ -2607,1826 +1107,316 @@
     },
     {
       "beat_120bpm": 0.625,
-      "midi_note": 45,
-      "amp_128": 68
+      "midi_note": 72,
+      "amp_128": 92
     },
     {
-      "beat_120bpm": 0.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 0.75,
-      "midi_note": 45,
-      "amp_128": 72
-    },
-    {
-      "beat_120bpm": 0.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 0.875,
-      "midi_note": 45,
-      "amp_128": 68
-    },
-    {
-      "beat_120bpm": 0.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 1.0,
-      "midi_note": 45,
-      "amp_128": 68
-    },
-    {
-      "beat_120bpm": 1.125,
-      "midi_note": 46,
-      "amp_128": 72
-    },
-    {
-      "beat_120bpm": 1.25,
-      "midi_note": 45,
-      "amp_128": 68
-    },
-    {
-      "beat_120bpm": 1.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 1.375,
-      "midi_note": 45,
-      "amp_128": 68
-    },
-    {
-      "beat_120bpm": 1.5,
+      "beat_120bpm": 2.25,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 2.5,
-      "midi_note": 45,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 2.59375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 72,
+      "amp_128": 92
     },
     {
       "beat_120bpm": 2.625,
-      "midi_note": 45,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 2.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 2.75,
-      "midi_note": 45,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 2.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 2.875,
-      "midi_note": 45,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 2.96875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 3.0,
-      "midi_note": 45,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 3.09375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 72,
+      "amp_128": 92
     },
     {
       "beat_120bpm": 3.125,
-      "midi_note": 45,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 3.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 3.25,
-      "midi_note": 45,
-      "amp_128": 76
-    },
-    {
-      "beat_120bpm": 3.34375,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 3.375,
-      "midi_note": 45,
-      "amp_128": 76
-    },
-    {
-      "beat_120bpm": 3.46875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 72,
+      "amp_128": 92
     },
     {
       "beat_120bpm": 3.5,
-      "midi_note": 45,
-      "amp_128": 76
-    },
-    {
-      "beat_120bpm": 3.625,
       "midi_note": null,
       "amp_128": 0
     },
     {
-      "beat_120bpm": 9.625,
-      "midi_note": 46,
-      "amp_128": 80
+      "beat_120bpm": 3.75,
+      "midi_note": 72,
+      "amp_128": 96
+    },
+    {
+      "beat_120bpm": 9.375,
+      "midi_note": null,
+      "amp_128": 0
     },
     {
       "beat_120bpm": 9.75,
+      "midi_note": 72,
+      "amp_128": 92
+    },
+    {
+      "beat_120bpm": 9.875,
       "midi_note": null,
       "amp_128": 0
     },
     {
-      "beat_120bpm": 10.75,
-      "midi_note": 67,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 10.84375,
-      "midi_note": null,
-      "amp_128": 0
+      "beat_120bpm": 10.0,
+      "midi_note": 72,
+      "amp_128": 92
     },
     {
       "beat_120bpm": 10.875,
-      "midi_note": 67,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 10.96875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 71,
+      "amp_128": 72
     },
     {
       "beat_120bpm": 11.0,
       "midi_note": 67,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 11.125,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 11.625,
-      "midi_note": 67,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 11.75,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 11.875,
-      "midi_note": 67,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 12.0,
-      "midi_note": 66,
-      "amp_128": 64
-    },
-    {
-      "beat_120bpm": 12.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 12.125,
-      "midi_note": 66,
-      "amp_128": 68
-    },
-    {
-      "beat_120bpm": 12.25,
-      "midi_note": 67,
-      "amp_128": 72
-    },
-    {
-      "beat_120bpm": 12.375,
-      "midi_note": 79,
-      "amp_128": 64
-    },
-    {
-      "beat_120bpm": 12.5,
-      "midi_note": 49,
-      "amp_128": 64
-    },
-    {
-      "beat_120bpm": 12.625,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 13.125,
-      "midi_note": 62,
-      "amp_128": 40
-    },
-    {
-      "beat_120bpm": 13.25,
-      "midi_note": 46,
-      "amp_128": 56
-    },
-    {
-      "beat_120bpm": 13.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 13.375,
-      "midi_note": 46,
-      "amp_128": 68
-    },
-    {
-      "beat_120bpm": 13.5,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 14.75,
-      "midi_note": 47,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 14.875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 16.75,
-      "midi_note": 49,
-      "amp_128": 64
-    },
-    {
-      "beat_120bpm": 16.875,
-      "midi_note": 50,
-      "amp_128": 72
-    },
-    {
-      "beat_120bpm": 16.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 17.0,
-      "midi_note": 50,
       "amp_128": 76
     },
     {
-      "beat_120bpm": 17.09375,
-      "midi_note": null,
-      "amp_128": 0
+      "beat_120bpm": 11.375,
+      "midi_note": 64,
+      "amp_128": 88
     },
     {
-      "beat_120bpm": 17.125,
+      "beat_120bpm": 13.375,
+      "midi_note": 65,
+      "amp_128": 88
+    },
+    {
+      "beat_120bpm": 15.375,
+      "midi_note": 62,
+      "amp_128": 72
+    },
+    {
+      "beat_120bpm": 15.5,
       "midi_note": 50,
-      "amp_128": 80
+      "amp_128": 52
     },
     {
-      "beat_120bpm": 17.21875,
-      "midi_note": null,
-      "amp_128": 0
+      "beat_120bpm": 15.625,
+      "midi_note": 86,
+      "amp_128": 36
     },
     {
-      "beat_120bpm": 17.25,
-      "midi_note": 50,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 17.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 17.375,
-      "midi_note": 50,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 17.46875,
+      "beat_120bpm": 15.875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 17.5,
-      "midi_note": 50,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 17.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 17.625,
-      "midi_note": 50,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 17.71875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 46,
+      "amp_128": 72
     },
     {
       "beat_120bpm": 17.75,
-      "midi_note": 50,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 17.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 17.875,
-      "midi_note": 50,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 17.96875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 78,
+      "amp_128": 60
     },
     {
       "beat_120bpm": 18.0,
-      "midi_note": 50,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 18.125,
       "midi_note": null,
       "amp_128": 0
     },
     {
-      "beat_120bpm": 18.25,
-      "midi_note": 52,
-      "amp_128": 92
+      "beat_120bpm": 19.75,
+      "midi_note": 45,
+      "amp_128": 64
     },
     {
-      "beat_120bpm": 18.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 18.375,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 18.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 18.5,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 18.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 18.625,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 18.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 18.75,
-      "midi_note": 52,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 18.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 18.875,
-      "midi_note": 52,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 18.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 19.0,
-      "midi_note": 52,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 19.125,
+      "beat_120bpm": 19.875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 20.25,
-      "midi_note": 53,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 20.34375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 86,
+      "amp_128": 24
     },
     {
       "beat_120bpm": 20.375,
-      "midi_note": 53,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 20.46875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 46,
+      "amp_128": 64
     },
     {
       "beat_120bpm": 20.5,
-      "midi_note": 53,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 20.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 20.625,
-      "midi_note": 53,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 20.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 20.75,
-      "midi_note": 53,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 20.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 20.875,
-      "midi_note": 53,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 21.0,
-      "midi_note": 52,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 21.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 21.125,
-      "midi_note": 52,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 21.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 21.25,
-      "midi_note": 52,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 21.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 21.375,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 21.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 21.5,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 21.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 21.625,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 21.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 21.75,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 21.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 21.875,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 21.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 22.0,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 22.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 22.125,
-      "midi_note": 52,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 22.25,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 22.375,
-      "midi_note": 50,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 22.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 22.5,
-      "midi_note": 50,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 22.625,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 23.0,
-      "midi_note": 49,
-      "amp_128": 84
+      "midi_note": 79,
+      "amp_128": 28
     },
     {
       "beat_120bpm": 23.125,
-      "midi_note": 86,
-      "amp_128": 36
-    },
-    {
-      "beat_120bpm": 23.25,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 23.5,
-      "midi_note": 52,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 23.625,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 23.875,
-      "midi_note": 53,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 23.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 24.0,
-      "midi_note": 53,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 24.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 24.125,
-      "midi_note": 53,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 24.25,
-      "midi_note": 52,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 24.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 24.375,
-      "midi_note": 52,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 24.5,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 24.875,
-      "midi_note": 50,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 24.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 25.0,
-      "midi_note": 50,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 25.125,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 25.625,
-      "midi_note": 50,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 25.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 25.75,
-      "midi_note": 50,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 25.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 25.875,
-      "midi_note": 50,
+      "midi_note": 64,
       "amp_128": 76
     },
     {
-      "beat_120bpm": 26.0,
-      "midi_note": null,
-      "amp_128": 0
+      "beat_120bpm": 24.625,
+      "midi_note": 62,
+      "amp_128": 72
     },
     {
-      "beat_120bpm": 26.25,
-      "midi_note": 52,
-      "amp_128": 68
+      "beat_120bpm": 24.75,
+      "midi_note": 67,
+      "amp_128": 64
     },
     {
-      "beat_120bpm": 26.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 26.375,
-      "midi_note": 52,
+      "beat_120bpm": 25.25,
+      "midi_note": 86,
       "amp_128": 60
     },
     {
-      "beat_120bpm": 26.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 26.5,
-      "midi_note": 52,
-      "amp_128": 56
-    },
-    {
-      "beat_120bpm": 26.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 26.625,
-      "midi_note": 52,
-      "amp_128": 68
-    },
-    {
-      "beat_120bpm": 26.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 26.75,
-      "midi_note": 52,
-      "amp_128": 76
-    },
-    {
-      "beat_120bpm": 26.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 26.875,
-      "midi_note": 52,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 26.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 27.0,
-      "midi_note": 52,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 27.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 27.125,
-      "midi_note": 52,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 27.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 27.25,
-      "midi_note": 52,
-      "amp_128": 80
-    },
-    {
-      "beat_120bpm": 27.34375,
+      "beat_120bpm": 25.625,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 27.375,
-      "midi_note": 52,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 27.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 27.5,
-      "midi_note": 52,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 27.59375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 57,
+      "amp_128": 60
     },
     {
       "beat_120bpm": 27.625,
-      "midi_note": 52,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 27.71875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 27.75,
-      "midi_note": 52,
-      "amp_128": 88
-    },
-    {
-      "beat_120bpm": 27.84375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 57,
+      "amp_128": 60
     },
     {
       "beat_120bpm": 27.875,
-      "midi_note": 52,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 28.0,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 28.125,
-      "midi_note": 54,
-      "amp_128": 72
-    },
-    {
-      "beat_120bpm": 28.21875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 28.25,
-      "midi_note": 54,
-      "amp_128": 84
-    },
-    {
-      "beat_120bpm": 28.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 28.375,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 28.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 28.5,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 28.59375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 57,
+      "amp_128": 52
     },
     {
       "beat_120bpm": 28.625,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 28.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 28.75,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 28.84375,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 28.875,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 28.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 29.0,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 29.09375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 58,
+      "amp_128": 40
     },
     {
       "beat_120bpm": 29.125,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 29.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 29.25,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 29.34375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 57,
+      "amp_128": 44
     },
     {
       "beat_120bpm": 29.375,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 29.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 29.5,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 29.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 29.625,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 29.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 29.75,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 29.84375,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 29.875,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 29.96875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 52,
+      "amp_128": 44
     },
     {
       "beat_120bpm": 30.0,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 30.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 30.125,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 30.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 30.25,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 30.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 30.375,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 30.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 30.5,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 30.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 30.625,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 30.71875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 30.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 30.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 30.875,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 30.96875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 57,
+      "amp_128": 44
     },
     {
       "beat_120bpm": 31.0,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 31.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 31.125,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 31.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 31.25,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 31.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 31.375,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 31.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 31.5,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 31.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 31.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 31.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 31.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 31.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 31.875,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 31.96875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 32.0,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 32.09375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 57,
+      "amp_128": 40
     },
     {
       "beat_120bpm": 32.125,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 32.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 32.25,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 32.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 32.375,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 32.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 32.5,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 32.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 32.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 32.71875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 32.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 32.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 32.875,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 32.96875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 76,
+      "amp_128": 48
     },
     {
       "beat_120bpm": 33.0,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 33.09375,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 33.125,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 33.21875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 76,
+      "amp_128": 52
     },
     {
       "beat_120bpm": 33.25,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 33.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 33.375,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 33.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 33.5,
-      "midi_note": 54,
-      "amp_128": 92
-    },
-    {
-      "beat_120bpm": 33.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 33.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 33.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 33.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 33.84375,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 33.875,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 33.96875,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 46,
+      "amp_128": 60
     },
     {
       "beat_120bpm": 34.0,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 34.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 34.125,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 34.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 34.25,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 34.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 34.375,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 34.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 34.5,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 34.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 34.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 34.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 34.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 34.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 34.875,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 34.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 35.0,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 35.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 35.125,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 35.21875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 35.25,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 35.34375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 52,
+      "amp_128": 44
     },
     {
       "beat_120bpm": 35.375,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 35.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 35.5,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 35.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 35.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 35.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 35.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 35.84375,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 35.875,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 35.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 36.0,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 36.09375,
-      "midi_note": null,
-      "amp_128": 0
+      "midi_note": 86,
+      "amp_128": 24
     },
     {
       "beat_120bpm": 36.125,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 36.21875,
       "midi_note": null,
       "amp_128": 0
     },
     {
       "beat_120bpm": 36.25,
-      "midi_note": 54,
+      "midi_note": 64,
       "amp_128": 96
-    },
-    {
-      "beat_120bpm": 36.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 36.375,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 36.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 36.5,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 36.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 36.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 36.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 36.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 36.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 36.875,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 36.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 37.0,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 37.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 37.125,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 37.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 37.25,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 37.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 37.375,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 37.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 37.5,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 37.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 37.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 37.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 37.75,
-      "midi_note": 54,
-      "amp_128": 100
-    },
-    {
-      "beat_120bpm": 37.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 37.875,
-      "midi_note": 54,
-      "amp_128": 100
-    },
-    {
-      "beat_120bpm": 38.0,
-      "midi_note": 55,
-      "amp_128": 100
-    },
-    {
-      "beat_120bpm": 38.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 38.125,
-      "midi_note": 55,
-      "amp_128": 100
-    },
-    {
-      "beat_120bpm": 38.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 38.25,
-      "midi_note": 55,
-      "amp_128": 100
-    },
-    {
-      "beat_120bpm": 38.34375,
-      "midi_note": null,
-      "amp_128": 0
     },
     {
       "beat_120bpm": 38.375,
-      "midi_note": 55,
-      "amp_128": 100
-    },
-    {
-      "beat_120bpm": 38.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 38.5,
-      "midi_note": 55,
+      "midi_note": 66,
       "amp_128": 96
     },
     {
-      "beat_120bpm": 38.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 38.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 38.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 38.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 38.875,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 38.96875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 39.0,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 39.09375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 39.125,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 39.21875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 39.25,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 39.34375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 39.375,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 39.46875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 39.5,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 39.59375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 39.625,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 39.71875,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 39.75,
-      "midi_note": 54,
-      "amp_128": 96
-    },
-    {
-      "beat_120bpm": 39.84375,
-      "midi_note": null,
-      "amp_128": 0
-    },
-    {
-      "beat_120bpm": 39.875,
-      "midi_note": 54,
-      "amp_128": 100
-    },
-    {
-      "beat_120bpm": 40.0,
+      "beat_120bpm": 40.125,
       "midi_note": null,
       "amp_128": 0
     }
