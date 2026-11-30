@@ -147,7 +147,7 @@ yt-dlp -P "~/Downloads/from_youtube/video" --merge-output-format mp4 "URL"
 # Don't use this ffmpeg below, find out later why
 ffmpeg -i /mnt/music/uploads/story.mov -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 320k /mnt/music/uploads/story_output.mp4
 # Gpu
-ffmpeg -i /mnt/software/reels_pt_2.mov -vf format=yuv420p -c:v h264_nvenc -cq 19 -preset p7 -c:a aac -b:a 320k /mnt/music/uploads/reels_pt_2.mp4
+ffmpeg -i soloingShaique_demo.mov -vf format=yuv420p -c:v h264_nvenc -cq 19 -preset p7 -c:a aac -b:a 320k soloingShaique_demo_output.mp4
 mkdir -p ffmpeg_encoder_plugin.dvcp.bundle
 unzip -o "ffmpeg_encoder_plugin.dvcp.bundle.zip" -d <UNZIP_DESTINATION>
 sudo mkdir -p /opt/resolve/IOPlugins/

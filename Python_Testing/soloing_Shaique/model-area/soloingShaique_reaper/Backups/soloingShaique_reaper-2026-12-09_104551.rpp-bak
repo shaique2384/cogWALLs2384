@@ -1,0 +1,549 @@
+<REAPER_PROJECT 0.1 "7.85/linux-x86_64" 1796813151 0
+  <NOTES 0 2
+  >
+  RIPPLE 0 0
+  GROUPOVERRIDE 0 0 0 0
+  AUTOXFADE 129
+  ENVATTACH 3
+  POOLEDENVATTACH 0
+  TCPUIFLAGS 0
+  MIXERUIFLAGS 11 48 0
+  ENVFADESZ10 40
+  PEAKGAIN 1
+  FEEDBACK 0
+  PANLAW 1
+  PROJOFFS 0 0 0
+  MAXPROJLEN 0 0
+  GRID 3199 8 1 8 1 0 0 0
+  TIMEMODE 1 5 -1 30 0 0 -1 0
+  VIDEO_CONFIG 0 0 65792
+  PANMODE 3
+  PANLAWFLAGS 3
+  CURSOR 0
+  ZOOM 18.09988511555578 0 0
+  VZOOMEX 11.48587608 0
+  USE_REC_CFG 0
+  RECMODE 2
+  SMPTESYNC 0 30 100 40 1000 300 0 0 1 0 0
+  LOOP 0
+  LOOPGRAN 0 4
+  RECORD_PATH "Media" ""
+  <RECORD_CFG
+    ZXZhdxgAAQ==
+  >
+  <APPLYFX_CFG
+  >
+  RENDER_FILE ""
+  RENDER_PATTERN ""
+  RENDER_FMT 0 2 0
+  RENDER_1X 0 0
+  RENDER_RANGE 1 0 0 0 1000
+  RENDER_RESAMPLE 3 0 1
+  RENDER_ADDTOPROJ 0
+  RENDER_STEMS 0
+  RENDER_DITHER 0
+  RENDER_TRIM 0.000001 0.000001 0 0
+  TIMELOCKMODE 1
+  TEMPOENVLOCKMODE 1
+  ITEMMIX 1
+  DEFPITCHMODE 589824 0
+  TAKELANE 1
+  SAMPLERATE 44100 0 0
+  <RENDER_CFG
+    ZXZhdxgAAQ==
+  >
+  LOCK 1
+  <METRONOME 7 2
+    VOL 1.047616 1.324046
+    BEATLEN 4
+    FREQ 1760 880 1
+    SAMPLES "" "" "" ""
+    SPLIGNORE 0 0
+    SPLDEF 2 660 "" 0 ""
+    SPLDEF 3 440 "" 0 ""
+    PATTERN 0 169
+    PATTERNSTR ABBB
+    MULT 1
+  >
+  GLOBAL_AUTO -1
+  TEMPO 120 4 4 0
+  PLAYRATE 1 0 0.25 4
+  SELECTION 0 0
+  SELECTION2 0 0
+  MASTERAUTOMODE 0
+  MASTERTRACKHEIGHT 89 0
+  MASTERPEAKCOL 16576
+  MASTERMUTESOLO 0
+  MASTERTRACKVIEW 1 0.6667 0.5 0.5 0 0 0 0 0 0 0 0 0 0 1
+  MASTERHWOUT 0 0 1 0 0 0 0 -1
+  MASTER_NCH 2 2
+  MASTER_VOLUME 1 0 -1 -1 1
+  MASTER_PANMODE 3
+  MASTER_PANLAWFLAGS 3
+  MASTER_FX 1
+  MASTER_TRACKID {58AB1555-C6F1-B1C8-AFFF-9D7BF9F194C1}
+  MASTER_SEL 0
+  <MASTERPLAYSPEEDENV
+    EGUID {FE8BE0A2-7B85-E63D-7FEF-4B9E978FD854}
+    ACT 0 -1
+    VIS 0 1 1
+    LANEHEIGHT 0 0
+    ARM 0
+    DEFSHAPE 0 -1 -1
+  >
+  <TEMPOENVEX
+    EGUID {DEC3C0CE-D6AB-B947-D900-35F75DEA85B4}
+    ACT 1 -1
+    VIS 1 0 1
+    LANEHEIGHT 0 0
+    ARM 0
+    DEFSHAPE 1 -1 -1
+    PT 0.000000000000 120.0000000000 1
+  >
+  RULERHEIGHT 86 86
+  RULERLANE 1 4 "" 0 -1 0
+  RULERLANE 2 8 "" 0 -1 0
+  <PROJBAY
+  >
+  <TRACK {03C85986-BA1B-4D1D-0840-588752F3477F}
+    NAME "Human Solo"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    PANLAWFLAGS 3
+    VOLPAN 0.9368544752301 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    FIXEDLANES 9 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 1 0 1 0 0 0 0 0
+    VU 64
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {03C85986-BA1B-4D1D-0840-588752F3477F}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+    >
+    <ITEM
+      POSITION 0
+      SNAPOFFS 0
+      LENGTH 51.75466666666667
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.01 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 1
+      IGUID {46975869-7B19-94EC-7C99-6EDE50EC374F}
+      IID 5
+      NAME "01-Human Solo-261209_1044.wav"
+      VOLPAN 1 0 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {6E7C9F87-B291-4FE5-73E6-B6152F8EE6BE}
+      RECPASS 2
+      <SOURCE WAVE
+        FILE "Media/01-Human Solo-261209_1044.wav"
+      >
+    >
+  >
+  <TRACK {C6885247-9A1A-AE52-2987-9BC4CE7F9951}
+    NAME ReaSynth
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    PANLAWFLAGS 3
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    FIXEDLANES 9 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 1
+    REC 0 5088 1 0 0 0 0 0
+    VU 64
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {C6885247-9A1A-AE52-2987-9BC4CE7F9951}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 12 27 684 538
+      SHOW 0
+      LASTSEL 1
+      DOCKED 0
+      BYPASS 1 0 0
+      <LV2 "LV2i: sfizz (SFZTools) (2 out)" http://sfztools.github.io/sfizz ""
+        CFG 0 775 515 ""
+        MIDI control 0 0 
+        P volume 0 num_voices 64 oversampling 1 preload_size 8192 scala_root_key 60 tuning_frequency 440 stretched_tuning 0
+        P sample_quality 2 oscillator_quality 1 freewheeling_sample_quality 10 freewheeling_oscillator_quality 3
+        P sustain_cancels_release 0
+        <STATE
+          P http://sfztools.github.io/sfizz:sfzfile "/mnt/software/IMPORTANT SOFTWARE/Linux/MUSIC/sfz-SAMPLES/jlearman.jRhodes3c-master/jRhodes3c-looped-flac-sfz/_jRhodes-both-looped.sfz" 1
+          P http://sfztools.github.io/sfizz:tuningfile /usr/local/lib/lv2/sfizz.lv2//Contents/Resources/DefaultScale.scl 1
+          F http://sfztools.github.io/sfizz#cc007 0.787401556968689 1
+          F http://sfztools.github.io/sfizz#cc010 0.5 1
+          F http://sfztools.github.io/sfizz#cc011 1 1
+        >
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {421A73D7-7F28-3875-FAAC-BD13C3372B72}
+      WAK 0 0
+      BYPASS 0 0 0
+      <VST "VSTi: ReaSynth (Cockos)" reasynth.vst.so 0 "" 1919251321<5653547265737972656173796E746800> ""
+        eXNlcu9e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAABEAAAAAAAAAAAAEAA=
+        776t3g3wrd6mm8Q7F7fROgAAAAAAAAAAAAAAAM5NAD/pZ4g9AAAAAAAAAD8AAIA/AACAPwAAAD8AAAAAAAAAAAAAAAA=
+        AFByb2dyYW0gMQAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {7E7254E1-0CEC-7428-23B2-FA0F1E7108FF}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 32
+      SNAPOFFS 0
+      LENGTH 17
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9F96BDF9-1059-2CF7-5038-912151B4918C}
+      IID 3
+      NAME "Electric Guitar"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {D5875152-824A-89AF-838F-657E89CBE246}
+      <SOURCE MIDI
+        HASDATA 1 10080 QN
+        CCINTERP 32
+        POOLEDEVTS {DC5DAE5E-DF8D-1E34-876A-56EB7520EA29}
+        <X 0 0 0 0 3 "Electric Guitar"
+          /wNFbGVjdHJpYyBHdWl0YXI=
+        >
+        E 0 c0 1a 00
+        E 0 e0 00 40
+        E 8820 90 48 60
+        E 21420 80 48 00
+        E 0 90 3c 40
+        E 1260 80 3c 00
+        E 0 90 48 5c
+        E 1260 80 48 00
+        E 0 90 3c 40
+        E 1260 80 3c 00
+        E 0 90 48 58
+        E 1260 80 48 00
+        E 0 90 3c 40
+        E 1260 80 3c 00
+        E 0 90 48 60
+        E 5040 80 48 00
+        E 0 90 3c 3c
+        E 1260 80 3c 00
+        E 0 90 48 60
+        E 6300 80 48 00
+        E 0 90 3c 3c
+        E 1260 80 3c 00
+        E 0 90 48 60
+        E 5040 80 48 00
+        E 0 90 3c 3c
+        E 1260 80 3c 00
+        E 0 90 47 50
+        E 1260 80 47 00
+        E 1260 90 39 38
+        E 1260 80 39 00
+        E 0 90 45 60
+        E 7560 80 45 00
+        E 0 90 39 40
+        E 8820 80 39 00
+        E 0 90 3a 40
+        E 1260 80 3a 00
+        E 8820 90 47 60
+        E 3780 80 47 00
+        E 0 90 3b 40
+        E 1260 80 3b 00
+        E 0 90 47 5c
+        E 1260 80 47 00
+        E 0 90 3b 40
+        E 1260 80 3b 00
+        E 0 90 47 5c
+        E 7560 80 47 00
+        E 0 90 3b 40
+        E 1260 80 3b 00
+        E 0 90 47 58
+        E 1260 80 47 00
+        E 0 90 3b 40
+        E 11340 80 3b 00
+        E 0 90 47 58
+        E 3780 80 47 00
+        E 0 90 3b 40
+        E 3780 80 3b 00
+        E 0 90 47 54
+        E 2520 80 47 00
+        E 0 90 34 40
+        E 3780 80 34 00
+        E 0 90 47 4c
+        E 5040 80 47 00
+        E 0 90 3b 38
+        E 2520 80 3b 00
+        E 2520 90 47 48
+        E 39060 80 47 00
+        E 3780 90 43 44
+        E 3780 80 43 00
+        E 0 90 45 60
+        E 16380 80 45 00
+        E 0 90 46 44
+        E 2520 80 46 00
+        E 0 90 43 2c
+        E 1260 80 43 00
+        E 0 90 46 38
+        E 1260 80 46 00
+        E 0 90 47 5c
+        E 50400 80 47 00
+        E 0 90 3b 20
+        E 2520 80 3b 00
+        E 0 90 34 24
+        E 2520 80 34 00
+        E 0 90 35 4c
+        E 1260 80 35 00
+        E 0 90 34 60
+        E 17640 80 34 00
+        E 1260 90 37 58
+        E 1260 80 37 00
+        E 1260 90 37 58
+        E 2520 80 37 00
+        E 2520 90 37 58
+        E 1260 80 37 00
+        E 8820 90 37 48
+        E 1260 80 37 00
+        E 0 90 35 44
+        E 1260 80 35 00
+        E 0 90 34 58
+        E 15120 80 34 00
+        E 0 90 35 50
+        E 1260 80 35 00
+        E 0 90 34 54
+        E 21420 80 34 00
+        E 1260 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {832789A9-2846-BD94-5AD0-90D54F24162B}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 0
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+      >
+    >
+    <ITEM
+      POSITION 32
+      SNAPOFFS 0
+      LENGTH 17
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {A24FC942-7093-3749-E172-21428AAED601}
+      IID 4
+      NAME "Electric Guitar"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {BDC379C6-0919-5C58-EDD2-26FF50808BEF}
+      <SOURCE MIDI
+        HASDATA 1 10080 QN
+        CCINTERP 32
+        POOLEDEVTS {1E2D97AD-4CD6-FA68-58BE-74DACFDDB780}
+        <X 0 0 0 0 3 "Electric Guitar"
+          /wNFbGVjdHJpYyBHdWl0YXI=
+        >
+        E 0 c0 1a 00
+        E 0 e0 00 40
+        E 8820 90 48 60
+        E 21420 80 48 00
+        E 0 90 3c 40
+        E 1260 80 3c 00
+        E 0 90 48 5c
+        E 1260 80 48 00
+        E 0 90 3c 40
+        E 1260 80 3c 00
+        E 0 90 48 58
+        E 1260 80 48 00
+        E 0 90 3c 40
+        E 1260 80 3c 00
+        E 0 90 48 60
+        E 5040 80 48 00
+        E 0 90 3c 3c
+        E 1260 80 3c 00
+        E 0 90 48 60
+        E 6300 80 48 00
+        E 0 90 3c 3c
+        E 1260 80 3c 00
+        E 0 90 48 60
+        E 5040 80 48 00
+        E 0 90 3c 3c
+        E 1260 80 3c 00
+        E 0 90 47 50
+        E 1260 80 47 00
+        E 1260 90 39 38
+        E 1260 80 39 00
+        E 0 90 45 60
+        E 7560 80 45 00
+        E 0 90 39 40
+        E 8820 80 39 00
+        E 0 90 3a 40
+        E 1260 80 3a 00
+        E 8820 90 47 60
+        E 3780 80 47 00
+        E 0 90 3b 40
+        E 1260 80 3b 00
+        E 0 90 47 5c
+        E 1260 80 47 00
+        E 0 90 3b 40
+        E 1260 80 3b 00
+        E 0 90 47 5c
+        E 7560 80 47 00
+        E 0 90 3b 40
+        E 1260 80 3b 00
+        E 0 90 47 58
+        E 1260 80 47 00
+        E 0 90 3b 40
+        E 11340 80 3b 00
+        E 0 90 47 58
+        E 3780 80 47 00
+        E 0 90 3b 40
+        E 3780 80 3b 00
+        E 0 90 47 54
+        E 2520 80 47 00
+        E 0 90 34 40
+        E 3780 80 34 00
+        E 0 90 47 4c
+        E 5040 80 47 00
+        E 0 90 3b 38
+        E 2520 80 3b 00
+        E 2520 90 47 48
+        E 39060 80 47 00
+        E 3780 90 43 44
+        E 3780 80 43 00
+        E 0 90 45 60
+        E 16380 80 45 00
+        E 0 90 46 44
+        E 2520 80 46 00
+        E 0 90 43 2c
+        E 1260 80 43 00
+        E 0 90 46 38
+        E 1260 80 46 00
+        E 0 90 47 5c
+        E 50400 80 47 00
+        E 0 90 3b 20
+        E 2520 80 3b 00
+        E 0 90 34 24
+        E 2520 80 34 00
+        E 0 90 35 4c
+        E 1260 80 35 00
+        E 0 90 34 60
+        E 17640 80 34 00
+        E 1260 90 37 58
+        E 1260 80 37 00
+        E 1260 90 37 58
+        E 2520 80 37 00
+        E 2520 90 37 58
+        E 1260 80 37 00
+        E 8820 90 37 48
+        E 1260 80 37 00
+        E 0 90 35 44
+        E 1260 80 35 00
+        E 0 90 34 58
+        E 15120 80 34 00
+        E 0 90 35 50
+        E 1260 80 35 00
+        E 0 90 34 54
+        E 21420 80 34 00
+        E 1260 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {A7723189-5FEA-06A3-7242-466717F7B3EB}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+      >
+    >
+  >
+  <TRACK {E1D4634B-A937-E6E1-EC71-F2D8F6DD1E6E}
+    NAME "Pad in C"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    PANLAWFLAGS 3
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    FIXEDLANES 9 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 64
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {E1D4634B-A937-E6E1-EC71-F2D8F6DD1E6E}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 0
+      SNAPOFFS 0
+      LENGTH 3596.0101666666665
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.43265441685985 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7F01B98D-7701-BEBB-1DF1-9BF13F03F18B}
+      IID 1
+      NAME "C Major Pad [hhPX4n8rPIU].wav"
+      VOLPAN 1 0 1 -1
+      SOFFS 4
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {0D876799-BF51-2ED8-72C2-A945B62583CF}
+      <SOURCE WAVE
+        FILE "Media/C Major Pad [hhPX4n8rPIU].wav"
+      >
+      <EXT
+        ORIGINAL_FILENAME "/mnt/software/soloing-guitarists-reaper/reaper/Media/C Major Pad [hhPX4n8rPIU].wav"
+      >
+    >
+  >
+>
