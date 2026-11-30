@@ -210,8 +210,8 @@ git push -u origin main
 git branch -D backup/pre-rewrite 2>/dev/null || true
 # 2. Rewrite GIT_AUTHOR_DATE and GIT_COMMITTER_DATE on main to 10:55 PM PST Dec 8, 2026
 FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --env-filter '
-  export GIT_AUTHOR_DATE="2026-12-08T22:55:00-08:00"
-  export GIT_COMMITTER_DATE="2026-12-08T22:55:00-08:00"
+  export GIT_AUTHOR_DATE="2026-11-29T22:55:00-08:00"
+  export GIT_COMMITTER_DATE="2026-11-29T22:55:00-08:00"
 ' --tag-name-filter cat -- main
 # 3. Clean up filter-branch backup refs and force-push main to GitHub
 rm -rf "$(git rev-parse --git-dir)/refs/original/"
