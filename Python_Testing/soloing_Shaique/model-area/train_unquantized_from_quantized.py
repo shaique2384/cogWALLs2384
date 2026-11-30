@@ -10,7 +10,7 @@ from torch.nn import functional as F
 
 
 # ==============================================================================
-# 1. HYPERPARAMETERS & CLI ARGUMENTS (RTX 3060 TI 8GB + 16GB RAM + 4M C / 2M BUF)
+# 1. HYPERPARAMETERS & CLI ARGUMENTS (RTX 3060 TI 8GB + 16GB RAM + 8M C / 2M BUF)
 # ==============================================================================
 parser = argparse.ArgumentParser(
     description="Train Unquantizer GPT from Quantized Frame Features (train.json/val.json) -> Unquantized Labels"
@@ -45,7 +45,7 @@ parser.add_argument(
     default="unquantized_val.json",
     help="Unquantized val JSON labels (quantize=False)",
 )
-parser.add_argument("-ckpt", type=str, default="unquantizer_c_4m_2buf.pt", help="Model weights checkpoint path (.pt)")
+parser.add_argument("-ckpt", type=str, default="unquantizer_c_8m_2buf.pt", help="Model weights checkpoint path (.pt)")
 args = parser.parse_args()
 
 assert args.n_embd % args.n_head == 0, "n_embd must be divisible by n_head"
@@ -53,11 +53,16 @@ assert args.n_embd % args.n_head == 0, "n_embd must be divisible by n_head"
 # Musical & trading-phrase structure constants at 120 BPM (4/4 time)
 BPM = 120.0
 BEATS_PER_MEASURE = 4
-SOLO_MEASURES = 4
-BUFFER_MEASURES = 2
-SOLO_QUARTERS = SOLO_MEASURES * BEATS_PER_MEASURE        # 16 quarter notes = 8.0s
-BUFFER_QUARTERS = BUFFER_MEASURES * BEATS_PER_MEASURE    # 8 quarter notes = 4.0s
-CYCLE_MEASURES = SOLO_MEASURES + BUFFER_MEASURES         # 6 measures per solo+buffer cycle
+SECONDS_PER_MEASURE = (60.0 / BPM) * BEATS_PER_MEASURE              # 2.0s per measure at 120 BPM
+SOLO_MEASURES = 8
+ANALYSIS_MEASURES = 6
+BUFFER_MEASURES = 2                                                  # 4.0s compute buffer
+PLAYBACK_MEASURES = 8
+FULL_TRADE_CYCLE_MEASURES = SOLO_MEASURES + ANALYSIS_MEASURES + PLAYBACK_MEASURES  # 22m trade cycle
+SOLO_QUARTERS = SOLO_MEASURES * BEATS_PER_MEASURE                    # 32 quarter notes = 16.0s
+ANALYSIS_QUARTERS = ANALYSIS_MEASURES * BEATS_PER_MEASURE            # 24 quarter notes = 12.0s
+BUFFER_QUARTERS = BUFFER_MEASURES * BEATS_PER_MEASURE                # 8 quarter notes = 4.0s
+PLAYBACK_QUARTERS = PLAYBACK_MEASURES * BEATS_PER_MEASURE            # 32 quarter notes = 16.0s
 TARGET_KEY = "C"
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -85,8 +90,9 @@ if device == "cuda":
     torch.backends.cudnn.allow_tf32 = True
 
 print(
-    f"Device: {device} | Key: {TARGET_KEY} | Solo: {SOLO_MEASURES}m ({SOLO_QUARTERS}q) + "
-    f"Buffer: {BUFFER_MEASURES}m ({BUFFER_QUARTERS}q) | AMP: {use_amp} ({amp_dtype}) | "
+    f"Device: {device} | Key: {TARGET_KEY} | Solo: {SOLO_MEASURES}m ({SOLO_QUARTERS}q) | "
+    f"Analysis: {ANALYSIS_MEASURES}m ({ANALYSIS_QUARTERS}q) + Buffer: {BUFFER_MEASURES}m ({BUFFER_QUARTERS}q) | "
+    f"Playback: {PLAYBACK_MEASURES}m ({PLAYBACK_QUARTERS}q) | AMP: {use_amp} ({amp_dtype}) | "
     f"batch_size: {batch_size} | block_size: {block_size} | model: {n_layer}L/{n_head}H/{n_embd}D"
 )
 
@@ -96,16 +102,20 @@ print(
 # ==============================================================================
 PITCH_TOKENS = [f"PITCH_{m}" for m in range(128)] + ["PITCH_SILENCE"]
 VEL_TOKENS = [f"VEL_{v}" for v in range(0, 128, 4)]  # 32 velocity buckets (0..124)
-# Micro-timing offset buckets (in 32nd-note subdivisions, -16 to +16 around quantized grid)
+# Micro-timing offset buckets (in grid subdivisions, -16 to +16 around quantized grid)
 OFFSET_TOKENS = [f"OFF_{idx}" for idx in range(33)]
 STRUCT_TOKENS = [
     "<PAD>",
     "<UNK>",
     "KEY_C",
-    "SOLO_4M_START",
-    "SOLO_4M_END",
+    "SOLO_8M_START",
+    "SOLO_8M_END",
+    "ANALYSIS_6M_START",
+    "ANALYSIS_6M_END",
     "BUF_2M_START",
     "BUF_2M_END",
+    "PLAYBACK_8M_START",
+    "PLAYBACK_8M_END",
     "BAR_START",
     "BAR_END",
 ]
@@ -125,7 +135,7 @@ def _vel_bucket_token(amp_128):
 
 
 def _offset_bucket_token(q_beat, raw_beat, subdivisions=8):
-    """Map (raw_beat - q_beat) in beats to one of 33 buckets [-16..+16] thirty-secondth steps."""
+    """Map (raw_beat - q_beat) in beats to one of 33 buckets [-16..+16] grid steps."""
     step_beats = 1.0 / max(1, int(subdivisions))
     rel_steps = int(round((float(raw_beat or 0.0) - float(q_beat or 0.0)) / step_beats))
     clamped = max(-16, min(16, rel_steps)) + 16  # 0..32
@@ -133,18 +143,22 @@ def _offset_bucket_token(q_beat, raw_beat, subdivisions=8):
 
 
 def _structural_marker_for_frame(i, q_beat, prev_measure_idx):
-    """Returns a structural token for the frame if at a key/solo/buffer/bar boundary, else None."""
-    measure_idx = int(q_beat // BEATS_PER_MEASURE)
-    beat_in_bar = q_beat % BEATS_PER_MEASURE
-    cycle_pos = measure_idx % CYCLE_MEASURES
+    """Returns a structural token for the frame if at an 8m/6m/2m/bar boundary, else None."""
+    measure_idx = int(max(0.0, q_beat) // BEATS_PER_MEASURE)
+    beat_in_bar = float(max(0.0, q_beat) % BEATS_PER_MEASURE)
+    bar_in_cycle = measure_idx % FULL_TRADE_CYCLE_MEASURES
 
     if i == 0:
         return "KEY_C"
-    if cycle_pos == 0 and beat_in_bar < 0.05 and measure_idx != prev_measure_idx:
-        return "SOLO_4M_START"
-    if cycle_pos == SOLO_MEASURES and beat_in_bar < 0.05 and measure_idx != prev_measure_idx:
-        return "BUF_2M_START"
     if measure_idx != prev_measure_idx:
+        if bar_in_cycle == 0 and beat_in_bar < 0.05:
+            return "SOLO_8M_START"
+        if bar_in_cycle == SOLO_MEASURES and beat_in_bar < 0.05:
+            return "ANALYSIS_6M_START"
+        if bar_in_cycle == (SOLO_MEASURES + ANALYSIS_MEASURES - BUFFER_MEASURES) and beat_in_bar < 0.05:
+            return "BUF_2M_START"
+        if bar_in_cycle == (SOLO_MEASURES + ANALYSIS_MEASURES) and beat_in_bar < 0.05:
+            return "PLAYBACK_8M_START"
         return "BAR_START"
     return None
 
@@ -166,7 +180,7 @@ def frames_to_feature_and_label_tokens(q_frames, unq_frames, subdivisions=8):
 
         q_beat = float(qf.get("beat_120bpm", 0.0))
         u_raw_beat = float(uf.get("raw_beat_120bpm", uf.get("beat_120bpm", q_beat)))
-        measure_idx = int(q_beat // BEATS_PER_MEASURE)
+        measure_idx = int(max(0.0, q_beat) // BEATS_PER_MEASURE)
 
         marker = _structural_marker_for_frame(i, q_beat, prev_measure_idx)
         prev_measure_idx = measure_idx
@@ -422,9 +436,13 @@ def save_checkpoint(path, model_obj, step_idx, elapsed_sec):
             "bpm": BPM,
             "key": TARGET_KEY,
             "solo_measures": SOLO_MEASURES,
+            "analysis_measures": ANALYSIS_MEASURES,
             "buffer_measures": BUFFER_MEASURES,
+            "playback_measures": PLAYBACK_MEASURES,
             "solo_quarters": SOLO_QUARTERS,
+            "analysis_quarters": ANALYSIS_QUARTERS,
             "buffer_quarters": BUFFER_QUARTERS,
+            "playback_quarters": PLAYBACK_QUARTERS,
             "block_size": block_size,
             "n_embd": n_embd,
             "n_layer": n_layer,
@@ -541,7 +559,7 @@ print("Sample unquantized out :", " ".join(decode_tokens(pred_ids[:32])))
 #   -batch_size 256 \
 #   -block_size 128 \
 #   -max_hours 4.0 \
-#   -ckpt unquantizer_c_4m_2buf.pt
+#   -ckpt unquantizer_c_8m_2buf.pt
 #
 # Safer VRAM fallback if 8 GB VRAM gets tight at batch_size=256:
 # python train_unquantized_from_quantized.py \
@@ -552,4 +570,4 @@ print("Sample unquantized out :", " ".join(decode_tokens(pred_ids[:32])))
 #   -batch_size 128 \
 #   -block_size 128 \
 #   -max_hours 4.0 \
-#   -ckpt unquantizer_c_4m_2buf.pt
+#   -ckpt unquantizer_c_8m_2buf.pt

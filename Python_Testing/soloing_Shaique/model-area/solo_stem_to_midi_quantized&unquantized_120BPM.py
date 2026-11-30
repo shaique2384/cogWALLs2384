@@ -12,10 +12,21 @@ import soundfile as sf
 BPM = 120.0
 SECONDS_PER_BEAT = 60.0 / BPM
 BEAT_MS = SECONDS_PER_BEAT * 1000.0
+BEATS_PER_MEASURE = 4
+SECONDS_PER_MEASURE = BEATS_PER_MEASURE * SECONDS_PER_BEAT  # 2.0s at 120 BPM
+
+# 8m solo + 6m analysis (with 2m / 4.0s compute buffer) + 8m playback loop
+SOLO_MEASURES = 8
+ANALYSIS_MEASURES = 6
+BUFFER_MEASURES = 2
+PLAYBACK_MEASURES = 8
+ACTIVE_ANALYSIS_MEASURES = max(1, ANALYSIS_MEASURES - BUFFER_MEASURES)  # first 4m of 6m window before 2m buffer
+FULL_TRADE_CYCLE_MEASURES = SOLO_MEASURES + ANALYSIS_MEASURES + PLAYBACK_MEASURES  # 22m full trade cycle
+
 HOP_SECONDS = 0.01
 FRAME_SECONDS = 0.04
 MIN_FREQ_HZ = 65.0
-MAX_FREQ_HZ = 4200.0
+MAX_FREQ_HZ = 1200.0
 DB_FLOOR = -60.0
 DB_CEIL = 0.0
 SILENCE_DB_THRESHOLD = -50.0
@@ -32,7 +43,7 @@ DEFAULT_QUANTIZE_SUBDIVISIONS = GRID_SUBDIVISIONS_32ND
 
 
 # ==============================================================================
-# 2. PITCH & FREQUENCY-BIN AMPLITUDE HELPERS
+# 2. PITCH, AMPLITUDE & 8M/6M/2M TRADING WINDOW HELPERS
 # ==============================================================================
 def freq_to_midi(freq_hz):
     """Convert frequency in Hz to continuous MIDI note number (A4 = 440 Hz -> MIDI 69)."""
@@ -65,6 +76,51 @@ def quantize_beat_120bpm(beat_pos, subdivisions=DEFAULT_QUANTIZE_SUBDIVISIONS):
     return float(q_sec), float(q_beat)
 
 
+def classify_trading_window(beat_pos):
+    """
+    Maps a beat position at 120 BPM into the 8m solo, 6m analysis (with last 2m / 4.0s
+    compute buffer), and 8m playback phases.
+    """
+    measure_idx = int(max(0.0, beat_pos) // BEATS_PER_MEASURE)
+    beat_in_bar = float(max(0.0, beat_pos) % BEATS_PER_MEASURE)
+
+    # Local 8m solo sub-block and 6m analysis (4m capture + 2m / 4.0s compute buffer) sub-block
+    solo_block_idx = measure_idx // SOLO_MEASURES
+    bar_in_solo = measure_idx % SOLO_MEASURES
+
+    analysis_block_idx = measure_idx // ANALYSIS_MEASURES
+    bar_in_analysis = measure_idx % ANALYSIS_MEASURES
+    in_2m_compute_buffer = bar_in_analysis >= (ANALYSIS_MEASURES - BUFFER_MEASURES)
+
+    # Full 22m trade cycle: [0..7] 8m solo, [8..13] 6m analysis (bars 12..13 = 2m / 4s buffer), [14..21] 8m playback
+    cycle_idx = measure_idx // FULL_TRADE_CYCLE_MEASURES
+    bar_in_cycle = measure_idx % FULL_TRADE_CYCLE_MEASURES
+
+    if bar_in_cycle < SOLO_MEASURES:
+        trade_phase = "SOLO_8M"
+        phase_bar = bar_in_cycle + 1
+    elif bar_in_cycle < (SOLO_MEASURES + ANALYSIS_MEASURES):
+        trade_phase = "ANALYSIS_6M_BUFFER_2M" if in_2m_compute_buffer else "ANALYSIS_6M"
+        phase_bar = (bar_in_cycle - SOLO_MEASURES) + 1
+    else:
+        trade_phase = "PLAYBACK_8M"
+        phase_bar = (bar_in_cycle - SOLO_MEASURES - ANALYSIS_MEASURES) + 1
+
+    return {
+        "measure_idx": measure_idx,
+        "beat_in_bar": round(beat_in_bar, 6),
+        "solo_8m_block": solo_block_idx,
+        "bar_in_solo_8m": bar_in_solo + 1,
+        "analysis_6m_block": analysis_block_idx,
+        "bar_in_analysis_6m": bar_in_analysis + 1,
+        "in_2m_compute_buffer": bool(in_2m_compute_buffer),
+        "trade_cycle": cycle_idx,
+        "bar_in_trade_cycle": bar_in_cycle + 1,
+        "phase_bar": phase_bar,
+        "trade_phase": trade_phase,
+    }
+
+
 def iter_frame_features(
     samples,
     sr,
@@ -77,6 +133,7 @@ def iter_frame_features(
       2. Convert frequency to continuous/integer MIDI note.
       3. Compute RFFT dB spectrum and take peak dB near pitch (or in [MIN_FREQ_HZ, MAX_FREQ_HZ]).
       4. Optionally quantize time/beat onto a 120 BPM grid (16th=4, 32nd=8, or unquantized).
+      5. Tag 8m solo, 6m analysis, 2m (4.0s) compute buffer, and 8m playback positions.
     """
     hop_len = max(1, int(round(HOP_SECONDS * sr)))
     win_len = max(hop_len, int(round(FRAME_SECONDS * sr)))
@@ -179,8 +236,9 @@ def iter_frame_features(
         midi_float = freq_to_midi(est_freq) if is_voiced else None
         midi_int = int(round(midi_float)) if midi_float is not None else None
         amp_128 = db_to_128(pitch_db)
+        win_info = classify_trading_window(out_beat_pos)
 
-        yield {
+        frame_out = {
             "time_sec": round(out_time_sec, 6),
             "beat_120bpm": round(out_beat_pos, 6),
             "raw_time_sec": round(raw_time_sec, 6),
@@ -193,6 +251,8 @@ def iter_frame_features(
             "pitch_db": round(pitch_db, 2),
             "amp_128": amp_128,
         }
+        frame_out.update(win_info)
+        yield frame_out
 
 
 def extract_frame_pitch_and_amp_128(
@@ -239,6 +299,13 @@ def extract_wav_to_json(
         "sample_rate": sr,
         "key": TARGET_KEY,
         "bpm": BPM,
+        "seconds_per_measure": SECONDS_PER_MEASURE,
+        "solo_measures": SOLO_MEASURES,
+        "analysis_measures": ANALYSIS_MEASURES,
+        "buffer_measures": BUFFER_MEASURES,
+        "buffer_seconds": BUFFER_MEASURES * SECONDS_PER_MEASURE,
+        "playback_measures": PLAYBACK_MEASURES,
+        "full_trade_cycle_measures": FULL_TRADE_CYCLE_MEASURES,
         "hop_seconds": HOP_SECONDS,
         "quantized": bool(quantize),
         "unquantized_timing": not bool(quantize),
@@ -310,7 +377,7 @@ def process_train_val(
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="120 BPM Pitch & Amplitude Feature Extractor for train.wav & val.wav (48kHz Mono, Key C)"
+        description="120 BPM Pitch & Amplitude Feature Extractor for 8m Solo / 6m Analysis / 2m Buffer / 8m Playback"
     )
     parser.add_argument("-train_wav", type=str, default="train.wav", help="1-hour 48kHz training WAV")
     parser.add_argument("-val_wav", type=str, default="val.wav", help="5-minute 48kHz validation WAV")
@@ -337,7 +404,6 @@ if __name__ == "__main__":
     quant_flag = not args.unquantized
 
     if args.all_modes:
-        # 1. Primary 32nd-note quantized features matching train_unquantized_from_quantized.py defaults
         process_train_val(
             train_wav=args.train_wav,
             val_wav=args.val_wav,
@@ -347,7 +413,6 @@ if __name__ == "__main__":
             quantize_subdivisions=GRID_SUBDIVISIONS_32ND,
             pretty_json=args.pretty,
         )
-        # 2. Unquantized human-phrasing labels matching train_unquantized_from_quantized.py defaults
         process_train_val(
             train_wav=args.train_wav,
             val_wav=args.val_wav,
@@ -357,7 +422,6 @@ if __name__ == "__main__":
             quantize_subdivisions=None,
             pretty_json=args.pretty,
         )
-        # 3. 16th-note grid variant for A/B comparison
         process_train_val(
             train_wav=args.train_wav,
             val_wav=args.val_wav,
@@ -390,10 +454,10 @@ if __name__ == "__main__":
 # 4. BASH RUN COMMANDS
 # ==============================================================================
 # Generate primary 32nd-note quantized (train.json / val.json), unquantized (unquantized_train.json / unquantized_val.json), and 16th-note sets:
-# python extract_melody_features.py -train_wav train.wav -val_wav val.wav -all_modes
+# python "solo_stem_to_midi_quantized&unquantized_120BPM.py" -train_wav train.wav -val_wav val.wav -all_modes
 
 # Or extract only 32nd-note quantized features:
-# python extract_melody_features.py -train_wav train.wav -val_wav val.wav -grid 32
+# python "solo_stem_to_midi_quantized&unquantized_120BPM.py" -train_wav train.wav -val_wav val.wav -grid 32
 
 # Or extract only unquantized labels:
-# python extract_melody_features.py -train_wav train.wav -val_wav val.wav -unquantized
+# python "solo_stem_to_midi_quantized&unquantized_120BPM.py" -train_wav train.wav -val_wav val.wav -unquantized

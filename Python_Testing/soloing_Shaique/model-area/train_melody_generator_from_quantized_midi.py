@@ -9,10 +9,10 @@ from torch.nn import functional as F
 
 
 # ==============================================================================
-# 1. HYPERPARAMETERS & CLI ARGUMENTS (RTX 3060 TI 8GB + 16GB RAM + 4M C / 2M BUF)
+# 1. HYPERPARAMETERS & CLI ARGUMENTS (RTX 3060 TI 8GB + 16GB RAM + 8M C / 2M BUF)
 # ==============================================================================
 parser = argparse.ArgumentParser(
-    description="Melody Transformer for 4-Measure Key-of-C Trading Solos with 2-Measure Buffer"
+    description="Melody Transformer for 8m Solo / 6m Analysis / 2m Buffer / 8m Playback in Key of C"
 )
 parser.add_argument("-batch_size", type=int, default=256, help="Batch size (e.g., 128 or 256 with AMP on 8GB VRAM)")
 parser.add_argument("-block_size", type=int, default=128, help="Context window in tokens (128 for 32nd legato)")
@@ -31,7 +31,7 @@ parser.add_argument("-no_amp", action="store_true", help="Disable CUDA mixed pre
 parser.add_argument("-compile", action="store_true", help="Attempt torch.compile for extra kernel speed")
 parser.add_argument("-train_tokens", type=str, default="train_tokens.txt", help="Training token stream file")
 parser.add_argument("-val_tokens", type=str, default="val_tokens.txt", help="Validation token stream file")
-parser.add_argument("-ckpt", type=str, default="solo_bot_c_4m_2buf.pt", help="Model weights checkpoint path (.pt)")
+parser.add_argument("-ckpt", type=str, default="solo_bot_c_8m_2buf.pt", help="Model weights checkpoint path (.pt)")
 args = parser.parse_args()
 
 assert args.n_embd % args.n_head == 0, "n_embd must be divisible by n_head"
@@ -39,10 +39,15 @@ assert args.n_embd % args.n_head == 0, "n_embd must be divisible by n_head"
 # Musical & trading-phrase structure constants at 120 BPM (4/4 time)
 BPM = 120.0
 BEATS_PER_MEASURE = 4
-SOLO_MEASURES = 4
-BUFFER_MEASURES = 2
-SOLO_QUARTERS = SOLO_MEASURES * BEATS_PER_MEASURE        # 16 quarter notes = 8.0s
-BUFFER_QUARTERS = BUFFER_MEASURES * BEATS_PER_MEASURE    # 8 quarter notes = 4.0s
+SECONDS_PER_MEASURE = (60.0 / BPM) * BEATS_PER_MEASURE    # 2.0s per measure at 120 BPM
+SOLO_MEASURES = 8
+ANALYSIS_MEASURES = 6
+BUFFER_MEASURES = 2                                        # 4.0s compute buffer
+PLAYBACK_MEASURES = 8
+SOLO_QUARTERS = SOLO_MEASURES * BEATS_PER_MEASURE          # 32 quarter notes = 16.0s
+ANALYSIS_QUARTERS = ANALYSIS_MEASURES * BEATS_PER_MEASURE  # 24 quarter notes = 12.0s
+BUFFER_QUARTERS = BUFFER_MEASURES * BEATS_PER_MEASURE      # 8 quarter notes = 4.0s
+PLAYBACK_QUARTERS = PLAYBACK_MEASURES * BEATS_PER_MEASURE  # 32 quarter notes = 16.0s
 TARGET_KEY = "C"
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -70,14 +75,15 @@ if device == "cuda":
     torch.backends.cudnn.allow_tf32 = True
 
 print(
-    f"Device: {device} | Key: {TARGET_KEY} | Solo: {SOLO_MEASURES}m ({SOLO_QUARTERS}q) + "
-    f"Buffer: {BUFFER_MEASURES}m ({BUFFER_QUARTERS}q) | AMP: {use_amp} ({amp_dtype}) | "
+    f"Device: {device} | Key: {TARGET_KEY} | Solo: {SOLO_MEASURES}m ({SOLO_QUARTERS}q) | "
+    f"Analysis: {ANALYSIS_MEASURES}m ({ANALYSIS_QUARTERS}q) + Buffer: {BUFFER_MEASURES}m ({BUFFER_QUARTERS}q) | "
+    f"Playback: {PLAYBACK_MEASURES}m ({PLAYBACK_QUARTERS}q) | AMP: {use_amp} ({amp_dtype}) | "
     f"batch_size: {batch_size} | block_size: {block_size} | model: {n_layer}L/{n_head}H/{n_embd}D"
 )
 
 
 # ==============================================================================
-# 2. STRUCTURED MELODY TOKEN VOCABULARY (KEY OF C + 4M SOLO + 2M BUFFER)
+# 2. STRUCTURED MELODY TOKEN VOCABULARY (KEY OF C + 8M SOLO / 6M ANAL / 2M BUF / 8M PLAY)
 # ==============================================================================
 PITCH_TOKENS = [f"PITCH_{m}" for m in range(128)]
 REST_TOKENS = [f"REST_{d}" for d in range(1, 33)]     # grid steps up to 1 full bar of 32nds
@@ -87,14 +93,16 @@ STRUCT_TOKENS = [
     "<PAD>",
     "<UNK>",
     "KEY_C",
-    "SOLO_4M_START",
-    "SOLO_4M_END",
+    "SOLO_8M_START",
+    "SOLO_8M_END",
+    "ANALYSIS_6M_START",
+    "ANALYSIS_6M_END",
     "BUF_2M_START",
     "BUF_2M_END",
+    "PLAYBACK_8M_START",
+    "PLAYBACK_8M_END",
     "BAR_START",
     "BAR_END",
-    "PHRASE_4_START",
-    "PHRASE_4_END",
 ]
 
 vocab = STRUCT_TOKENS + PITCH_TOKENS + REST_TOKENS + DUR_TOKENS + VEL_TOKENS
@@ -303,9 +311,13 @@ def save_checkpoint(path, model_obj, step_idx, elapsed_sec):
             "bpm": BPM,
             "key": TARGET_KEY,
             "solo_measures": SOLO_MEASURES,
+            "analysis_measures": ANALYSIS_MEASURES,
             "buffer_measures": BUFFER_MEASURES,
+            "playback_measures": PLAYBACK_MEASURES,
             "solo_quarters": SOLO_QUARTERS,
+            "analysis_quarters": ANALYSIS_QUARTERS,
             "buffer_quarters": BUFFER_QUARTERS,
+            "playback_quarters": PLAYBACK_QUARTERS,
             "block_size": block_size,
             "n_embd": n_embd,
             "n_layer": n_layer,
@@ -403,10 +415,10 @@ finally:
 
 
 # ==============================================================================
-# 8. SAMPLE MELODY TOKENS (SEEDED WITH KEY_C + SOLO_4M_START)
+# 8. SAMPLE MELODY TOKENS (SEEDED WITH KEY_C + SOLO_8M_START)
 # ==============================================================================
 raw_gen_model = getattr(model, "_orig_mod", model)
-seed_ids = encode_tokens(["KEY_C", "SOLO_4M_START", "BAR_START"])
+seed_ids = encode_tokens(["KEY_C", "SOLO_8M_START", "BAR_START"])
 context = torch.tensor([seed_ids], dtype=torch.long, device=device)
 generated_ids = raw_gen_model.generate(context, max_new_tokens=256, temperature=0.9)[0].tolist()
 generated_tokens = decode_tokens(generated_ids)
@@ -422,7 +434,7 @@ print("Generated tokens:", " ".join(generated_tokens))
 #   -batch_size 256 \
 #   -block_size 128 \
 #   -max_hours 4.0 \
-#   -ckpt solo_bot_c_4m_2buf.pt
+#   -ckpt solo_bot_c_8m_2buf.pt
 #
 # Safer VRAM fallback if 8 GB VRAM gets tight at batch_size=256:
 # python train_melody_generator_from_quantized_midi.py \
@@ -431,4 +443,4 @@ print("Generated tokens:", " ".join(generated_tokens))
 #   -batch_size 128 \
 #   -block_size 128 \
 #   -max_hours 4.0 \
-#   -ckpt solo_bot_c_4m_2buf.pt
+#   -ckpt solo_bot_c_8m_2buf.pt

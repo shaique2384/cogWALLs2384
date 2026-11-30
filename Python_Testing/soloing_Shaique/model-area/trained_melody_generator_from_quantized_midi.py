@@ -7,15 +7,23 @@ import torch.nn as nn
 from torch.nn import functional as F
 
 # ==============================================================================
-# 1. CONSTANTS & VOCABULARY (MATCHING 4M C SOLO + 2M BUFFER GENERATOR)
+# 1. CONSTANTS & VOCABULARY (8M SOLO / 6M ANALYSIS / 2M BUFFER / 8M PLAYBACK)
 # ==============================================================================
 BPM = 120.0
 SECONDS_PER_BEAT = 60.0 / BPM
 BEATS_PER_MEASURE = 4
-SOLO_MEASURES = 4
-BUFFER_MEASURES = 2
+SECONDS_PER_MEASURE = BEATS_PER_MEASURE * SECONDS_PER_BEAT  # 2.0s at 120 BPM
+
+SOLO_MEASURES = 8
+ANALYSIS_MEASURES = 6
+BUFFER_MEASURES = 2                                         # 4.0s compute buffer
+PLAYBACK_MEASURES = 8
+FULL_TRADE_CYCLE_MEASURES = SOLO_MEASURES + ANALYSIS_MEASURES + PLAYBACK_MEASURES
+
 SOLO_QUARTERS = SOLO_MEASURES * BEATS_PER_MEASURE
+ANALYSIS_QUARTERS = ANALYSIS_MEASURES * BEATS_PER_MEASURE
 BUFFER_QUARTERS = BUFFER_MEASURES * BEATS_PER_MEASURE
+PLAYBACK_QUARTERS = PLAYBACK_MEASURES * BEATS_PER_MEASURE
 TARGET_KEY = "C"
 
 PITCH_TOKENS = [f"PITCH_{m}" for m in range(128)]
@@ -26,14 +34,16 @@ STRUCT_TOKENS = [
     "<PAD>",
     "<UNK>",
     "KEY_C",
-    "SOLO_4M_START",
-    "SOLO_4M_END",
+    "SOLO_8M_START",
+    "SOLO_8M_END",
+    "ANALYSIS_6M_START",
+    "ANALYSIS_6M_END",
     "BUF_2M_START",
     "BUF_2M_END",
+    "PLAYBACK_8M_START",
+    "PLAYBACK_8M_END",
     "BAR_START",
     "BAR_END",
-    "PHRASE_4_START",
-    "PHRASE_4_END",
 ]
 
 vocab = STRUCT_TOKENS + PITCH_TOKENS + REST_TOKENS + DUR_TOKENS + VEL_TOKENS
@@ -56,11 +66,13 @@ def frames_payload_to_prompt_tokens(q_payload, subdivisions=8):
     subdiv = max(1, int(q_payload.get("quantize_subdivisions") or subdivisions))
     step_beats = 1.0 / subdiv
 
-    prompt = ["KEY_C", "SOLO_4M_START", "BAR_START"]
+    prompt = ["KEY_C", "SOLO_8M_START", "BAR_START"]
     active_note = None
     active_vel = 64
     note_steps = 0
     rest_steps = 0
+    emitted_analysis_start = False
+    emitted_buf_start = False
 
     def flush_rest():
         nonlocal rest_steps
@@ -84,12 +96,21 @@ def frames_payload_to_prompt_tokens(q_payload, subdivisions=8):
 
     for idx, qf in enumerate(frames):
         q_beat = float(qf.get("beat_120bpm", idx * step_beats))
-        if idx > 0 and int(q_beat // BEATS_PER_MEASURE) > int(
-            float(frames[idx - 1].get("beat_120bpm", (idx - 1) * step_beats)) // BEATS_PER_MEASURE
+        bar_idx = int(max(0.0, q_beat) // BEATS_PER_MEASURE)
+        bar_in_cycle = bar_idx % FULL_TRADE_CYCLE_MEASURES
+
+        if idx > 0 and bar_idx > int(
+            max(0.0, float(frames[idx - 1].get("beat_120bpm", (idx - 1) * step_beats))) // BEATS_PER_MEASURE
         ):
             flush_note()
             flush_rest()
             prompt.extend(["BAR_END", "BAR_START"])
+            if bar_in_cycle >= SOLO_MEASURES and not emitted_analysis_start:
+                prompt.append("ANALYSIS_6M_START")
+                emitted_analysis_start = True
+            if bar_in_cycle >= (SOLO_MEASURES + ANALYSIS_MEASURES - BUFFER_MEASURES) and not emitted_buf_start:
+                prompt.append("BUF_2M_START")
+                emitted_buf_start = True
 
         note = qf.get("midi_note")
         vel = int(max(0, min(124, ((int(qf.get("amp_128") or 64)) // 4) * 4)))
@@ -111,7 +132,7 @@ def frames_payload_to_prompt_tokens(q_payload, subdivisions=8):
 
     flush_note()
     flush_rest()
-    prompt.extend(["BAR_END", "SOLO_4M_END", "BUF_2M_START"])
+    prompt.extend(["BAR_END", "BUF_2M_END", "PLAYBACK_8M_START"])
     return prompt
 
 
@@ -355,7 +376,7 @@ class MelodyGeneratorEngine:
         top_k=0,
     ):
         if not prompt_tokens:
-            prompt_tokens = ["KEY_C", "SOLO_4M_START", "BAR_START"]
+            prompt_tokens = ["KEY_C", "SOLO_8M_START", "BAR_START"]
         ids = torch.tensor([encode_tokens(prompt_tokens)], dtype=torch.long, device=self.device)
         out_ids = self.model.generate(
             ids,
@@ -388,7 +409,9 @@ class MelodyGeneratorEngine:
             "key": TARGET_KEY,
             "bpm": float(q_payload.get("bpm", BPM)),
             "solo_measures": SOLO_MEASURES,
+            "analysis_measures": ANALYSIS_MEASURES,
             "buffer_measures": BUFFER_MEASURES,
+            "playback_measures": PLAYBACK_MEASURES,
             "quantized": True,
             "quantize_subdivisions": subdiv,
             "prompt_tokens": prompt_tokens,
@@ -402,9 +425,9 @@ class MelodyGeneratorEngine:
 # ==============================================================================
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate Quantized 4-Measure Key-of-C Melody with 2-Measure Buffer from Trained .pt"
+        description="Generate Quantized 8m Key-of-C Melody (with 6m Analysis / 2m Buffer / 8m Playback) from Trained .pt"
     )
-    parser.add_argument("-ckpt", type=str, default="solo_bot_c_4m_2buf.pt", help="Trained .pt checkpoint")
+    parser.add_argument("-ckpt", type=str, default="solo_bot_c_8m_2buf.pt", help="Trained .pt checkpoint")
     parser.add_argument("-in_json", type=str, default="", help="Optional quantized input JSON (e.g., midi.json)")
     parser.add_argument("-in_tokens", type=str, default="", help="Optional prompt token file")
     parser.add_argument("-out_json", type=str, default="generated_melody_q.json", help="Output JSON path")
@@ -441,7 +464,7 @@ def main():
             with open(args.in_tokens, "r", encoding="utf-8") as f:
                 prompt_toks = f.read().split()
         else:
-            prompt_toks = ["KEY_C", "SOLO_4M_START", "BAR_START"]
+            prompt_toks = ["KEY_C", "SOLO_8M_START", "BAR_START"]
 
         out_toks = engine.generate_from_tokens(
             prompt_toks,
@@ -461,7 +484,7 @@ if __name__ == "__main__":
 # 5. BASH RUN COMMANDS
 # ==============================================================================
 #python trained_melody_generator_from_quantized_midi.py \
-  #-ckpt solo_bot_c_4m_2buf.pt \
+  #-ckpt solo_bot_c_8m_2buf.pt \
   #-in_json midi.json \
   #-out_json generated_melody_q.json \
   #-max_new_tokens 256 \
