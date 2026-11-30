@@ -10,6 +10,10 @@ cd ~/.local/share/applications
 nano ~/.local/share/applications/plugdata.desktop
 df -h
 lsblk
+grep -rn "game" /path/to/location
+# -r: Search recursively through subdirectories.
+# -n: Show the line number where each match appears
+find /path/to/location -type f -iname "*.rpp"
 du -sh /mnt/music/Uploads
 ```Nano```
 [Desktop Entry]
