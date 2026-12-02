@@ -122,8 +122,9 @@ demucs -d cuda -n htdemucs_6s --mp3 "Tip Tip Brishty - Fuad.mp3"
 
 # DaVinci Projects
 ~/.local/share/DaVinciResolve/Resolve Disk Database/
-ffmpeg -i story_caption.mov -c:v prores_ks -profile:v 2 -c:a pcm_s24le -ar 48000 /mnt/music/uploads/story_caption_prores.mov
+ffmpeg -i pythons.mp4 -c:v prores_ks -profile:v 2 -c:a pcm_s24le -ar 48000 pythons.mov
 yt-dlp -P "~/Downloads/from_youtube/video" --merge-output-format mp4 "URL"
+# Don't use this ffmpeg below, find out later why
 ffmpeg -i /mnt/music/uploads/story.mov -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 320k /mnt/music/uploads/story_output.mp4
 # Gpu
 ffmpeg -i /mnt/software/video.mov -vf format=yuv420p -c:v h264_nvenc -cq 19 -preset p7 -c:a aac -b:a 320k /mnt/music/uploads/video_output.mp4
