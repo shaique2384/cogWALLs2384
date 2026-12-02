@@ -1,0 +1,9 @@
+#N canvas 827 239 734 565 12;
+#X declare -path /home/shaique2384/.lv2;
+#X declare -path /home/shaique2384/.lv2;
+#X declare -path /home/shaique2384/.vst3/yabridge/Common Files/VST3;
+#X obj 149 299 vstplugin~;
+#X obj 149 74 declare -path /home/shaique2384/.lv2;
+#X obj 274 299 vstpluginbrowser;
+#X obj 149 174 declare -path /home/shaique2384/.lv2;
+#X obj 149 124 declare -path /home/shaique2384/.vst3/yabridge/Common Files/VST3;
