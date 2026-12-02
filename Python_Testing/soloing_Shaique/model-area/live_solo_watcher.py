@@ -101,27 +101,66 @@ def tokens_to_events_with_fallback(tokens, subdivisions=8, bpm=BPM):
     return events
 
 
-def events_to_frames(events, subdivisions=8):
-    """Build frame grid expected by json_to_midi.unquantized_json_to_midi."""
+def join_same_pitch_events(events, subdivisions=8, bpm=BPM):
+    """Merge consecutive events of the same pitch into a single sustained note."""
     if not events:
+        return []
+
+    step_beats = 1.0 / max(1, int(subdivisions))
+    sec_per_beat = 60.0 / float(bpm or BPM)
+    tol = step_beats * 0.5
+    merged = []
+
+    for ev in events:
+        pitch = int(ev["midi_note"])
+        start = float(ev.get("beat_120bpm", 0.0))
+        dur = max(step_beats, float(ev.get("dur_beats", step_beats)))
+        vel = int(max(1, min(127, ev.get("amp_128") or 80)))
+
+        if merged:
+            prev = merged[-1]
+            prev_end = float(prev["beat_120bpm"]) + float(prev["dur_beats"])
+            if int(prev["midi_note"]) == pitch and abs(start - prev_end) <= tol:
+                new_dur = round((start + dur) - float(prev["beat_120bpm"]), 6)
+                prev["dur_beats"] = new_dur
+                prev["dur_sec"] = round(new_dur * sec_per_beat, 6)
+                prev["dur_steps"] = max(1, int(round(new_dur / step_beats)))
+                prev["amp_128"] = max(int(prev.get("amp_128") or vel), vel)
+                continue
+
+        merged.append({
+            "bar": ev.get("bar", 0),
+            "beat_120bpm": round(start, 6),
+            "time_sec": round(start * sec_per_beat, 6),
+            "midi_note": pitch,
+            "dur_steps": max(1, int(round(dur / step_beats))),
+            "dur_beats": round(dur, 6),
+            "dur_sec": round(dur * sec_per_beat, 6),
+            "amp_128": vel,
+        })
+
+    return merged
+
+
+def events_to_frames(events, subdivisions=8):
+    """Build frame grid for json_to_midi.unquantized_json_to_midi with same-pitch notes joined."""
+    joined = join_same_pitch_events(events, subdivisions=subdivisions)
+    if not joined:
         return []
 
     step_beats = 1.0 / max(1, int(subdivisions))
     frames = []
     cur_beat = 0.0
-    prev_pitch = None
 
-    for ev in events:
+    for ev in joined:
         start_beat = float(ev.get("beat_120bpm", cur_beat))
         dur_beats = max(step_beats, float(ev.get("dur_beats", step_beats)))
         pitch = int(ev["midi_note"])
         vel = int(max(1, min(127, ev.get("amp_128") or 80)))
 
-        # Insert a rest frame if there is a gap or if repeating the exact same pitch
-        if start_beat > cur_beat + 1e-6 or pitch == prev_pitch:
-            gap_beat = cur_beat if start_beat > cur_beat + 1e-6 else max(0.0, start_beat - 0.03125)
+        if start_beat > cur_beat + 1e-6:
             frames.append({
-                "beat_120bpm": round(gap_beat, 6),
+                "beat_120bpm": round(cur_beat, 6),
                 "midi_note": None,
                 "amp_128": 0,
             })
@@ -132,9 +171,7 @@ def events_to_frames(events, subdivisions=8):
             "amp_128": vel,
         })
         cur_beat = start_beat + dur_beats
-        prev_pitch = pitch
 
-    # Trailing rest frame at final note-off so the last note gets exact duration
     frames.append({
         "beat_120bpm": round(cur_beat, 6),
         "midi_note": None,
@@ -175,8 +212,9 @@ def run_cycle(trig, melody_engine, seed_payload):
     if not events:
         gen_toks = melody_out.get("generated_tokens") or []
         events = tokens_to_events_with_fallback(gen_toks, subdivisions=subdiv, bpm=bpm)
-        melody_out["events"] = events
 
+    events = join_same_pitch_events(events, subdivisions=subdiv, bpm=bpm)
+    melody_out["events"] = events
     melody_out["frames"] = events_to_frames(events, subdivisions=subdiv)
     melody_out["cycle_measures"] = CYCLE_MEASURES
     melody_out["gen_window_measures"] = GEN_WINDOW_MEASURES
