@@ -6,9 +6,8 @@ import torch
 import torch.nn as nn
 from torch.nn import functional as F
 
-# ==============================================================================
-# 1. CONSTANTS & VOCABULARY (8M SOLO / 6M ANALYSIS / 2M BUFFER / 8M PLAYBACK)
-# ==============================================================================
+
+## 1. CONSTANTS & VOCABULARY (8M SOLO / 6M ANALYSIS / 2M BUFFER / 8M PLAYBACK)
 BPM = 120.0
 SECONDS_PER_BEAT = 60.0 / BPM
 BEATS_PER_MEASURE = 4
@@ -119,9 +118,8 @@ def parse_unquantized_token(tok, q_beat, subdivisions=8):
     return None
 
 
-# ==============================================================================
-# 2. GPT MODEL DEFINITION (MUST MATCH CHECKPOINT ARCHITECTURE)
-# ==============================================================================
+
+## 2. GPT MODEL DEFINITION (MUST MATCH CHECKPOINT ARCHITECTURE)
 class Head(nn.Module):
     def __init__(self, emb_dim, block_sz, head_size, drop_rate):
         super().__init__()
@@ -224,9 +222,8 @@ class GPTLanguageModel(nn.Module):
         return sampled.view(seq_ids.shape[0], -1)
 
 
-# ==============================================================================
-# 3. RESIDENT UNQUANTIZER ENGINE
-# ==============================================================================
+
+## 3. RESIDENT UNQUANTIZER ENGINE
 class UnquantizerEngine:
     def __init__(self, ckpt_path, device=None, use_amp=True):
         if not os.path.exists(ckpt_path):
@@ -349,9 +346,8 @@ class UnquantizerEngine:
         }
 
 
-# ==============================================================================
-# 4. CLI ENTRYPOINT FOR POST-TRAINING INFERENCE
-# ==============================================================================
+
+## 4. CLI ENTRYPOINT FOR POST-TRAINING INFERENCE
 def main():
     parser = argparse.ArgumentParser(
         description="Run Trained Unquantizer GPT on Quantized Melody Tokens or JSON (8m Solo / 6m Analysis / 2m Buffer / 8m Playback)"
