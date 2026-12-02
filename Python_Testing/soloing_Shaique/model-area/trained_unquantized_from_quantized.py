@@ -7,15 +7,23 @@ import torch.nn as nn
 from torch.nn import functional as F
 
 # ==============================================================================
-# 1. CONSTANTS & VOCABULARY (MATCHING TRAINING SCRIPT)
+# 1. CONSTANTS & VOCABULARY (8M SOLO / 6M ANALYSIS / 2M BUFFER / 8M PLAYBACK)
 # ==============================================================================
 BPM = 120.0
 SECONDS_PER_BEAT = 60.0 / BPM
 BEATS_PER_MEASURE = 4
-SOLO_MEASURES = 4
-BUFFER_MEASURES = 2
+SECONDS_PER_MEASURE = BEATS_PER_MEASURE * SECONDS_PER_BEAT  # 2.0s at 120 BPM
+
+SOLO_MEASURES = 8
+ANALYSIS_MEASURES = 6
+BUFFER_MEASURES = 2                                         # 4.0s compute buffer
+PLAYBACK_MEASURES = 8
+FULL_TRADE_CYCLE_MEASURES = SOLO_MEASURES + ANALYSIS_MEASURES + PLAYBACK_MEASURES
+
 SOLO_QUARTERS = SOLO_MEASURES * BEATS_PER_MEASURE
+ANALYSIS_QUARTERS = ANALYSIS_MEASURES * BEATS_PER_MEASURE
 BUFFER_QUARTERS = BUFFER_MEASURES * BEATS_PER_MEASURE
+PLAYBACK_QUARTERS = PLAYBACK_MEASURES * BEATS_PER_MEASURE
 TARGET_KEY = "C"
 
 PITCH_TOKENS = [f"PITCH_{m}" for m in range(128)] + ["PITCH_SILENCE"]
@@ -25,13 +33,19 @@ STRUCT_TOKENS = [
     "<PAD>",
     "<UNK>",
     "KEY_C",
-    "SOLO_4M_START",
-    "SOLO_4M_END",
+    "SOLO_8M_START",
+    "SOLO_8M_END",
+    "ANALYSIS_6M_START",
+    "ANALYSIS_6M_END",
     "BUF_2M_START",
     "BUF_2M_END",
+    "PLAYBACK_8M_START",
+    "PLAYBACK_8M_END",
     "BAR_START",
     "BAR_END",
 ]
+
+STRUCT_TOKEN_SET = set(STRUCT_TOKENS) - {"<PAD>", "<UNK>"}
 
 vocab = STRUCT_TOKENS + PITCH_TOKENS + VEL_TOKENS + OFFSET_TOKENS
 vocab_size = len(vocab)
@@ -250,44 +264,30 @@ class UnquantizerEngine:
         frames = q_payload.get("frames", [])
         subdiv = int(q_payload.get("quantize_subdivisions") or 8)
 
-        q_tokens = ["KEY_C", "SOLO_4M_START"]
-        frame_beat_anchors = []
-
-        for idx, qf in enumerate(frames):
-            q_beat = float(qf.get("beat_120bpm", 0.0))
+        q_tokens = ["KEY_C", "SOLO_8M_START"]
+        for qf in frames:
             q_note = qf.get("midi_note")
             p_tok = f"PITCH_{int(q_note)}" if q_note is not None else "PITCH_SILENCE"
             v_tok = _vel_bucket_token(qf.get("amp_128", 0))
             q_tokens.extend([p_tok, v_tok, "<PAD>"])
-            frame_beat_anchors.append((idx, q_beat))
 
-        # Run in block_size chunks if longer than context window
         blk = self.model.block_size
         pred_tokens = []
         for start in range(0, len(q_tokens), blk):
             chunk = q_tokens[start : start + blk]
             pred_tokens.extend(self.humanize_tokens(chunk, temperature=temperature))
 
-        # Map predicted triples back onto frames
         humanized_frames = []
         cursor = 2 if len(pred_tokens) >= 2 and pred_tokens[0] == "KEY_C" else 0
-        for idx, qf in enumerate(frames):
+        for qf in frames:
             q_beat = float(qf.get("beat_120bpm", 0.0))
             hf = dict(qf)
             hf["quantized"] = False
             hf["humanized_from_quantized"] = True
 
-            while cursor < len(pred_tokens) and pred_tokens[cursor] in {
-                "KEY_C",
-                "SOLO_4M_START",
-                "SOLO_4M_END",
-                "BUF_2M_START",
-                "BUF_2M_END",
-                "BAR_START",
-                "BAR_END",
-                "<PAD>",
-                "<UNK>",
-            }:
+            while cursor < len(pred_tokens) and (
+                pred_tokens[cursor] in STRUCT_TOKEN_SET or pred_tokens[cursor] in {"<PAD>", "<UNK>"}
+            ):
                 cursor += 1
 
             triple = pred_tokens[cursor : cursor + 3]
@@ -305,7 +305,9 @@ class UnquantizerEngine:
             "bpm": float(q_payload.get("bpm", BPM)),
             "key": TARGET_KEY,
             "solo_measures": SOLO_MEASURES,
+            "analysis_measures": ANALYSIS_MEASURES,
             "buffer_measures": BUFFER_MEASURES,
+            "playback_measures": PLAYBACK_MEASURES,
             "quantized": False,
             "humanized_from_quantized": True,
             "quantize_subdivisions": subdiv,
@@ -319,9 +321,9 @@ class UnquantizerEngine:
 # ==============================================================================
 def main():
     parser = argparse.ArgumentParser(
-        description="Run Trained Unquantizer GPT on Quantized Melody Tokens or JSON"
+        description="Run Trained Unquantizer GPT on Quantized Melody Tokens or JSON (8m Solo / 6m Analysis / 2m Buffer / 8m Playback)"
     )
-    parser.add_argument("-ckpt", type=str, default="unquantizer_c_4m_2buf.pt", help="Trained .pt checkpoint")
+    parser.add_argument("-ckpt", type=str, default="unquantizer_c_8m_2buf.pt", help="Trained .pt checkpoint")
     parser.add_argument("-in_json", type=str, default="", help="Input quantized frame JSON (e.g., midi.json)")
     parser.add_argument("-in_tokens", type=str, default="", help="Optional input space-separated quantized tokens file")
     parser.add_argument("-out_json", type=str, default="unquantized_out.json", help="Output humanized JSON path")
@@ -362,7 +364,7 @@ if __name__ == "__main__":
 # 5. BASH RUN COMMANDS
 # ==============================================================================
 #python trained_unquantized_from_quantized.py \
-  #-ckpt unquantizer_c_4m_2buf.pt \
+  #-ckpt unquantizer_c_8m_2buf.pt \
   #-in_json midi.json \
   #-out_json unquantized_out.json \
   #-temperature 0.8
