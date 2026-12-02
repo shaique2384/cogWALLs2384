@@ -68,6 +68,26 @@ def _offset_bucket_token(q_beat, raw_beat, subdivisions=8):
     return f"OFF_{clamped}"
 
 
+def _structural_marker_for_frame(i, q_beat, prev_measure_idx):
+    measure_idx = int(max(0.0, q_beat) // BEATS_PER_MEASURE)
+    beat_in_bar = float(max(0.0, q_beat) % BEATS_PER_MEASURE)
+    bar_in_cycle = measure_idx % FULL_TRADE_CYCLE_MEASURES
+
+    if i == 0:
+        return "KEY_C"
+    if measure_idx != prev_measure_idx:
+        if bar_in_cycle == 0 and beat_in_bar < 0.05:
+            return "SOLO_8M_START"
+        if bar_in_cycle == SOLO_MEASURES and beat_in_bar < 0.05:
+            return "ANALYSIS_6M_START"
+        if bar_in_cycle == (SOLO_MEASURES + ANALYSIS_MEASURES - BUFFER_MEASURES) and beat_in_bar < 0.05:
+            return "BUF_2M_START"
+        if bar_in_cycle == (SOLO_MEASURES + ANALYSIS_MEASURES) and beat_in_bar < 0.05:
+            return "PLAYBACK_8M_START"
+        return "BAR_START"
+    return None
+
+
 def parse_unquantized_token(tok, q_beat, subdivisions=8):
     """Converts a predicted unquantized token back into pitch, velocity, and beat offset."""
     step_beats = 1.0 / max(1, int(subdivisions))
@@ -170,6 +190,7 @@ class GPTLanguageModel(nn.Module):
     def __init__(self, vocab_sz, emb_dim, block_sz, num_layers, num_heads, drop_rate=0.0):
         super().__init__()
         self.block_size = block_sz
+        self.vocab_size = vocab_sz
         self.token_embedding_table = nn.Embedding(vocab_sz, emb_dim)
         self.position_embedding_table = nn.Embedding(block_sz, emb_dim)
         self.blocks = nn.Sequential(
@@ -189,15 +210,17 @@ class GPTLanguageModel(nn.Module):
         x = self.ln_f(x)
         return self.lm_head(x)
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def humanize_ids(self, seq_ids, temperature=0.8, amp_enabled=False, amp_dtype=torch.float16):
+        if seq_ids.numel() == 0:
+            return seq_ids
         self.eval()
         idx_cond = seq_ids[:, -self.block_size :]
         with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=amp_enabled):
             logits = self(idx_cond)
         scaled = logits.float() / max(temperature, 1e-6)
         probs = F.softmax(scaled, dim=-1)
-        sampled = torch.multinomial(probs.view(-1, vocab_size), num_samples=1)
+        sampled = torch.multinomial(probs.view(-1, self.vocab_size), num_samples=1)
         return sampled.view(seq_ids.shape[0], -1)
 
 
@@ -250,6 +273,8 @@ class UnquantizerEngine:
         )
 
     def humanize_tokens(self, q_tokens, temperature=0.8):
+        if not q_tokens:
+            return []
         ids = torch.tensor([encode_tokens(q_tokens)], dtype=torch.long, device=self.device)
         out_ids = self.model.humanize_ids(
             ids,
@@ -264,8 +289,16 @@ class UnquantizerEngine:
         frames = q_payload.get("frames", [])
         subdiv = int(q_payload.get("quantize_subdivisions") or 8)
 
-        q_tokens = ["KEY_C", "SOLO_8M_START"]
-        for qf in frames:
+        q_tokens = []
+        prev_measure_idx = -1
+        for i, qf in enumerate(frames):
+            q_beat = float(qf.get("beat_120bpm", 0.0))
+            measure_idx = int(max(0.0, q_beat) // BEATS_PER_MEASURE)
+            marker = _structural_marker_for_frame(i, q_beat, prev_measure_idx)
+            prev_measure_idx = measure_idx
+            if marker is not None:
+                q_tokens.append(marker)
+
             q_note = qf.get("midi_note")
             p_tok = f"PITCH_{int(q_note)}" if q_note is not None else "PITCH_SILENCE"
             v_tok = _vel_bucket_token(qf.get("amp_128", 0))
@@ -278,7 +311,7 @@ class UnquantizerEngine:
             pred_tokens.extend(self.humanize_tokens(chunk, temperature=temperature))
 
         humanized_frames = []
-        cursor = 2 if len(pred_tokens) >= 2 and pred_tokens[0] == "KEY_C" else 0
+        cursor = 0
         for qf in frames:
             q_beat = float(qf.get("beat_120bpm", 0.0))
             hf = dict(qf)
@@ -358,13 +391,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-# ==============================================================================
-# 5. BASH RUN COMMANDS
-# ==============================================================================
-#python trained_unquantized_from_quantized.py \
-  #-ckpt unquantizer_c_8m_2buf.pt \
-  #-in_json midi.json \
-  #-out_json unquantized_out.json \
-  #-temperature 0.8
