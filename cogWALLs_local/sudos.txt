@@ -17,6 +17,7 @@ find /path/to/location -type f -iname "*.rpp"
 du -sh /mnt/music/Uploads
 killall plugdata
 pkill of plugdata
+sudo nano ~/.local/share/applications/midori.desktop
 ```Nano```
 [Desktop Entry]
 Type=Application
@@ -28,11 +29,23 @@ Terminal=false
 Categories=AudioVideo;Audio;Midi;
 ```CTL O, CTL X```
 chmod +x ~/.local/share/applications/plugdata.desktop
+chmod +x '~/App Image/Midori-11.9.1-x86_64.AppImage'
+sudo ln -sf '~/App Image/Midori-11.9.1-x86_64.AppImage' /usr/local/bin/midori
+# ln creates a link to file in the /usr/local/bin; -s Creates symbolic link or symlink like .shortcut in windows;-f Force -overwrites if an old symlink already exist.
+which midori
 sudo apt update
 sudo apt install bluez bluetooth blueman -y
 sudo systemctl enable --now bluetooth.service
 # Bluetuth GUI 
 blueman-manager
+sudo apt update && sudo apt upgrade -y
+~/.local/share/yabridge/yabridgectl status
+~/.local/share/yabridge/yabridgectl sync --prune
+# --prune removes orphaned or wrapper files that point to windows plugin that no longer exist or are no longer in the configured plugin folder; In english prune means trim or cut away unwanted ot dead parts
+wine --version
+grep -E "upgrade (wine|yabridge)" /var/log/dpkg.log
+# Without -E, grep uses Basic Regular Expressions, where characters like +, ?, |, (, and ) are treated as literal characters unless you escape them with a backslash (\+, \|, etc.). With -E, those pattern operators work directly without backslashes:
+# Please Don't change path names for yabridge synced folders
 
 # Headless Rustdesk xorg configuration
 sudo nano /etc/X11/xorg.conf
