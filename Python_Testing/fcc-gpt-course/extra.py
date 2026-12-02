@@ -101,7 +101,7 @@ if False:
     print("Sample events:", events[:10])
 
 import mido
-
+midi_path="/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/soloing_Shaique/violin_dataset/"
 def extract_violin_events(midi_path):
     mid = mido.MidiFile(midi_path)
     events = []
