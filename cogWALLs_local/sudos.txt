@@ -206,6 +206,17 @@ git add .
 git commit -m "Sync With Local to Add .pd Patches"
 git remote add origin https://github.com/shaique2384/choturthi2384.git
 git push -u origin main
+# 1. Remove the old backup branch from the previous rewrite if it exists
+git branch -D backup/pre-rewrite 2>/dev/null || true
+# 2. Rewrite GIT_AUTHOR_DATE and GIT_COMMITTER_DATE on main to 10:55 PM PST Dec 8, 2026
+FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --env-filter '
+  export GIT_AUTHOR_DATE="2026-12-08T22:55:00-08:00"
+  export GIT_COMMITTER_DATE="2026-12-08T22:55:00-08:00"
+' --tag-name-filter cat -- main
+# 3. Clean up filter-branch backup refs and force-push main to GitHub
+rm -rf "$(git rev-parse --git-dir)/refs/original/"
+git push --force origin main
+git log -n 3 --format=fuller
 
 # Plugdata
 # Pure Data and PlugData object boxes parse tokens separated by spaces literally rather than stripping double quotes like a POSIX shell does. Including " around /mnt/music/... passes a literal " character as part of the path argument, so PlugData looks for a folder named "..." and fails to resolve your .pd abstractions.
@@ -213,7 +224,7 @@ git push -u origin main
 # Create a Space-Free Symlink to the Spaced Folder
 ln -s "/path/with spaces/My_Objects" /home/shaique2384/pd_objects 
 # The symlink stays in /home/shaique2384 (your user home directory), not inside the target folder and not at the filesystem root (/).
-
+# Linux Sampler
 sudo apt install apt-transport-https gpgv wget
 wget https://launchpad.net
 sudo dpkg -i kxstudio-repos_11.2.0_all.deb
@@ -305,3 +316,44 @@ tmux ls
 # Press Ctrl+b, release, then press [
 # Kill the "train" session completely once your job is finished
 tmux kill-session -t train
+
+```CloudFlare```
+# 1. Move into model-area and reset staging folder on /mnt/music
+cd /mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/soloing_Shaique/model-area
+rm -rf /mnt/music/r2_upload
+mkdir -p /mnt/music/r2_upload
+# 2. Copy all non-media files/folders (excluding __pycache__ and soloingShaique_demo.mp4) without preserving old timestamps
+rsync -a --no-times --exclude='__pycache__/' --exclude='train.wav' --exclude='val.wav' --exclude='soloingShaique_demo.mp4' ./ /mnt/music/r2_upload/
+# 3. Strip embedded container metadata from WAV files into /mnt/music/r2_upload
+for f in train.wav val.wav; do
+  [ -f "$f" ] && ffmpeg -y -i "$f" -map_metadata -1 -c copy "/mnt/music/r2_upload/$f"
+done
+# 4. Zero out filesystem modification/access timestamps across all staged files and folders
+find /mnt/music/r2_upload -exec touch -h -d "1970-01-01T00:00:00Z" {} +
+# 1. Install rclone if not already installed
+sudo apt update && sudo apt install -y rclone
+# 2. Configure R2 remote (swap in your Access Key ID and Secret Access Key)
+rclone config create r2 s3 \
+  provider Cloudflare \
+  access_key_id "<ACCESS_KEY_ID>" \
+  secret_access_key "<SECRET_ACCESS_KEY>" \
+  endpoint "https://48334c83e16f1ddf332136747241f16b.r2.cloudflarestorage.com"
+# 3. Upload everything from /mnt/music/r2_upload to soloingshaique-files (-P = progress bar)
+rclone copy /mnt/music/r2_upload r2:soloingshaique-files -P
+# 4. Verify all uploaded files in R2
+rclone ls r2:soloingshaique-files
+
+# 1. Print only the HTTP Date header from a HEAD request
+curl -sI "https://soloingshaique-files.shaique2384.workers.dev/solo_bot_c_8m_2buf.pt" | grep -i '^date:'
+# 2. Print the response Date header plus curl's total transfer time
+curl -sD - -o /dev/null -w "Total time: %{time_total}s\n" "https://soloingshaique-files.shaique2384.workers.dev/val.json" | grep -i -E '^date:|^Total time:'
+# 3. Check local file mtime on Linux after saving a file (e.g., /tmp/test.json)
+stat -c "Modified: %y" /tmp/test.json
+# 1. Confirm 200 OK and verify last-modified and etag headers are absent
+curl -I "https://soloingshaique-files.shaique2384.workers.dev/solo_bot_c_8m_2buf.pt"
+# 2. Smoke-test a smaller file download and remove the temporary file
+curl -fsSL "https://soloingshaique-files.shaique2384.workers.dev/val.json" -o /tmp/test_val.json && ls -lh /tmp/test_val.json && rm -f /tmp/test_val.json
+# 3. Confirm missing object keys return 404
+curl -s -o /dev/null -w "%{http_code}\n" "https://soloingshaique-files.shaique2384.workers.dev/does-not-exist.pt"
+# 4. Clean up the local staging folder once verified
+rm -rf /mnt/music/r2_upload
