@@ -167,7 +167,6 @@ chmod +x ~/resolve-launch.sh
 # If it doesn't work from app manager
 sudo mv ~/resolve-launch.sh /usr/local/bin/resolve-launch
 
-
 ```git | code```
 # git push pull from cogWALLs
 cd "/mnt/music/PHD Prep/Harvard CS50/Harvard-CS50"
@@ -177,38 +176,30 @@ git pull origin main --rebase
 git push origin main
 # 1. Remove the accidental nested .venv inside bin/ and return to the cuda directory
 rm -rf .venv && cd ..
-
 # 2. Rename the folder containing spaces to use an underscore instead
 deactivate 2>/dev/null
 cd ../..
 mv "Python Testing" Python_Testing
 cd Python_Testing/cuda
-
 # 3. Inspect the old hardcoded path inside your virtual environment scripts
 head -n 3 bin/jupyter
-
 # 4. Update the old hardcoded path across all scripts in bin/ (skipping subdirectories)
 find bin -maxdepth 1 -type f -exec sed -i 's|/mnt/music/PHD Prep/Harvard CS50/Harvard-CS50|/mnt/music/PHD_Prep/github/cogWALLs2384|g' {} +
-
 # 5. Refresh the terminal session, clear cached paths, and verify jupyter
 deactivate 2>/dev/null; source bin/activate
 hash -r
 which jupyter
-
 # 6. Register the cuda virtual environment as a Jupyter kernel
 ./bin/python -m ipykernel install --user --name=cuda --display-name="Python (cuda)"
-
 # 7. Stop the stale Dev Container and disable auto-container launch in VS Code
 cd /mnt/music/PHD_Prep/github/cogWALLs2384
 docker rm -f 445842ea0175
 mv .devcontainer .devcontainer.bak
-
 # 8. Open the updated local repository directly in VS Code
 code .
-```end```
+# Create New Repo from an Existing Folder in Local
 mkdir /mnt/music/PHD_Prep/github/choturthi2384
 cd /mnt/music/PHD_Prep/github/choturthi2384
-
 git init
 git branch -M main
 git add .
@@ -229,36 +220,65 @@ sudo dpkg -i kxstudio-repos_11.2.0_all.deb
 sudo apt update
 sudo apt install sfizz
 
-```Wifi```
-## Wireless
-# Check Wi-Fi Status & Scan Available Networks
-nmcli radio wifi
-nmcli dev wifi list --rescan yes
-# Connect to a Wi-Fi Network
-nmcli dev wifi connect "YOUR_WIFI_SSID" password "YOUR_WIFI_PASSWORD"
-# Check Active Connection, IP & Internet
-nmcli connection show --active
+```INTERNET```
+`## 1. Inspect Interfaces, Link State, and Routes`
+# Show all network devices and their current state/connection in NetworkManager
+nmcli device status
+# Show detailed status for one interface (enp4s0) and filter key fields
+# -E = extended regex pattern matching
+nmcli device show enp4s0 | grep -E "GENERAL.DEVICE|GENERAL.STATE|GENERAL.REASON"
+# Show link/carrier state (LOWER_UP = cable connected, NO-CARRIER = no cable/link)
+# dev = target interface name
+ip link show dev enp4s0
+# Show IPv4 addresses on an interface
+# -4 = IPv4 only; addr show = list addresses; dev = filter to interface
+ip -4 addr show dev enp4s0
+# Show active IPv4 addresses across all interfaces that have global scope
+# up = only UP interfaces; scope global = routable IPs (excludes loopback/link-local)
 ip -4 addr show up scope global
-ping -c 3 1.1.1.1
-# Unblock / Enable Wi-Fi (If Disabled)
-rfkill list
-sudo rfkill unblock wifi
-nmcli radio wifi on
-
-## Wired
-# Check interfaces and saved connection profiles (-b = brief status, -f = select columns)
-nmcli -b device status
-nmcli -f NAME,UUID,TYPE,DEVICE connection show
-# Activate an existing Ethernet profile on your wired interface (replace enp3s0 / profile name if different)
-nmcli connection up id "Wired connection 1" ifname enp3s0
-# (Or if no profile exists yet, create and bring up a DHCP profile: add = create, type = connection kind, ifname = interface)
-nmcli connection add type ethernet ifname enp3s0 con-name "ethernet-dhcp"
-# Verify Ethernet IP, default gateway route, and ping test (-4 = IPv4, -c = ping count, -I = source interface)
-ip -4 addr show dev enp3s0
+# Show routing table and default gateway metrics (lower metric = higher priority)
+ip route show
 ip route show default
-ping -c 3 -I enp3s0 1.1.1.1
-
-
+`## 2. Configure Ethernet DHCP via Netplan`
+# View existing Netplan YAML files
+ls -la /etc/netplan/
+sudo cat /etc/netplan/00-installer-config.yaml
+# Write DHCP Netplan config for enp4s0
+# <<'EOF' = literal heredoc (prevents shell expansion inside the file)
+# tee = write stdin to file
+cat <<'EOF' | sudo tee /etc/netplan/01-enp4s0-dhcp.yaml
+network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+    enp4s0:
+      dhcp4: true
+      optional: true
+EOF
+# Restrict file permissions to root read/write (600) as recommended for netplan configs
+sudo chmod 600 /etc/netplan/01-enp4s0-dhcp.yaml
+# Validate and apply Netplan changes to the running system
+sudo netplan apply
+`## 3. Toggle Wi-Fi Radio and Interface State`
+# Check whether Wi-Fi radio is currently enabled or disabled
+nmcli radio wifi
+# Turn off Wi-Fi radio via NetworkManager
+nmcli radio wifi off
+# Turn Wi-Fi radio back on via NetworkManager
+nmcli radio wifi on
+# Scan for available Wi-Fi access points
+# --rescan yes = force a fresh scan instead of using cached results
+nmcli dev wifi list --rescan yes
+# Bring Wi-Fi interface down or up directly at the kernel link level
+# set dev <iface> down|up = change interface operational state
+sudo ip link set dev wlo1 down
+sudo ip link set dev wlo1 up
+`## 4. Test Connectivity on a Specific Interface`
+# Ping gateway specifically through enp4s0
+# -c 3 = send 3 packets and exit; -I enp4s0 = force source interface/address
+ping -c 3 -I enp4s0 192.168.0.1
+# Ping external DNS resolver to verify internet reachability
+ping -c 3 1.1.1.1
 
 
 
