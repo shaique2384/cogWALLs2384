@@ -14,9 +14,10 @@ from tqdm import tqdm
 
 def xz_files_in_dir(directory):
     files=[]
-    for filename in os.listdir(directory): # It's just ls command in terminal
-        if filename.endswith('.xz') and os.path.isfile(os.path.join(directory,filename)): # os.path.isfile() checks if the path is a file or not
-            # os.path.join() joins the directory and filename to create a full path
+    for filename in os.listdir(directory): 
+        # It's just ls command in terminal but returns a list() of all the files in the directory, so we can definitely loop over them and check if they are .xz files or not and then append them to the files list.
+        if filename.endswith('.xz') and os.path.isfile(os.path.join(directory,filename)): 
+            # os.path.isfile() checks if the path is a file or not and os.path.join() joins the directory and filename to create a full path
             files.append(filename)
     return files
 
@@ -74,7 +75,8 @@ output_file_val='val_split.txt'
 vocab_file='vocab.txt'
 
 # apply the custorm func to get the list of files in the folder_path directory
-files=xz_files_in_dir(folder_path) # will be used to open(,'w') to mkdir writable *.txt files and lzma.open(,rt) to read *.xz files and wite into the same *.txt files and also to cat into the complete set of unique characters. 
+files=xz_files_in_dir(folder_path) 
+# will be used to open(,'w') to mkdir writable *.txt files and lzma.open(,rt) to read *.xz files and write into the same *.txt files and also to cat into the complete set of unique characters. 
 total_files=len(files) 
 
 # Get the total number of files in the folder_path directory
