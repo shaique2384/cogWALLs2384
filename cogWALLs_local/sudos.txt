@@ -280,5 +280,28 @@ ping -c 3 -I enp4s0 192.168.0.1
 # Ping external DNS resolver to verify internet reachability
 ping -c 3 1.1.1.1
 
-
-
+```TMUX-SSH```
+## 1. On Your Ubuntu Server (Start & Detach)
+# Install tmux if not already installed
+sudo apt update && sudo apt install -y tmux
+# Create a new named session called "train" (-s = session name)
+tmux new -s train
+# (Inside the tmux session) Activate your environment and run your training script
+source /home/shaique2384/demucs-env/bin/activate
+# python3 train.py   # <-- run your training or Demucs command here
+# Detach from the session without stopping it (press these keys in order):
+# Press Ctrl+b, release both keys, then press d
+## 2. From Your iPad (a-Shell SSH Monitoring)
+# Attach directly to the "train" session over SSH (-t = allocate interactive terminal)
+ssh -t shaique2384@192.168.0.105 "tmux attach -t train"
+# Or create "train" if it doesn't exist, and attach if it already does (-A = attach-or-create)
+ssh -t shaique2384@192.168.0.105 "tmux new -A -s train"
+# Check GPU load and temperature without opening tmux
+ssh shaique2384@192.168.0.105 "nvidia-smi"
+## 3. Manage or Close Sessions Later
+# List all active tmux sessions on the server
+tmux ls
+# Scroll up through training logs inside tmux ([ = enter copy/scroll mode; press q to exit)
+# Press Ctrl+b, release, then press [
+# Kill the "train" session completely once your job is finished
+tmux kill-session -t train
