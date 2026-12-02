@@ -1,1 +1,8 @@
 *.wav
+*.pt
+*.wav
+*.zip
+Python_Testing/soloing_Shaique/model-area/train.json
+Python_Testing/soloing_Shaique/model-area/val.json
+Python_Testing/soloing_Shaique/model-area/unquantized_train.json
+Python_Testing/soloing_Shaique/model-area/unquantized_val.json
