@@ -1,0 +1,6 @@
+#N canvas 827 239 734 565 12;
+#X obj 99 224 noteout;
+#X obj 99 124 notein;
+#X connect 1 0 0 0;
+#X connect 1 1 0 1;
+#X connect 1 2 0 2;
