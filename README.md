@@ -1,1 +1,1 @@
-These are my personal collection of Glass Walls. Enter at your own risk.
+These are my personal $c$ollection $o$f $g$lass WALLs. Enter at your own risk.
