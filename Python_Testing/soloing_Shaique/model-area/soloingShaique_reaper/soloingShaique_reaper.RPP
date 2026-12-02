@@ -1,4 +1,4 @@
-<REAPER_PROJECT 0.1 "7.85/linux-x86_64" 1796808517 0
+<REAPER_PROJECT 0.1 "7.85/linux-x86_64" 1796811527 0
   <NOTES 0 2
   >
   RIPPLE 0 0
@@ -19,8 +19,8 @@
   VIDEO_CONFIG 0 0 65792
   PANMODE 3
   PANLAWFLAGS 3
-  CURSOR 0
-  ZOOM 12.85911208940569 0 0
+  CURSOR 59
+  ZOOM 3.27605841196315 0 0
   VZOOMEX 6 0
   USE_REC_CFG 0
   RECMODE 1
@@ -136,29 +136,6 @@
       LASTSEL 0
       DOCKED 0
     >
-    <ITEM
-      POSITION 0
-      SNAPOFFS 0
-      LENGTH 30.392
-      LOOP 1
-      ALLTAKES 0
-      FADEIN 1 0.01 0 1 0 0 0 1 0 0 1 0 0
-      FADEOUT 1 0.01 0 1 0 0 0 1 0 0 1 0 0
-      MUTE 0 0
-      SEL 1
-      IGUID {76684623-93D7-DFD4-8807-2E69ADA5E1B7}
-      IID 6
-      NAME "01-Human Solo-261209_0924.wav"
-      VOLPAN 1 0 1 -1
-      SOFFS 0
-      PLAYRATE 1 1 0 -1 0 0.0025
-      CHANMODE 0
-      GUID {56894575-0353-7C71-6B69-1C360D16FC7B}
-      RECPASS 2
-      <SOURCE WAVE
-        FILE "Media/01-Human Solo-261209_0924.wav"
-      >
-    >
   >
   <TRACK {C6885247-9A1A-AE52-2987-9BC4CE7F9951}
     NAME ReaSynth
@@ -175,10 +152,10 @@
     SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
     FIXEDLANES 9 0 0 0 0
     LANEREC -1 -1 -1 0
-    SEL 0
+    SEL 1
     REC 0 5088 1 0 0 0 0 0
     VU 64
-    TRACKHEIGHT 0 0 0 0 0 0 0
+    TRACKHEIGHT 140 0 0 0 0 0 0
     INQ 0 0 0 0.5 100 0 0 100
     NCHAN 2
     FX 1
@@ -187,19 +164,28 @@
     MIDIOUT -1 -1
     MAINSEND 1 0
     <FXCHAIN
-      WNDRECT 32 104 684 538
+      WNDRECT 12 27 1043 592
       SHOW 0
       LASTSEL 0
       DOCKED 0
       BYPASS 0 0 0
-      <VST "VSTi: ReaSynth (Cockos)" reasynth.vst.so 0 "" 1919251321<5653547265737972656173796E746800> ""
-        eXNlcu9e7f4AAAAAAgAAAAEAAAAAAAAAAgAAAAAAAABEAAAAAAAAAAAAEAA=
-        776t3g3wrd6mm8Q7F7fROgAAAAAAAAAAAAAAAM5NAD/pZ4g9AAAAAAAAAD8AAIA/AACAPwAAAD8AAAAAAAAAAAAAAAA=
-        AFByb2dyYW0gMQAQAAAA
+      <LV2 "LV2i: sfizz (SFZTools) (2 out)" http://sfztools.github.io/sfizz ""
+        CFG 0 775 515 ""
+        MIDI control 0 0 
+        P volume 0 num_voices 64 oversampling 1 preload_size 8192 scala_root_key 60 tuning_frequency 440 stretched_tuning 0
+        P sample_quality 2 oscillator_quality 1 freewheeling_sample_quality 10 freewheeling_oscillator_quality 3
+        P sustain_cancels_release 0
+        <STATE
+          P http://sfztools.github.io/sfizz:sfzfile "/mnt/software/IMPORTANT SOFTWARE/Linux/MUSIC/sfz-SAMPLES/jlearman.jRhodes3c-master/jRhodes3c-looped-flac-sfz/_jRhodes-both-looped.sfz" 1
+          P http://sfztools.github.io/sfizz:tuningfile /usr/local/lib/lv2/sfizz.lv2//Contents/Resources/DefaultScale.scl 1
+          F http://sfztools.github.io/sfizz#cc007 0.787401556968689 1
+          F http://sfztools.github.io/sfizz#cc010 0.5 1
+          F http://sfztools.github.io/sfizz#cc011 1 1
+        >
       >
       MULTIFXLINK 0
       FLOATPOS 0 0 0 0
-      FXID {2B7E8491-935C-8A40-02BD-A89B7881C35E}
+      FXID {421A73D7-7F28-3875-FAAC-BD13C3372B72}
       WAK 0 0
     >
   >
