@@ -119,6 +119,13 @@ demucs -d cuda -n htdemucs_6s "Tip Tip Brishty - Fuad.(mp3|wav)"
 # For Practice and mp3
 yt-dlp -x --audio-format mp3 --audio-quality 320k -P "~/Downloads/From YouTube" "<URL>" 
 demucs -d cuda -n htdemucs_6s --mp3 "Tip Tip Brishty - Fuad.mp3" 
+# demucs all the 1.wav files in a folder
+source /home/shaique2384/demucs-env/bin/activate
+cd /mnt/software/soloing-guitarists-reaper/reaper/Media/chunks
+for i in {1..22}; do
+  echo "=== [$(date +%H:%M:%S)] Processing $i.wav ==="
+  demucs -n htdemucs_6s -d cuda --segment 7 --shifts 5 --overlap 0.25 --int24 -o separated "$i.wav"
+done
 
 # DaVinci Projects
 ~/.local/share/DaVinciResolve/Resolve Disk Database/
@@ -208,3 +215,37 @@ wget https://launchpad.net
 sudo dpkg -i kxstudio-repos_11.2.0_all.deb
 sudo apt update
 sudo apt install sfizz
+
+```Wifi```
+## Wireless
+# Check Wi-Fi Status & Scan Available Networks
+nmcli radio wifi
+nmcli dev wifi list --rescan yes
+# Connect to a Wi-Fi Network
+nmcli dev wifi connect "YOUR_WIFI_SSID" password "YOUR_WIFI_PASSWORD"
+# Check Active Connection, IP & Internet
+nmcli connection show --active
+ip -4 addr show up scope global
+ping -c 3 1.1.1.1
+# Unblock / Enable Wi-Fi (If Disabled)
+rfkill list
+sudo rfkill unblock wifi
+nmcli radio wifi on
+
+## Wired
+# Check interfaces and saved connection profiles (-b = brief status, -f = select columns)
+nmcli -b device status
+nmcli -f NAME,UUID,TYPE,DEVICE connection show
+# Activate an existing Ethernet profile on your wired interface (replace enp3s0 / profile name if different)
+nmcli connection up id "Wired connection 1" ifname enp3s0
+# (Or if no profile exists yet, create and bring up a DHCP profile: add = create, type = connection kind, ifname = interface)
+nmcli connection add type ethernet ifname enp3s0 con-name "ethernet-dhcp"
+# Verify Ethernet IP, default gateway route, and ping test (-4 = IPv4, -c = ping count, -I = source interface)
+ip -4 addr show dev enp3s0
+ip route show default
+ping -c 3 -I enp3s0 1.1.1.1
+
+
+
+
+
