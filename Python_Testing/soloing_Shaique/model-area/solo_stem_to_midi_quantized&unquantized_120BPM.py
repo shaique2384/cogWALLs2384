@@ -6,9 +6,8 @@ import time
 import numpy as np
 import soundfile as sf
 
-# ==============================================================================
-# 1. CONFIGURATION FOR 120 BPM GRID-ALIGNED MELODY EXTRACTION (48KHZ MONO, KEY C)
-# ==============================================================================
+
+## 1. CONFIGURATION FOR 120 BPM GRID-ALIGNED MELODY EXTRACTION (48KHZ MONO, KEY C)
 BPM = 120.0
 SECONDS_PER_BEAT = 60.0 / BPM
 BEAT_MS = SECONDS_PER_BEAT * 1000.0
