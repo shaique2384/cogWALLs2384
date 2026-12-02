@@ -1,1 +1,1 @@
-These are my personal $c\text{ollection}$ $o\text{f} $g\text{lass}$ WALLs. Enter at your own risk.
+This is my own personal $c^{ollection}o^{f}g^{lass}$ WALLs. Must enter at your own risk.
