@@ -28,6 +28,15 @@ Icon=/home/shaique2384/plugdata/Standalone/icon.png
 Terminal=false
 Categories=AudioVideo;Audio;Midi;
 ```CTL O, CTL X```
+[Desktop Entry]
+Type=Application
+Name="Rhino 9"
+Comment=3D Modeling Software
+Exec='/home/shaique2384/.wine/drive_c/Program Files/Rhino 9/System/Rhino.exe'
+Icon='/home/shaique2384/.wine/drive_c/Program Files/Rhino 9/System/SmallTile.png'
+Categories=Graphics;
+Terminal=false
+
 chmod +x ~/.local/share/applications/plugdata.desktop
 chmod +x '~/App Image/Midori-11.9.1-x86_64.AppImage'
 sudo ln -sf '~/App Image/Midori-11.9.1-x86_64.AppImage' /usr/local/bin/midori
