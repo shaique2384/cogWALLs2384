@@ -75,9 +75,9 @@ def quantize_beat_120bpm(beat_pos, subdivisions=DEFAULT_QUANTIZE_SUBDIVISIONS):
 def classify_trading_window(beat_pos):
     """
     Maps a beat position at 120 BPM into the 16-measure alternating cycle:
-      - Bars 1..8  (0..7 in cycle): Human 8m solo; bars 1..6 (0..5) are the 6m analysis
+- Bars 1..8  (0..7 in cycle): Human 8m solo; bars 1..6 (0..5) are the 6m analysis
         window and bars 7..8 (6..7) are the 2m (4.0s) compute buffer before playback.
-      - Bars 9..16 (8..15 in cycle): Model plays back 8m solo.
+- Bars 9..16 (8..15 in cycle): Model plays back 8m solo.
     """
     safe_beat = max(0.0, float(beat_pos))
     measure_idx = int(safe_beat // BEATS_PER_MEASURE)
@@ -128,11 +128,11 @@ def iter_frame_features(
 ):
     """
     Yields frame dicts one at a time to keep RAM low on long @ 48kHz mono stems:
-      1. Estimate f0 via autocorrelation (Wiener-Khinchin + parabolic peak refinement).
-      2. Convert frequency to continuous/integer MIDI note.
-      3. Compute RFFT dB spectrum and take peak dB near pitch (or in [MIN_FREQ_HZ, MAX_FREQ_HZ]).
-      4. Optionally quantize time/beat onto a 120 BPM grid (16th=4, 32nd=8, or unquantized).
-      5. Tag position inside the 16-measure (8m human solo / 6m analysis / 2m [4.0s] compute / 8m model playback) cycle.
+1. Estimate f0 via autocorrelation (Wiener-Khinchin + parabolic peak refinement).
+2. Convert frequency to continuous/integer MIDI note.
+3. Compute RFFT dB spectrum and take peak dB near pitch (or in [MIN_FREQ_HZ, MAX_FREQ_HZ]).
+4. Optionally quantize time/beat onto a 120 BPM grid (16th=4, 32nd=8, or unquantized).
+5. Tag position inside the 16-measure (8m human solo / 6m analysis / 2m [4.0s] compute / 8m model playback) cycle.
     """
     if sr is None or sr <= 0 or samples is None:
         return
@@ -331,13 +331,13 @@ def extract_wav_to_json(
         "quantized": bool(quantize),
         "unquantized_timing": not bool(quantize),
         "quantize_subdivisions": int(quantize_subdivisions) if quantize else None,
-        "frames": [],
     }
 
     frame_count = 0
     with open(out_json_path, "w", encoding="utf-8") as f:
         header_str = json.dumps(header, indent=2 if pretty_json else None)
-        prefix = header_str.rsplit("[]", 1)[0]
+        # Replace final '}' with ',"frames":[' so streamed items form a valid JSON array
+        prefix = header_str.rstrip()[:-1] + (',\n  "frames": [\n' if pretty_json else ',"frames":[')
         f.write(prefix)
 
         for idx, frame_dict in enumerate(
@@ -358,7 +358,7 @@ def extract_wav_to_json(
             )
             frame_count += 1
 
-        f.write("\n]}\n" if pretty_json else "]}\n")
+        f.write("\n  ]\n}\n" if pretty_json else "]}\n")
 
     del audio
     gc.collect()
