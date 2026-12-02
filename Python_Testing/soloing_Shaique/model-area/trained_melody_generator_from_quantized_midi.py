@@ -6,9 +6,8 @@ import torch
 import torch.nn as nn
 from torch.nn import functional as F
 
-# ==============================================================================
-# 1. CONSTANTS & VOCABULARY (8M SOLO / 6M ANALYSIS / 2M BUFFER / 8M PLAYBACK)
-# ==============================================================================
+
+## 1. CONSTANTS & VOCABULARY (8M SOLO / 6M ANALYSIS / 2M BUFFER / 8M PLAYBACK)
 BPM = 120.0
 SECONDS_PER_BEAT = 60.0 / BPM
 BEATS_PER_MEASURE = 4
@@ -61,9 +60,9 @@ def _vel_bucket_token(amp_128):
 
 
 def frames_payload_to_prompt_tokens(q_payload, subdivisions=8):
-    """Converts a quantized frame JSON (e.g., midi.json) into structured prompt tokens."""
-    frames = q_payload.get("frames", [])
-    subdiv = max(1, int(q_payload.get("quantize_subdivisions") or subdivisions))
+    """Converts a quantized frame JSON (e.g., val.json or midi.json) into structured prompt tokens."""
+    frames = q_payload.get("frames", []) if isinstance(q_payload, dict) else q_payload
+    subdiv = max(1, int((q_payload.get("quantize_subdivisions") if isinstance(q_payload, dict) else None) or subdivisions))
     step_beats = 1.0 / subdiv
 
     prompt = ["KEY_C", "SOLO_8M_START", "BAR_START"]
@@ -201,9 +200,8 @@ def tokens_to_quantized_events(tokens, subdivisions=8):
     return events
 
 
-# ==============================================================================
-# 2. GPT MODEL DEFINITION (MATCHING TRAINING SCRIPT)
-# ==============================================================================
+
+## 2. GPT MODEL DEFINITION (MATCHING TRAINED MELODY GENERATOR)
 class Head(nn.Module):
     def __init__(self, emb_dim, block_sz, head_size, drop_rate):
         super().__init__()
@@ -283,7 +281,8 @@ class GPTLanguageModel(nn.Module):
     def forward(self, index):
         _, T = index.shape
         if T > self.block_size:
-            raise ValueError(f"Sequence length T={T} exceeds model block_size={self.block_size}.")
+            index = index[:, -self.block_size :]
+            T = index.shape[1]
         tok_embd = self.token_embedding_table(index)
         pos_embd = self.position_embedding_table(torch.arange(T, device=index.device))
         x = tok_embd + pos_embd
@@ -296,7 +295,7 @@ class GPTLanguageModel(nn.Module):
         self,
         index,
         max_new_tokens,
-        temperature=0.9,
+        temperature=0.8,
         top_k=0,
         amp_enabled=False,
         amp_dtype=torch.float16,
@@ -320,9 +319,8 @@ class GPTLanguageModel(nn.Module):
         return index
 
 
-# ==============================================================================
-# 3. RESIDENT MELODY GENERATOR ENGINE
-# ==============================================================================
+
+## 3. RESIDENT MELODY GENERATOR ENGINE (LOADED FROM TRAINED solo_bot_c_8m_2buf.pt)
 class MelodyGeneratorEngine:
     def __init__(self, ckpt_path, device=None, use_amp=True):
         if not os.path.exists(ckpt_path):
@@ -335,8 +333,13 @@ class MelodyGeneratorEngine:
             torch.backends.cudnn.allow_tf32 = True
 
         ckpt_data = torch.load(ckpt_path, map_location=self.device)
+        self.ckpt_step = None
+        self.ckpt_elapsed_sec = None
+
         if isinstance(ckpt_data, dict) and "model_state_dict" in ckpt_data:
             state_dict = ckpt_data["model_state_dict"]
+            self.ckpt_step = ckpt_data.get("step")
+            self.ckpt_elapsed_sec = ckpt_data.get("elapsed_sec")
             ckpt_vocab_size = int(ckpt_data.get("vocab_size", vocab_size))
             block_sz = int(ckpt_data.get("block_size", 128))
             emb_dim = int(ckpt_data.get("n_embd", 512))
@@ -372,7 +375,7 @@ class MelodyGeneratorEngine:
         self,
         prompt_tokens,
         max_new_tokens=256,
-        temperature=0.9,
+        temperature=0.8,
         top_k=0,
     ):
         if not prompt_tokens:
@@ -392,10 +395,10 @@ class MelodyGeneratorEngine:
         self,
         q_payload,
         max_new_tokens=256,
-        temperature=0.9,
+        temperature=0.8,
         top_k=0,
     ):
-        subdiv = int(q_payload.get("quantize_subdivisions") or 8)
+        subdiv = int((q_payload.get("quantize_subdivisions") if isinstance(q_payload, dict) else None) or 8)
         prompt_tokens = frames_payload_to_prompt_tokens(q_payload, subdivisions=subdiv)
         all_tokens = self.generate_from_tokens(
             prompt_tokens,
@@ -407,7 +410,8 @@ class MelodyGeneratorEngine:
         events = tokens_to_quantized_events(generated_only, subdivisions=subdiv)
         return {
             "key": TARGET_KEY,
-            "bpm": float(q_payload.get("bpm", BPM)),
+            "bpm": float((q_payload.get("bpm") if isinstance(q_payload, dict) else None) or BPM),
+            "ckpt_step": self.ckpt_step,
             "solo_measures": SOLO_MEASURES,
             "analysis_measures": ANALYSIS_MEASURES,
             "buffer_measures": BUFFER_MEASURES,
@@ -420,25 +424,30 @@ class MelodyGeneratorEngine:
         }
 
 
-# ==============================================================================
-# 4. CLI ENTRYPOINT FOR POST-TRAINING GENERATION
-# ==============================================================================
+
+## 4. CLI ENTRYPOINT FOR POST-TRAINING GENERATION
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate Quantized 8m Key-of-C Melody (with 6m Analysis / 2m Buffer / 8m Playback) from Trained .pt"
+        description="Generate Quantized 8m Key-of-C Melody from Trained solo_bot_c_8m_2buf.pt"
     )
     parser.add_argument("-ckpt", type=str, default="solo_bot_c_8m_2buf.pt", help="Trained .pt checkpoint")
-    parser.add_argument("-in_json", type=str, default="", help="Optional quantized input JSON (e.g., midi.json)")
-    parser.add_argument("-in_tokens", type=str, default="", help="Optional prompt token file")
+    parser.add_argument("-in_json", type=str, default="", help="Optional quantized input JSON (e.g., val.json)")
+    parser.add_argument("-in_tokens", type=str, default="", help="Optional prompt token file (e.g., val_tokens.txt)")
+    parser.add_argument("-seed_tokens", type=int, default=64, help="Number of leading tokens when reading -in_tokens")
     parser.add_argument("-out_json", type=str, default="generated_melody_q.json", help="Output JSON path")
+    parser.add_argument("-out_tokens", type=str, default="", help="Optional output .txt path for generated tokens")
     parser.add_argument("-max_new_tokens", type=int, default=256, help="Number of tokens to generate")
-    parser.add_argument("-temperature", type=float, default=0.9, help="Sampling temperature")
-    parser.add_argument("-top_k", type=int, default=0, help="Optional top-k token filter (0 = disabled)")
+    parser.add_argument("-temperature", type=float, default=0.8, help="Sampling temperature (default: 0.8)")
+    parser.add_argument("-top_k", type=int, default=40, help="Top-k token filter (0 = disabled, default: 40)")
     parser.add_argument("-no_amp", action="store_true", help="Disable CUDA AMP during inference")
-    args = parser.parse_args()
+    args, _ = parser.parse_known_args()
 
     t0 = time.perf_counter()
     engine = MelodyGeneratorEngine(args.ckpt, use_amp=not args.no_amp)
+    print(
+        f"Loaded '{args.ckpt}' on {engine.device} "
+        f"(step={engine.ckpt_step}, prior_elapsed={engine.ckpt_elapsed_sec}s)"
+    )
 
     if args.in_json:
         with open(args.in_json, "r", encoding="utf-8") as f:
@@ -454,6 +463,12 @@ def main():
             os.makedirs(out_dir, exist_ok=True)
         with open(args.out_json, "w", encoding="utf-8") as f:
             json.dump(payload, f, indent=2)
+        if args.out_tokens:
+            tok_dir = os.path.dirname(args.out_tokens)
+            if tok_dir:
+                os.makedirs(tok_dir, exist_ok=True)
+            with open(args.out_tokens, "w", encoding="utf-8") as tf:
+                tf.write(" ".join(payload["generated_tokens"]) + "\n")
         dt = time.perf_counter() - t0
         print(
             f"Generated {len(payload['generated_tokens'])} tokens ({len(payload['events'])} note events) "
@@ -462,7 +477,8 @@ def main():
     else:
         if args.in_tokens:
             with open(args.in_tokens, "r", encoding="utf-8") as f:
-                prompt_toks = f.read().split()
+                all_toks = f.read().split()
+            prompt_toks = all_toks[: max(1, args.seed_tokens)]
         else:
             prompt_toks = ["KEY_C", "SOLO_8M_START", "BAR_START"]
 
@@ -472,20 +488,17 @@ def main():
             temperature=args.temperature,
             top_k=args.top_k,
         )
+        generated_only = out_toks[len(prompt_toks) :]
+        if args.out_tokens:
+            tok_dir = os.path.dirname(args.out_tokens)
+            if tok_dir:
+                os.makedirs(tok_dir, exist_ok=True)
+            with open(args.out_tokens, "w", encoding="utf-8") as tf:
+                tf.write(" ".join(generated_only) + "\n")
         dt = time.perf_counter() - t0
-        print(f"Generated {len(out_toks)} total tokens in {dt*1000:.1f} ms")
-        print(" ".join(out_toks[:128]))
+        print(f"Generated {len(generated_only)} new tokens ({len(out_toks)} total) in {dt*1000:.1f} ms")
+        print(" ".join(generated_only[:128]))
 
 
 if __name__ == "__main__":
     main()
-
-# ==============================================================================
-# 5. BASH RUN COMMANDS
-# ==============================================================================
-#python trained_melody_generator_from_quantized_midi.py \
-  #-ckpt solo_bot_c_8m_2buf.pt \
-  #-in_json midi.json \
-  #-out_json generated_melody_q.json \
-  #-max_new_tokens 256 \
-  #-temperature 0.9
