@@ -154,7 +154,13 @@ done
 ffmpeg -i pythons.mp4 -c:v prores_ks -profile:v 2 -c:a pcm_s24le -ar 48000 pythons.mov
 yt-dlp -P "~/Downloads/from_youtube/video" --merge-output-format mp4 "URL"
 # Don't use this ffmpeg below, find out later why
-ffmpeg -i /mnt/music/uploads/story.mov -c:v libx264 -crf 18 -preset slow -c:a aac -b:a 320k /mnt/music/uploads/story_output.mp4
+ffmpeg -i Socials.mp4 \
+  -c:v libx264 -profile:v high -level 4.1 -pix_fmt yuv420p \
+  -crf 18 -preset slow \
+  -c:a aac -b:a 320k -ar 48000 -ac 2 \
+  -movflags +faststart \
+  Socials2.mp4
+
 # Gpu
 ffmpeg -i soloingShaique_demo.mov -vf format=yuv420p -c:v h264_nvenc -cq 19 -preset p7 -c:a aac -b:a 320k soloingShaique_demo_output.mp4
 mkdir -p ffmpeg_encoder_plugin.dvcp.bundle
