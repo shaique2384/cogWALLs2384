@@ -1,5 +1,7 @@
 # `portfolio` (`cogWALLs2384`)
 
+## For The Latest 'Folio' Visit **[codeFolio2384-commit-15th-december](https://github.com/shaique2384/codeFolio2384-commit-15th-december)**
+
 Algorithmic composition scripts in Python (`music21`) and real-time audio, sequencing, and 3D visual patches in Pure Data / PlugData by **Mohammad Shaique Ali**, prepared for the UC Irvine portfolio submission.
 
 This directory brings together constraint-driven symbolic generation, formal grammar studies, multi-cycle rhythmic/melodic patch architectures, and audio-reactive `Gem` geometry.
